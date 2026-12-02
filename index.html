@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#7b5cff">
+<meta name="theme-color" content="#12b3a3">
 <title>Flauschis Mathe-Abenteuer</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg">
@@ -17,7 +17,7 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation;color:inheri
 #app{position:fixed;inset:0;display:flex;flex-direction:column}
 #hud{display:flex;align-items:center;gap:8px;padding:6px 10px;min-height:54px;background:rgba(255,255,255,.78);box-shadow:0 2px 8px rgba(90,70,104,.12);z-index:5}
 #hud .sp{flex:1}
-.chip{display:inline-flex;align-items:center;gap:4px;background:#fff;border:2px solid #e4d7f2;border-radius:22px;padding:4px 12px;font-weight:800;font-size:20px;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:4px;background:#fff;border:2px solid #cdeee8;border-radius:22px;padding:4px 12px;font-weight:800;font-size:20px;white-space:nowrap}
 .chip.car i{font-style:normal;opacity:.22;filter:grayscale(1);transition:opacity .3s}
 .chip.car i.on{opacity:1;filter:none}
 .chip.car.pop{animation:pop .5s}
@@ -25,18 +25,20 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation;color:inheri
 #hDay{position:relative;overflow:hidden;min-width:118px;justify-content:center}
 #hDay i{position:absolute;left:0;top:0;bottom:0;background:#c9f2c4;z-index:0;transition:width .5s}
 #hDay span{position:relative;z-index:1}
-.ib{border:0;background:#fff;border-radius:16px;font-size:24px;width:48px;height:44px;box-shadow:0 2px 0 #d9cbe8}
+.ib{border:0;background:#fff;border-radius:16px;font-size:24px;width:48px;height:44px;box-shadow:0 2px 0 #bfe4dd}
+.ib.menu{width:auto;padding:0 16px;font-size:19px;font-weight:800;color:#fff;background:linear-gradient(#ffffff40,#ffffff00 55%),#12b3a3;border:3px solid #0a7a6f;box-shadow:0 4px 0 #0a7a6f;text-shadow:0 1px 0 #0003}
+.ib.menu:active{transform:translateY(3px);box-shadow:0 1px 0 #0a7a6f}
 .ib:active{transform:translateY(2px);box-shadow:none}
 main{flex:1;position:relative;overflow:hidden}
 .scr{position:absolute;inset:0;display:none;padding:12px 16px;overflow-y:auto}
 .scr.on{display:block}
 h1{margin:4px 0 8px;font-size:30px}
 h2{margin:4px 0 8px;font-size:24px}
-.btn{border:0;border-radius:22px;padding:13px 24px;font-size:23px;font-weight:800;color:#fff;background:#7b5cff;box-shadow:0 5px 0 #5a3cc0;margin:6px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #5a3cc0}
+.btn{border:0;border-radius:22px;padding:13px 24px;font-size:23px;font-weight:800;color:#fff;background:#12b3a3;box-shadow:0 5px 0 #0a7a6f;margin:6px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0a7a6f}
 .btn.pink{background:#ff4f8b;box-shadow:0 5px 0 #c2185b}
 .btn.green{background:#2fb35a;box-shadow:0 5px 0 #1d7d3c}
-.btn.alt{background:#fff;color:#5a4668;box-shadow:0 5px 0 #d9cbe8;border:2px solid #e4d7f2}
+.btn.alt{background:#fff;color:#5a4668;box-shadow:0 5px 0 #bfe4dd;border:2px solid #cdeee8}
 .btn.huge{font-size:32px;padding:18px 36px;border-radius:30px}
 .btn:disabled,.btn[disabled]{opacity:.45;pointer-events:none}
 h1 .btn.back,.ptop .btn.back{font-size:18px;padding:7px 14px;margin:0 12px 0 0;vertical-align:middle}
@@ -61,21 +63,21 @@ h1 .btn.back,.ptop .btn.back{font-size:18px;padding:7px 14px;margin:0 12px 0 0;v
 .tile b{font-size:30px;line-height:1.1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
 .tile small{font-size:12.5px;font-weight:800;opacity:.92}
 .tile:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
-.t-isl{background:linear-gradient(160deg,#9b7bff,#6a48e8)}.t-new{background:linear-gradient(160deg,#ff8a5c,#e8512e)}.t-test{background:linear-gradient(160deg,#7cc8ff,#3e8fe0)}
+.t-isl{background:linear-gradient(160deg,#3fd1c1,#0e9a8c)}.t-new{background:linear-gradient(160deg,#ff8a5c,#e8512e)}.t-test{background:linear-gradient(160deg,#7cc8ff,#3e8fe0)}
 .t-shop{background:linear-gradient(160deg,#5fd38a,#2f9a55)}.t-puz{background:linear-gradient(160deg,#ff7ab8,#e0367f)}.t-land{background:linear-gradient(160deg,#ffc94a,#f08a1c)}
 .ver{position:absolute;left:10px;bottom:6px;font-size:13px;color:#9a8aa8;font-weight:700;cursor:pointer}
 
 /* ---------- Karte, Insel ---------- */
 #map .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.isl{border:0;border-radius:24px;background:#fff;padding:10px;text-align:center;box-shadow:0 5px 0 #d9cbe8;min-height:132px}
+.isl{border:0;border-radius:24px;background:#fff;padding:10px;text-align:center;box-shadow:0 5px 0 #bfe4dd;min-height:132px}
 .isl b{display:block;font-size:40px}
 .isl span{display:block;font-weight:800;font-size:17px}
 .isl small{display:block;font-size:14px;color:#7d6d8c}
 .isl.cur{outline:4px solid #ffcf2e}
 .isl.done{background:#f0fff0}
 #isl .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.stn{border:0;border-radius:22px;background:#fff;padding:12px;text-align:left;box-shadow:0 5px 0 #d9cbe8;display:flex;gap:10px;align-items:center;min-height:88px;position:relative}
-.stn:active{transform:translateY(3px);box-shadow:0 2px 0 #d9cbe8}
+.stn{border:0;border-radius:22px;background:#fff;padding:12px;text-align:left;box-shadow:0 5px 0 #bfe4dd;display:flex;gap:10px;align-items:center;min-height:88px;position:relative}
+.stn:active{transform:translateY(3px);box-shadow:0 2px 0 #bfe4dd}
 .stn .ic{font-size:38px;flex:none}
 .stn .t{font-weight:800;font-size:19px;display:block}
 .stn .k{font-size:14px;color:#7d6d8c;font-weight:700;display:block}
@@ -93,8 +95,8 @@ h1 .btn.back,.ptop .btn.back{font-size:18px;padding:7px 14px;margin:0 12px 0 0;v
 .ptop{display:flex;align-items:center;gap:10px;min-height:46px}
 .ptop h2{margin:0;font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34%}
 #pips{display:flex;gap:7px;align-items:center;flex:1;justify-content:center;font-weight:800}
-#pips b{width:24px;height:24px;border-radius:50%;background:#efe6f7;border:3px solid #e4d7f2}
-#pips b.now{border-color:#7b5cff;background:#d8ccff}
+#pips b{width:24px;height:24px;border-radius:50%;background:#efe6f7;border:3px solid #cdeee8}
+#pips b.now{border-color:#12b3a3;background:#c4f1ea}
 #pips b.y{background:#2fb35a;border-color:#1d7d3c}
 #pips b.h{background:#ffd23f;border-color:#d9a400}
 #pips b.n{background:#ff4f8b;border-color:#c2185b}
@@ -121,32 +123,32 @@ h1 .btn.back,.ptop .btn.back{font-size:18px;padding:7px 14px;margin:0 12px 0 0;v
 @keyframes cfx{0%{transform:translate(90px,-50px) rotate(40deg);opacity:0}30%{opacity:1}100%{transform:translate(0,46px) rotate(0) scale(.4);opacity:0}}
 .task{background:#fff;border-radius:26px;box-shadow:0 6px 18px rgba(90,70,104,.12);padding:10px 14px;overflow:auto;min-height:0;display:flex;flex-direction:column;position:relative}
 #tx:empty{display:none}
-#tq{font-weight:800;font-size:19px;margin-bottom:6px;color:#5a3cc0}
+#tq{font-weight:800;font-size:19px;margin-bottom:6px;color:#0a7a6f}
 #tb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:27px;font-weight:700;text-align:center;position:relative}
 .tx{margin:0;font-size:21px;line-height:1.4;font-weight:700;max-width:32em}
 .tx u{text-decoration-color:#ff4f8b;text-decoration-thickness:3px}
 .eq{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font-size:31px;white-space:pre-wrap}
 .eq.sm{font-size:24px}
 .eqs{display:flex;flex-direction:column;gap:8px}
-.f{display:inline-flex;align-items:center;justify-content:center;min-width:62px;height:54px;padding:0 8px;border-radius:14px;background:#f4f1ff;box-shadow:inset 0 0 0 3px #cfc6f5;font-weight:800;font-size:28px;color:#5a3cc0;vertical-align:middle;cursor:pointer}
-.f.cur{box-shadow:inset 0 0 0 4px #7b5cff;background:#fff}
+.f{display:inline-flex;align-items:center;justify-content:center;min-width:62px;height:54px;padding:0 8px;border-radius:14px;background:#eefbf8;box-shadow:inset 0 0 0 3px #b5e9e0;font-weight:800;font-size:28px;color:#0a7a6f;vertical-align:middle;cursor:pointer}
+.f.cur{box-shadow:inset 0 0 0 4px #12b3a3;background:#fff}
 .f.good{box-shadow:inset 0 0 0 4px #2fb35a;background:#e6f9ee;color:#137a43}
 .f.bad{box-shadow:inset 0 0 0 4px #ff5a5a;background:#ffe9e9;color:#c62828;animation:shake .4s}
 .f.shown{box-shadow:inset 0 0 0 4px #5aa2ff;background:#e3f0ff;color:#1c5fb8}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .pad{display:flex;flex-direction:column;gap:8px;min-height:0}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;flex:1;min-height:0}
-.key{border:0;background:#fff;border-radius:16px;box-shadow:0 4px 0 #d9cbe8;font-size:27px;font-weight:800;min-height:44px}
-.key:active{transform:translateY(2px);box-shadow:0 1px 0 #d9cbe8;background:#f1edff}
+.key{border:0;background:#fff;border-radius:16px;box-shadow:0 4px 0 #bfe4dd;font-size:27px;font-weight:800;min-height:44px}
+.key:active{transform:translateY(2px);box-shadow:0 1px 0 #bfe4dd;background:#f1edff}
 .key.x{color:#ff4f8b}
 .pad .btn{min-height:58px;font-size:22px;margin:0}
 .opts{display:flex;flex-direction:column;gap:9px;flex:1;justify-content:center}
-.opt{border:0;background:#fff;border-radius:18px;box-shadow:0 5px 0 #d9cbe8;font-weight:800;font-size:21px;min-height:58px;padding:6px 10px}
+.opt{border:0;background:#fff;border-radius:18px;box-shadow:0 5px 0 #bfe4dd;font-weight:800;font-size:21px;min-height:58px;padding:6px 10px}
 .opt.big{font-size:36px}
 .opt:active{transform:translateY(2px)}
 .opt.good{background:#e6f9ee;box-shadow:inset 0 0 0 4px #2fb35a}
 .opt.bad{background:#ffe9e9;box-shadow:inset 0 0 0 4px #ff5a5a;opacity:.6;pointer-events:none}
-.padhint{background:#f7f2ff;border-radius:18px;padding:12px;font-weight:800;color:#5a4668;font-size:18px;text-align:center}
+.padhint{background:#effbf8;border-radius:18px;padding:12px;font-weight:800;color:#5a4668;font-size:18px;text-align:center}
 
 /* Rechenstrich, Zahlenstrahl */
 svg.rs{width:100%;max-width:400px;height:auto}
@@ -154,9 +156,9 @@ svg.strahl{width:100%;max-width:640px;height:auto}
 .ln{stroke:#3a2d4a;stroke-width:2.5}
 .tk{stroke:#3a2d4a;stroke-width:1.6}
 .tl{font-size:17px;font-weight:700;text-anchor:middle;fill:#3a2d4a;font-family:inherit}
-.arc{fill:none;stroke:#7b5cff;stroke-width:2.5}
-.arh{fill:#7b5cff}
-.al{font-size:15px;font-weight:800;text-anchor:middle;fill:#5a3cc0}
+.arc{fill:none;stroke:#12b3a3;stroke-width:2.5}
+.arh{fill:#12b3a3}
+.al{font-size:15px;font-weight:800;text-anchor:middle;fill:#0a7a6f}
 .fl{stroke:#ff4f8b;stroke-width:2}
 .fb{fill:#fff;stroke:#ff4f8b;stroke-width:2.5}
 .ft{font-size:15px;font-weight:800;text-anchor:middle;fill:#3a2d4a}
@@ -183,7 +185,7 @@ table.st.tab .f{min-width:72px}
 .gw{display:grid;grid-template-columns:auto 52px 1fr 52px;gap:8px 10px;align-items:center;width:100%;max-width:470px;font-size:18px}
 .gw .lab{font-weight:800;text-align:left}
 .gw .box{min-height:50px;background:#f7f5ff;border-radius:12px;padding:6px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.rb{border:0;width:52px;height:52px;border-radius:14px;background:#fff;box-shadow:0 3px 0 #d9cbe8;font-size:27px;font-weight:800}
+.rb{border:0;width:52px;height:52px;border-radius:14px;background:#fff;box-shadow:0 3px 0 #bfe4dd;font-size:27px;font-weight:800}
 .rb:active{transform:translateY(2px);box-shadow:none}
 .ht{display:grid;gap:0}
 .hc{width:74px;height:58px;display:flex;align-items:center;justify-content:center;font-size:23px}
@@ -198,15 +200,15 @@ table.st.tab .f{min-width:72px}
 .mo.e2{background:radial-gradient(circle,#e9c04a 0 52%,#e0e0e0 54%);box-shadow:inset 0 0 0 3px #9a9a9a;color:#333;width:54px;height:54px}
 .mo.nt{border-radius:7px;width:86px;height:46px;font-size:17px;color:#fff;box-shadow:inset 0 0 0 3px rgba(0,0,0,.18)}
 .n5{background:#8a9a8f}.n10{background:#d9534f}.n20{background:#4a86c8}.n50{background:#e58a2b}.n100{background:#3f9d55}.n200{background:#c9a400}
-button.mo{box-shadow:inset 0 0 0 3px rgba(0,0,0,.2),0 3px 0 #d9cbe8}
+button.mo{box-shadow:inset 0 0 0 3px rgba(0,0,0,.2),0 3px 0 #bfe4dd}
 button.mo:active{transform:translateY(2px)}
-.tisch{width:100%;max-width:520px;min-height:76px;background:#f7f5ff;border:3px dashed #cfc6f5;border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;font-size:16px;color:#7d6d8c}
+.tisch{width:100%;max-width:520px;min-height:76px;background:#f7f5ff;border:3px dashed #b5e9e0;border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;font-size:16px;color:#7d6d8c}
 .tray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:520px}
 .goal{font-size:24px}
-.goal b{color:#5a3cc0;font-size:30px}
+.goal b{color:#0a7a6f;font-size:30px}
 .cmp{display:flex;align-items:center;justify-content:center;gap:14px;font-size:29px;flex-wrap:wrap}
 .cmp span{background:#fff7dc;border-radius:14px;padding:8px 14px;box-shadow:inset 0 0 0 3px #f1d98a}
-.cmp b{width:58px;height:58px;border-radius:50%;box-shadow:inset 0 0 0 3px #cfc6f5;display:inline-flex;align-items:center;justify-content:center;color:#5a3cc0}
+.cmp b{width:58px;height:58px;border-radius:50%;box-shadow:inset 0 0 0 3px #b5e9e0;display:inline-flex;align-items:center;justify-content:center;color:#0a7a6f}
 .mitte{display:flex;align-items:center;gap:0;font-size:26px}
 .mitte i{display:block;width:54px;height:3px;background:#3a2d4a}
 
@@ -224,7 +226,7 @@ button.mo:active{transform:translateY(2px)}
 .scene .st,.scene .fig{z-index:1}
 .fig.flip .mini,.fig.flip svg{transform:scaleX(-1)}
 .scene .st{position:absolute;bottom:22px;transform:translateX(-50%);min-width:74px;height:50px;font-size:22px;transition:opacity .4s}
-.scene .st.q{background:radial-gradient(ellipse at 40% 30%,#fff 0,#e3dcf7 100%);box-shadow:inset 0 -5px 0 #b8aee0;color:#7b5cff}
+.scene .st.q{background:radial-gradient(ellipse at 40% 30%,#fff 0,#d6f5ef 100%);box-shadow:inset 0 -5px 0 #9fdcd2;color:#12b3a3}
 .scene .st.sink{animation:sink .7s forwards}
 @keyframes sink{to{transform:translate(-50%,40px);opacity:0}}
 .scene .fig{position:absolute;bottom:58px;width:86px;height:96px;transform:translateX(-50%);transition:left .5s cubic-bezier(.4,1.6,.6,1)}
@@ -249,7 +251,7 @@ button.mo:active{transform:translateY(2px)}
 .lupe .flag{position:absolute;bottom:40px;font-size:34px;transform:translateX(-20%);animation:pop .5s}
 .lupe .zoom{animation:zoomin .45s ease-out}
 @keyframes zoomin{from{transform:scaleX(.2);opacity:0}to{transform:scaleX(1);opacity:1}}
-.lupe .target{font-size:42px;font-weight:900;color:#5a3cc0;background:#f4f1ff;border-radius:18px;padding:0 18px}
+.lupe .target{font-size:42px;font-weight:900;color:#0a7a6f;background:#eefbf8;border-radius:18px;padding:0 18px}
 /* Karottenmaul */
 .maul{display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
 .pile{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:150px;transition:transform .4s,opacity .4s}
@@ -291,7 +293,7 @@ button.mo:active{transform:translateY(2px)}
 .stall .barn{position:absolute;bottom:0;width:112px;display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0}
 .stall .barn svg{width:100px;height:86px}
 .stall .barn .f,.stall .barn .lbl{margin-top:4px}
-.stall .barn .lbl{font-size:28px;font-weight:900;background:#fff;border-radius:12px;padding:0 10px;box-shadow:inset 0 0 0 3px #e4d7f2}
+.stall .barn .lbl{font-size:28px;font-weight:900;background:#fff;border-radius:12px;padding:0 10px;box-shadow:inset 0 0 0 3px #cdeee8}
 .stall .barn.pick{animation:float 1.6s ease-in-out infinite;cursor:pointer}
 .stall .barn.pick svg{filter:drop-shadow(0 0 8px #ffcf2e)}
 .stall .barn.bad{animation:shake .4s}
@@ -319,7 +321,7 @@ button.mo:active{transform:translateY(2px)}
 /* Schatzkiste und Wichtel (Leiste über der Aufgabe) */
 .keysbar{display:flex;align-items:center;gap:8px;justify-content:center;padding:2px 0 6px}
 .keysbar .chest{font-size:34px}
-.keysbar .slot{width:40px;height:44px;border-radius:10px;border:3px dashed #e4d7f2;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#5a3cc0;background:#faf6ff}
+.keysbar .slot{width:40px;height:44px;border-radius:10px;border:3px dashed #cdeee8;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#0a7a6f;background:#faf6ff}
 .keysbar .slot.on{border-style:solid;border-color:#ffcf2e;background:#fff8d6;animation:pop .5s}
 .wbar{display:flex;align-items:center;gap:10px;justify-content:center;padding:2px 0 6px;font-weight:800;color:#5a4668}
 .wbar svg{width:46px;height:50px}
@@ -332,13 +334,13 @@ button.mo:active{transform:translateY(2px)}
 #done .dfig .alp>img,#done .dfig .alp>svg{max-width:250px;max-height:52vh}
 .dcard{max-width:600px}
 .sum{font-size:21px;font-weight:700;line-height:1.7}
-.sum b{font-size:24px;color:#5a3cc0}
+.sum b{font-size:24px;color:#0a7a6f}
 .big3{font-size:58px;letter-spacing:4px}
 .big3 .off{filter:grayscale(1);opacity:.25}
 
 /* ---------- Laden, Puzzle, Eltern, Erststart ---------- */
 #shop .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.item{border:0;border-radius:20px;background:#fff;padding:8px;box-shadow:0 4px 0 #d9cbe8;text-align:center;font-weight:800}
+.item{border:0;border-radius:20px;background:#fff;padding:8px;box-shadow:0 4px 0 #bfe4dd;text-align:center;font-weight:800}
 .item b{display:block;font-size:40px}
 .item.own{background:#f0fff0}
 .item.wear{outline:4px solid #2fb35a}
@@ -360,16 +362,16 @@ button.mo:active{transform:translateY(2px)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 #who h1{text-align:center}
 .chars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:960px;margin:0 auto}
-.chr{border:0;border-radius:24px;background:#fff;padding:10px 8px;box-shadow:0 5px 0 #d9cbe8;display:flex;flex-direction:column;align-items:center}
+.chr{border:0;border-radius:24px;background:#fff;padding:10px 8px;box-shadow:0 5px 0 #bfe4dd;display:flex;flex-direction:column;align-items:center}
 .chr svg,.chr img{width:100%;max-width:170px;height:auto}
 .chr b{font-size:24px}
 .chr small{font-size:15px;color:#7d6d8c;font-weight:700}
 .chr.sel{outline:5px solid #2fb35a}
-#nameI{width:100%;max-width:420px;font-size:30px;font-weight:800;padding:8px 16px;border-radius:18px;border:3px solid #d9cbe8;font-family:inherit;color:#3a2d4a;margin:8px 0}
+#nameI{width:100%;max-width:420px;font-size:30px;font-weight:800;padding:8px 16px;border-radius:18px;border:3px solid #bfe4dd;font-family:inherit;color:#3a2d4a;margin:8px 0}
 
 /* ---------- Effekte ---------- */
 #fx{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
-.starfx{position:absolute;left:0;right:0;top:26%;text-align:center;font-weight:900;font-size:28px;color:#5a3cc0;animation:starfx 2s ease-out forwards;text-shadow:0 2px 0 #fff}
+.starfx{position:absolute;left:0;right:0;top:26%;text-align:center;font-weight:900;font-size:28px;color:#0a7a6f;animation:starfx 2s ease-out forwards;text-shadow:0 2px 0 #fff}
 .starfx b{display:block;font-size:96px;line-height:1}
 @keyframes starfx{0%{transform:scale(.2) rotate(-30deg);opacity:0}25%{transform:scale(1.15) rotate(8deg);opacity:1}75%{transform:scale(1);opacity:1}100%{transform:scale(1.3);opacity:0}}
 .conf{position:absolute;top:-40px;font-size:30px;animation:conf 2.4s linear forwards}
@@ -401,7 +403,7 @@ button.mo:active{transform:translateY(2px)}
 .map3d{position:absolute;inset:0;z-index:0}
 .map3d .labs{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .lab3d{position:absolute;left:0;top:0;pointer-events:auto;border:0;border-radius:18px;background:rgba(255,255,255,.94);box-shadow:0 4px 0 #cdbde0,0 6px 14px rgba(40,40,90,.2);padding:5px 12px 6px 30px;display:flex;flex-direction:column;align-items:center;font-weight:800;color:#3a2d4a;min-width:120px;will-change:transform}
-.lab3d b{position:absolute;left:-12px;top:-12px;min-width:34px;height:30px;border-radius:15px;padding:0 6px;background:#7b5cff;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 #5a3cc0}
+.lab3d b{position:absolute;left:-12px;top:-12px;min-width:34px;height:30px;border-radius:15px;padding:0 6px;background:#12b3a3;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 #0a7a6f}
 .lab3d span{font-size:17px;white-space:nowrap}
 .lab3d small{font-size:13px;color:#7d6d8c;white-space:nowrap}
 .lab3d.cur{outline:4px solid #ffcf2e}
@@ -460,12 +462,12 @@ img.f3d{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:
 .gtop h2{margin:0;font-size:21px;color:#fff;text-shadow:0 2px 4px rgba(30,60,100,.5);white-space:nowrap}
 #gPips{display:flex;gap:6px;flex:1;justify-content:center}
 #gPips b{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.7);border:3px solid #fff}
-#gPips b.now{background:#d8ccff;border-color:#7b5cff}
+#gPips b.now{background:#c4f1ea;border-color:#12b3a3}
 #gPips b.y{background:#2fb35a;border-color:#fff}
 #gPips b.h{background:#ffd23f;border-color:#fff}
 #gPips b.n{background:#ff4f8b;border-color:#fff}
 .gqc{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:60px;z-index:3;background:rgba(255,255,255,.95);border-radius:24px;padding:10px 26px;font-size:28px;font-weight:800;box-shadow:0 6px 20px rgba(30,60,110,.25);text-align:center;max-width:80%;pointer-events:none}
-.gqc b{color:#5a3cc0;font-size:34px}
+.gqc b{color:#0a7a6f;font-size:34px}
 .gqc.new{animation:pop .5s}
 .gqc small{display:block;font-size:16px;color:#7d6d8c;font-weight:700}
 .gmsg{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:150px;z-index:3;font-size:24px;font-weight:900;padding:8px 20px;border-radius:20px;display:none;text-align:center;max-width:80%;pointer-events:none}
@@ -482,7 +484,7 @@ img.f3d{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:
 .gb.fast:active,.gb.fast.on{box-shadow:0 3px 0 #c97a10}
 .gb.hide{visibility:hidden}
 @media (max-height:540px){.gb{width:96px;height:84px;font-size:42px}.gb.go{width:170px;font-size:26px}.gqc{font-size:22px;top:52px;padding:6px 18px}.gqc b{font-size:26px}.gmsg{top:120px;font-size:20px}}
-.glab{grid-column:1/-1;font-weight:900;font-size:19px;color:#5a3cc0;margin:4px 2px -2px}
+.glab{grid-column:1/-1;font-weight:900;font-size:19px;color:#0a7a6f;margin:4px 2px -2px}
 .stn.g3{background:linear-gradient(135deg,#fff 55%,#e3f1ff)}
 .stn.g3 .t:after{content:" 3D";font-size:12px;font-weight:900;color:#fff;background:#3e8fe0;border-radius:8px;padding:1px 6px;vertical-align:middle}
 </style>
@@ -490,6 +492,7 @@ img.f3d{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:
 <body>
 <div id="app">
   <div id="hud">
+    <button class="ib menu" id="bMenu" data-act="menu" aria-label="Zum Menü">◀ Menü</button>
     <button class="ib" id="bHome" data-act="home" aria-label="Start">🏠</button>
     <span class="chip" id="hStar" data-act="info" data-k="star">⭐ 0</span><span class="chip" id="hTix" data-act="info" data-k="tix">🎟️ 0</span><span class="chip" id="hFire" data-act="info" data-k="fire">🔥 0</span>
     <span class="sp"></span>
@@ -506,17 +509,15 @@ img.f3d{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:
       <div class="menu">
         <div class="say" id="hSay"></div>
         <button class="btn pink huge" data-act="daily">▶ Heute üben</button>
-        <div class="mlab">Üben</div>
+        <!-- v0.3.0: Laden und Flauschi Land gibt es nur noch im Gesamtmenü (◀ Menü oben links) -->
+        <div class="mlab">Üben &amp; Spielen</div>
         <div class="tiles">
           <button class="tile t-isl" data-act="map"><b>🗺️</b>Zahlen-Reise<small>10 Inseln bis 1000</small></button>
           <button class="tile t-new" data-act="games"><b>🎮</b>3D-Spiele<small>Du steuerst Flauschi</small></button>
-          <button class="tile t-test" data-act="test"><b>🏁</b>Mathetest<small>10 Aufgaben, Stoppuhr</small></button>
         </div>
-        <div class="mlab">Spielen &amp; Belohnung</div>
         <div class="tiles">
-          <button class="tile t-shop" data-act="shop"><b>🛍️</b>Laden<small>Sachen für die Figur</small></button>
+          <button class="tile t-test" data-act="test"><b>🏁</b>Mathetest<small>10 Aufgaben, Stoppuhr</small></button>
           <button class="tile t-puz" data-act="puz"><b>🧩</b>Puzzle<small id="hPuz">Bild aufdecken</small></button>
-          <button class="tile t-land" id="bLand" data-act="land"><b>🎮</b>Flauschi Land<small>mit Tickets</small></button>
         </div>
       </div>
     </div><div class="ver" id="hVer" data-act="about"></div></section>
@@ -544,10 +545,6 @@ img.f3d{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:
 
     <section class="scr" id="done"><div class="dwrap"><div class="dfig"><div class="alp" id="dAlp"></div></div><div class="card dcard" id="dPane"></div></div></section>
 
-    <section class="scr" id="shop">
-      <div class="top"><div id="sAlp"></div><div style="flex:1"><h1><button class="btn alt back" data-act="home">⬅ Zurück</button><span id="shopT">🛍️ Laden</span></h1><p class="say" id="shopMsg"></p></div></div>
-      <h2>Kleidung</h2><div class="grid" id="shopG"></div>
-    </section>
 
     <section class="scr" id="puz"><h1><button class="btn alt back" data-act="home">⬅ Zurück</button>🧩 Puzzle</h1><div id="puzB"></div></section>
 
@@ -556,7 +553,7 @@ img.f3d{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:
 </div>
 <div id="fx"></div>
 <div id="toast"></div>
-<script>window.M_META = {"version":"0.2.0","built":"01.12.2026 21:28","land":"../flauschi-land/","credits":[["Idee, Konzept, Architektur, Projektleitung und Tests","M.G."],["Programmiert von","KI Claude Opus 5.5 (Anthropic)"]],"note":"Unabhängige Lern-App für zuhause. Die Schulhefte (Flex und Flo) dienen nur als Wegweiser für Themen und Aufgabenarten; alle Aufgaben, Bilder und Texte sind neu erzeugt. 3D: three.js (MIT) und Kenney-Modelle (CC0). Keine Daten verlassen das Gerät."};</script>
+<script>window.M_META = {"version":"0.3.0","built":"02.12.2026 22:11","land":"","credits":[["Idee, Konzept, Architektur, Projektleitung und Tests","M.G."],["Programmiert von","KI Claude Opus 5.5 (Anthropic)"]],"note":"Unabhängige Lern-App für zuhause. Die Schulhefte (Flex und Flo) dienen nur als Wegweiser für Themen und Aufgabenarten; alle Aufgaben, Bilder und Texte sind neu erzeugt. 3D: three.js (MIT) und Kenney-Modelle (CC0). Keine Daten verlassen das Gerät."};</script>
 <script>/* Flauschi-Konto v1 – gemeinsames Punktekonto aller Flauschi-Lernapps (Klarinette, Englisch, Mathe, …).
    Vertrag: docs/FLAUSCHI_KONTO.md. Diese Datei wird in jede Lern-App unverändert kopiert (Prüfsumme vergleichen).
    Funktioniert nur, wenn alle Apps unter derselben Herkunft laufen: https://jaibai5.github.io/<app>/
@@ -621,6 +618,45 @@ img.f3d{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:
   function persist() { try { if (root.navigator && navigator.storage && navigator.storage.persist) return navigator.storage.persist(); } catch (e) {} return Promise.resolve(false); }
 
   root.FlauschiKonto = { KEY: KEY, V: V, read: read, earn: earn, spend: spend, setProfile: setProfile, week: week, onChange: onChange, persist: persist, today: today };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* Flauschi-Menü v1 – Verbindung zwischen dem Gesamtmenü (Start, jaibai5.github.io/flauschi/) und allen Flauschi-Apps.
+   Vertrag: docs/FLAUSCHI_MENUE.md. Quelle: Start/shared/menue.js. Jede App kopiert die Datei unverändert (Prüfsumme vergleichen).
+   Keine Daten, kein Netz: nur Adressen, Fachfarben und kleine Helfer. Figur und Name liegen im Flauschi-Konto (konto.js).
+   - FlauschiMenue.APPS        Fächer und Spiele mit Adresse, Fachfarbe und Himmel (Reihenfolge = Reihenfolge im Menü)
+   - FlauschiMenue.guard(id)   beim Start einer App aufrufen: fehlt Figur oder Name, geht es ins Menü zur Figurenwahl (true = Weiterleitung läuft)
+   - FlauschiMenue.home(id)    zurück ins Menü (z. B. Knopf „Menü“), id = eigener App-Name
+   - FlauschiMenue.pickURL(id) Adresse „Figur und Name ändern“ im Menü, danach zurück in die App */
+(function (root) {
+  'use strict';
+  var V = 1, MENU = '../flauschi/';
+  // id = App-Name im Konto (earn), url relativ (alle Seiten liegen unter jaibai5.github.io/)
+  // color = Fachfarbe (Knöpfe, Kopfzeile), dark = Schrift auf hellem Grund, sky = Himmel oben/unten in dieser Farbe
+  var APPS = [
+    { id: 'klarinette', name: 'Klarinette', url: '../flauschi-klarinette/', kind: 'lernen', color: '#ff4f8b', dark: '#b8195a', sky: ['#ff9cc2', '#ffe6f0'] },
+    { id: 'englisch', name: 'Englisch', url: '../flauschi-englisch/', kind: 'lernen', color: '#7b5cff', dark: '#4b2fc4', sky: ['#a996ff', '#ece7ff'] },
+    { id: 'mathe', name: 'Mathe', url: '../flauschi-mathe/', kind: 'lernen', color: '#12b3a3', dark: '#0a7a6f', sky: ['#62d9cb', '#dcf8f3'] },
+    { id: 'flauschi-land', name: 'Flauschi Land', url: '../flauschi-land/', kind: 'spielen', color: '#ffa424', dark: '#b8650a', sky: ['#ffcd6a', '#fff4d9'] }
+  ];
+  var HOME = { id: 'menue', name: 'Menü', color: '#3fa9f5', dark: '#1d6fae', sky: ['#7fd0ff', '#e3f6ff'] };
+
+  function loc() { return root.location || { protocol: 'file:', search: '', href: '' }; }
+  function web() { return /^https?:$/.test(loc().protocol); }
+  function app(id) { for (var i = 0; i < APPS.length; i++) if (APPS[i].id === id) return APPS[i]; return id === HOME.id ? HOME : null; }
+  function q(id) { return app(id) ? '?from=' + encodeURIComponent(id) : ''; }
+  function homeURL(from) { return MENU + q(from); }
+  function pickURL(from) { return MENU + '?wer=1' + (app(from) ? '&from=' + encodeURIComponent(from) : ''); }
+  function appURL(id) { var a = app(id); return a && a.url ? a.url + '?from=menue' : MENU; }
+  // Herkunft aus der Adresse (?from=mathe), sonst null
+  function from() { var m = /[?&]from=([a-z0-9-]+)/.exec(loc().search || ''); return m && app(m[1]) ? m[1] : null; }
+  function konto() { try { return root.FlauschiKonto ? root.FlauschiKonto.read() : null; } catch (e) { return null; } }
+  // Figur und Name fehlen? (ohne Konto: nein, dann läuft die App wie bisher)
+  function needsProfile(k) { k = k || konto(); return !!(k && (!k.char || !String(k.name || '').trim())); }
+  function go(url, replace) { var l = loc(); if (replace && l.replace) l.replace(url); else l.href = url; }
+  function home(fromId) { go(homeURL(fromId)); }
+  function guard(id) { if (!web() || !needsProfile()) return false; go(pickURL(id), true); return true; }
+
+  root.FlauschiMenue = { V: V, MENU: MENU, APPS: APPS, HOME: HOME, app: app, web: web, from: from, homeURL: homeURL, pickURL: pickURL, appURL: appURL, needsProfile: needsProfile, home: home, guard: guard };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>/* Flauschis Mathe-Abenteuer · Aufgaben-Generatoren (ohne DOM, getestet mit tests/test_logic.mjs).
@@ -2087,14 +2123,14 @@ function clouds(scene, n, spread, y) {
   for (let i = 0; i < n; i++) { const c = new T.Group(); [[0, 0, 0.6], [0.6, 0.1, 0.45], [-0.6, -0.05, 0.5], [0.2, 0.3, 0.45]].forEach(b => { const s = new T.Mesh(new T.IcosahedronGeometry(b[2], 1), m); s.position.set(b[0], b[1], 0); c.add(s); }); c.position.set((Math.random() - 0.3) * spread, y + Math.random() * 1.5, -6 - Math.random() * 10); c.sp = 0.1 + Math.random() * 0.15; scene.add(c); list.push(c); }
   return list;
 }
-function numSprites(scene, n) { const a = [], L = ['1', '2', '3', '+', '=', '7', '−', '10']; for (let i = 0; i < n; i++) { const s = K.textSprite(L[i % L.length], { color: ['#ff4f8b', '#7b5cff', '#2fb35a', '#ffb03a'][i % 4], size: 72, h: 0.3 }); s.ph = i / n; scene.add(s); a.push(s); } return a; }
+function numSprites(scene, n) { const a = [], L = ['1', '2', '3', '+', '=', '7', '−', '10']; for (let i = 0; i < n; i++) { const s = K.textSprite(L[i % L.length], { color: ['#ff4f8b', '#12b3a3', '#2fb35a', '#ffb03a'][i % 4], size: 72, h: 0.3 }); s.ph = i / n; scene.add(s); a.push(s); } return a; }
 
 /* ---------- Startbildschirm ---------- */
 A.home = (sec, me, figEl) => {
   T = K.T; A.leave();
   let host = sec.querySelector('.bg3d'); if (!host) { host = document.createElement('div'); host.className = 'bg3d'; sec.insertBefore(host, sec.firstChild); }
   sec.classList.add('g3d');
-  const scene = new T.Scene(); scene.background = K.sky('#7fcfff', '#e6f7ff'); scene.fog = new T.Fog(0xdff3ff, 14, 40);
+  const scene = new T.Scene(); scene.background = K.sky('#5fd3c6', '#e2faf6'); scene.fog = new T.Fog(0xe2faf6, 14, 40); // Himmel in der Fachfarbe Türkis (wie im Gesamtmenü)
   K.lights(scene, { size: 3.2, sx: 3, sz: 5 });
   const cam = new T.PerspectiveCamera(32, 1, 0.1, 80);
   const water = K.water(120, 60, 0x3fbfef); water.position.set(0, 0, -10); scene.add(water);
@@ -2140,7 +2176,7 @@ A.map = (sec, data, cb) => {
   let host = sec.querySelector('.map3d');
   if (!host) { host = document.createElement('div'); host.className = 'map3d'; host.innerHTML = '<div class="labs"></div><div class="hint3d">← wischen →</div>'; sec.appendChild(host); }
   const labs = host.querySelector('.labs'); labs.innerHTML = '';
-  const scene = new T.Scene(); scene.background = K.sky('#6ec8ff', '#d9f2ff'); scene.fog = new T.Fog(0xd9f2ff, 16, 34);
+  const scene = new T.Scene(); scene.background = K.sky('#5fd3c6', '#e2faf6'); scene.fog = new T.Fog(0xe2faf6, 16, 34);
   const L = K.lights(scene, { size: 7, sx: 4, sz: 6 });
   const cam = new T.PerspectiveCamera(38, 1, 0.1, 80);
   const water = K.water(80, 50, 0x3fbfef, { seg: 40 }); scene.add(water);
@@ -2152,7 +2188,7 @@ A.map = (sec, data, cb) => {
     lab.dataset.act = 'isl'; lab.dataset.n = d.n; lab.innerHTML = d.html; labs.appendChild(lab);
     // Hunderter-Schild an einem Pfosten (die Zahl der Insel auf dem Zahlenstrahl)
     const post = new T.Mesh(new T.CylinderGeometry(0.04, 0.05, 1.1, 6), LM(0x8a6a4c)); post.position.set(-1.05, g.top + 0.55, 0.85); g.add(post);
-    const num = K.textSprite(String(d.n * 100), { color: '#5a3cc0', stroke: '#fff', size: 80, h: 0.5 }); num.position.set(-1.05, g.top + 1.3, 0.85); g.add(num);
+    const num = K.textSprite(String(d.n * 100), { color: '#0a7a6f', stroke: '#fff', size: 80, h: 0.5 }); num.position.set(-1.05, g.top + 1.3, 0.85); g.add(num);
     if (d.done) { const f = K.model('pf-flag', { s: 0.9 }); f.position.set(1.05, g.top, 0.55); g.add(f); }
     items.push({ g, lab, d });
   });
@@ -2410,7 +2446,7 @@ G.walker = (host, cfg) => {
     }
     for (let k = 0; k < Math.ceil(len / 2.2) + 4; k++) { const d = K.model(DECO[k % DECO.length], { s: 1.1 + Math.random() * 0.4 }); d.position.set(-3 + k * 2.2 + Math.random(), 0.08, -1.8 - Math.random() * 1.6); d.rotation.y = Math.random() * 6; g.add(d); }
     if (tk.mode === 'stall') {
-      [[tk.a, 0xff8fa3, -1], [tk.b, 0x7cc8ff, 1]].forEach(([v, c, s]) => { const b = barn(c); b.position.set(X(v) + s * 1.0, 0, -0.1); b.rotation.y = -s * 0.35; g.add(b); const l = K.textSprite(String(v), { size: 72, h: 0.5, color: '#5a3cc0' }); l.position.set(X(v) + s * 1.0, 1.75, -0.1); g.add(l); });
+      [[tk.a, 0xff8fa3, -1], [tk.b, 0x7cc8ff, 1]].forEach(([v, c, s]) => { const b = barn(c); b.position.set(X(v) + s * 1.0, 0, -0.1); b.rotation.y = -s * 0.35; g.add(b); const l = K.textSprite(String(v), { size: 72, h: 0.5, color: '#0a7a6f' }); l.position.set(X(v) + s * 1.0, 1.75, -0.1); g.add(l); });
     }
     if (tk.mode === 'stall' || tk.mode === 'sprung') { const p = box(0.06, 1.1, 0.06, 0x8a6a4c); p.position.set(X(tk.start), 0.55, -0.45); g.add(p); const s = K.textSprite(String(tk.start), { size: 72, h: 0.5, color: '#c2185b' }); s.position.set(X(tk.start), 1.3, -0.45); g.add(s); }
     scene.add(g);
@@ -2419,8 +2455,8 @@ G.walker = (host, cfg) => {
   }
   const plant = (v, col) => { const f = K.model('pf-flag', { s: 0.7 }); f.position.set(X(v), 0.2, 0.35); W.g.add(f); W.flags.push(f); };
   const arc = (v0, v1) => { const a = new T.Vector3(X(v0), 0.2, 0.55), b = new T.Vector3(X(v1), 0.2, 0.55), m = a.clone().lerp(b, 0.5); m.y = 0.6 + Math.abs(X(v1) - X(v0)) * 0.25;
-    const tube = new T.Mesh(new T.TubeGeometry(new T.QuadraticBezierCurve3(a, m, b), 24, 0.04, 6), LM(0x7b5cff, 0x2a1a80)); W.g.add(tube);
-    const s = K.textSprite((v1 > v0 ? '+' : '−') + Math.abs(v1 - v0), { size: 64, h: 0.42, color: '#5a3cc0' }); s.position.set(m.x, m.y + 0.35, 0.55); W.g.add(s); };
+    const tube = new T.Mesh(new T.TubeGeometry(new T.QuadraticBezierCurve3(a, m, b), 24, 0.04, 6), LM(0x12b3a3, 0x0a5a52)); W.g.add(tube);
+    const s = K.textSprite((v1 > v0 ? '+' : '−') + Math.abs(v1 - v0), { size: 64, h: 0.42, color: '#0a7a6f' }); s.position.set(m.x, m.y + 0.35, 0.55); W.g.add(s); };
   let marker = null;
   const showMarker = v => { if (marker) W.g.remove(marker); marker = new T.Sprite(new T.SpriteMaterial({ map: K.glowTex('rgba(255,220,60,1)'), transparent: true, depthWrite: false, blending: T.AdditiveBlending })); marker.scale.setScalar(1.2); marker.position.set(X(v), 0.4, 0.4); W.g.add(marker); };
   const nextTask = () => { if (marker) { W.g.remove(marker); marker = null; } if (ti + 1 < cfg.tasks.length) build(ti + 1); else cfg.onEnd && cfg.onEnd(); };
@@ -2477,7 +2513,7 @@ G.walker = (host, cfg) => {
 })();
 </script>
 <script>/* Flauschis Mathe-Abenteuer · Oberfläche. Braucht FL (logic.js), MDRAW (draw.js), MGAMES (games.js), FlauschiKonto (konto.js), optional K3D/K3DAPP (nur Testseite).
-   Bildschirme: who (Erststart), home, map (Zahlenstrahl-Karte), isl (Insel), play (Aufgaben), done (Ergebnis), shop, puz, par.
+   Bildschirme: who (Erststart), home, map (Zahlenstrahl-Karte), isl (Insel), play (Aufgaben), done (Ergebnis), puz, par. Laden, Flauschi Land und Figurenwahl liegen im Gesamtmenü (../flauschi/).
    Sterne und Tickets laufen über das gemeinsame Flauschi-Konto (App-Name 'mathe'), der Lernstand bleibt in flauschi_mathe_v1.
    Für Tests: window.MAPP. */
 (function () {
@@ -2490,6 +2526,9 @@ const DEMO = !!Q.get('demo');
 const APP = 'mathe', KEY = 'flauschi_mathe_v1', SAVE_V = 2;
 const CAP_STARS = 15, CAP_TIX = 6;   // Richtwert je App und Tag (docs/FLAUSCHI_KONTO.md)
 const WEB = /^https?:$/.test(location.protocol);
+// Gesamtmenü (vendor/flauschi-menue/menue.js): Figur, Name, Laden und Flauschi Land liegen dort; „◀ Menü“ führt zurück
+const MN = window.FlauschiMenue || null;
+const MENU_ON = !!(MN && WEB);
 let LS; try { LS = window.localStorage; LS.getItem('x'); } catch (e) { const m = {}; LS = { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: k => { delete m[k]; } }; }
 
 /* ================= Spielstand ================= */
@@ -2573,6 +2612,7 @@ function hud() {
   $('hDay').innerHTML = `<i style="width:${Math.min(100, 100 * d.rounds / goal)}%"></i><span>🎯 ${Math.min(d.rounds, goal)}/${goal}</span>`;
   $('bSnd').textContent = S.mute ? '🔇' : '🔊';
   $('bHome').style.visibility = SCREEN === 'home' || SCREEN === 'who' ? 'hidden' : 'visible';
+  $('bMenu').style.display = SCREEN === 'home' && MENU_ON ? '' : 'none'; $('bHome').style.display = SCREEN === 'home' && MENU_ON ? 'none' : '';
 }
 function show(id) { if (window.K3DAPP) window.K3DAPP.leave(); SCREEN = id; document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id)); hud(); }
 function toast(t, ms) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), ms || 2200); }
@@ -2618,7 +2658,6 @@ function home() {
   const h = new Date().getHours(), nm = me().name ? ' ' + esc(me().name) : '', d = day(), goal = S.set.goal || 3, nx = nextStation();
   const hi = h < 11 ? `Guten Morgen${nm}!` : h < 17 ? `Hallo${nm}!` : `Guten Abend${nm}!`;
   $('hSay').innerHTML = hi + ' ' + (d.rounds >= goal ? 'Tagesziel geschafft! 🎉 Jede Runde bringt trotzdem Karotten.' : `Noch <b>${goal - d.rounds} ${goal - d.rounds === 1 ? 'Runde' : 'Runden'}</b> bis zum Tagesziel.`) + `<br><span class="muted">Als Nächstes: ${nx.ic} ${nx.n}</span>`;
-  const k = konto(); $('bLand').innerHTML = `<b>🎮</b>Flauschi Land<small>${k.tix} 🎟️ Tickets</small>`;
   $('hPuz').textContent = S.pz.open.length + ' von 20 Teilen';
   $('hVer').textContent = 'v' + META.version + (META.built ? ' · ' + META.built : '');
 }
@@ -2849,7 +2888,7 @@ function finish() {
   h += lines.join('<br>') + '</div><div class="row">';
   h += `<button class="btn" data-act="again">🔁 Nochmal</button>`;
   h += `<button class="btn alt" data-act="${R.back === 'home' ? 'home' : 'back'}">${R.back === 'home' ? '🏠 Start' : '🏝️ Zur Insel'}</button>`;
-  h += `<button class="btn pink" data-act="land">🎮 Flauschi Land</button></div>`;
+  h += '</div>';
   $('dPane').innerHTML = h;
   show('done'); $('dAlp').innerHTML = figHTML({ pose: 'cheer', t: 0.15 }); anim('dAlp', 'hop', 1500);
   if (good || wiOk || R.kind === 'schatz') { confetti(); sStar(); }
@@ -2934,39 +2973,7 @@ function wLegen(t) {
   };
 }
 
-/* ================= Laden (wie Klarinette: gleiche Sachen, gleiches Konto) ================= */
-const ITEMS = [
-  { id: 'party', n: 'Partyhut', slot: 'hat', p: 1, ic: '🥳', mi: 1 }, { id: 'shades', n: 'Sonnenbrille', slot: 'eyes', p: 1, ic: '😎', mi: 1 },
-  { id: 'bow', n: 'Fliege', slot: 'neck', p: 1, ic: '🎀', mi: 1 }, { id: 'tailbow', n: 'Schweif-Schleife', slot: 'tail', p: 2, ic: '🎗️', mi: 1 },
-  { id: 'phones', n: 'Kopfhörer', slot: 'hat', p: 2, ic: '🎧', mi: 1 }, { id: 'notes', n: 'Notenwirbel', slot: 'fx', p: 3, ic: '🎵', mi: 2 },
-  { id: 'scarf', n: 'Schal', slot: 'neck', p: 2, ic: '🧣', mi: 2 }, { id: 'flowers', n: 'Blumenkranz', slot: 'hat', p: 2, ic: '🌸', mi: 2 },
-  { id: 'boots', n: 'Gummistiefel', slot: 'feet', p: 2, ic: '👢', mi: 2 }, { id: 'bell', n: 'Glöckchen', slot: 'neck', p: 3, ic: '🔔', mi: 3 },
-  { id: 'fly', n: 'Schmetterling', slot: 'friend', p: 3, ic: '🦋', mi: 3 }, { id: 'blanket', n: 'Kuscheldecke', slot: 'back', p: 3, ic: '🧶', mi: 3 },
-  { id: 'beret', n: 'Künstlerkappe', slot: 'hat', p: 4, ic: '🎨', mi: 4 }, { id: 'hearts', n: 'Herzbrille', slot: 'eyes', p: 4, ic: '💖', mi: 4 },
-  { id: 'starglasses', n: 'Sternenbrille', slot: 'eyes', p: 5, ic: '🌟', mi: 5 }, { id: 'wizard', n: 'Zauberhut', slot: 'hat', p: 5, ic: '🧙', mi: 5 },
-  { id: 'chick', n: 'Küken-Freund', slot: 'friend', p: 5, ic: '🐥', mi: 5 }, { id: 'cape', n: 'Helden-Cape', slot: 'back', p: 6, ic: '🦸', mi: 6 },
-  { id: 'sparkle', n: 'Glitzer', slot: 'fx', p: 6, ic: '✨', mi: 6 }, { id: 'crown', n: 'Krone', slot: 'hat', p: 8, ic: '👑', mi: 6 },
-  { id: 'helmet', n: 'Sturzhelm', slot: 'hat', p: 3, ic: '⛑️', mi: 2 }, { id: 'turbo', n: 'Turbo-Schuhe', slot: 'feet', p: 4, ic: '👟', mi: 3 },
-  { id: 'magnet', n: 'Karotten-Magnet', slot: 'friend', p: 5, ic: '🧲', mi: 4 }, { id: 'wings', n: 'Flügel', slot: 'back', p: 7, ic: '🕊️', mi: 5 }
-];
-const item = id => ITEMS.find(i => i.id === id);
-const needMed = it => (it.mi - 1) * 3;   // Medaillen statt Inseln: je Stufe 3 Medaillen mehr
-function shop(msg, ask) {
-  show('shop'); const k = konto(), mm = medals();
-  if (G3D()) window.K3DAPP.shop($('sAlp'), me()); else $('sAlp').innerHTML = figHTML();
-  $('shopT').textContent = '🛍️ ' + CN() + 's Laden';
-  if (ask) { const x = item(ask); msg = `${x.ic} <b>${x.n}</b> für <b>${x.p} ⭐</b> kaufen?<div class="row" style="justify-content:flex-start"><button class="btn green" data-act="buyok" data-id="${x.id}">✓ Ja, kaufen</button><button class="btn alt" data-act="shop">Nein</button></div>`; }
-  $('shopMsg').innerHTML = msg || `Du hast <b>${k.stars} ⭐</b> und <b>${mm} 🏅</b>. Tippe auf Gekauftes zum An- und Ausziehen.`;
-  $('shopG').innerHTML = ITEMS.map(it => { const own = k.own.indexOf(it.id) >= 0, on = k.wear[it.slot] === it.id, lock = !own && mm < needMed(it);
-    return `<button class="item${own ? ' own' : ''}${on ? ' wear' : ''}${lock ? ' lock' : ''}" data-act="${lock ? 'locked' : own ? 'wear' : 'buy'}" data-id="${it.id}"><b>${it.ic}</b>${it.n}<small>${lock ? '🔒 ab ' + needMed(it) + ' 🏅' : own ? (on ? 'trägt ' + CN() : 'gehört dir') : it.p + ' ⭐'}</small></button>`; }).join('');
-}
-function buy(id) {
-  const it = item(id); if (!FK || DEMO) { toast('Im Vorschau-Modus wird nichts gekauft.'); return shop(); }
-  if (!FK.spend(APP, it.p, 0, 'Laden: ' + it.n)) { sBad(); return shop(`Dafür brauchst du ${it.p} ⭐. Rechne noch ein paar Runden, dann klappt es!`); }
-  const K = FK.read(); if (K.own.indexOf(it.id) < 0) K.own.push(it.id); K.wear[it.slot] = it.id; kontoRaw(K);
-  sStar(); confetti(); shop(`Oh, wie schön! Danke! ${it.ic}`); hud();
-}
-function wear(id) { const it = item(id); if (!FK) return; const K = FK.read(); if (K.wear[it.slot] === it.id) delete K.wear[it.slot]; else K.wear[it.slot] = it.id; if (!DEMO) kontoRaw(K); shop(); }
+/* ================= Laden: seit v0.3.0 im Gesamtmenü (gleiche Sachen, gleiches Konto) ================= */
 
 /* ================= Puzzle (aus v0.1, Bilder neu mit der 2D-Figur) ================= */
 function pzAlp(x, y, w) { return DR.charSVG('alpaka', w, 'pa').replace('<svg ', `<svg x="${x}" y="${y}" width="204" height="246" `); }
@@ -2999,22 +3006,16 @@ function puzzle() {
 function parents(msg) {
   show('par'); const k = konto(), wk = FK ? FK.week(7) : {};
   let h = `<h1><button class="btn alt back" data-act="home">⬅ Zurück</button>👪 Für Eltern</h1>${msg ? `<p class="say">${msg}</p>` : ''}<div class="cols"><div class="card"><h2>Lernstand je Station</h2><table><tr><th>Station</th><th class="r">Aufg.</th><th class="r">sofort ✓</th><th class="r">⌀ Zeit</th><th>Med.</th></tr>`;
-  FL.ISLANDS.forEach(I => { const sts = FL.stationsOf(I.n).filter(s => s.id !== 'schatz'); if (!sts.length) return; h += `<tr><th colspan="5" style="background:#f7f2ff">${I.ic} ${I.n * 100} · ${I.name}${S.wi[I.n] ? ' 🚩' : ''}</th></tr>`;
+  FL.ISLANDS.forEach(I => { const sts = FL.stationsOf(I.n).filter(s => s.id !== 'schatz'); if (!sts.length) return; h += `<tr><th colspan="5" style="background:#effbf8">${I.ic} ${I.n * 100} · ${I.name}${S.wi[I.n] ? ' 🚩' : ''}</th></tr>`;
     sts.forEach(st => { const s = stat(st.id); h += `<tr><td>${st.ic} ${st.n}</td><td class="r">${s.n}</td><td class="r">${s.n ? Math.round(100 * s.ok / s.n) + ' %' : '–'}</td><td class="r">${s.n ? Math.round(s.ms / s.n / 1000) + ' s' : '–'}</td><td>${medal(s.g)}</td></tr>`; }); });
   h += `</table><p class="rule">Gelöst: ${S.tot} · Beste Serie: ${S.comboBest || 0} · Beste Mathetest-Übung: ${S.best ? S.best.ok + ' von 10 in ' + Math.floor(S.best.s / 60) + ':' + ('0' + S.best.s % 60).slice(-2) + ' min' : 'noch keine'}</p>
     <p class="rule">Medaille: 4 von 5 beim ersten Versuch richtig (drei gute Runden = Gold). Wichtel-Fahne: alle 3 Aufgaben der Wichtel-Prüfung gelöst.</p></div>`;
   h += `<div><div class="card"><h2>Flauschi-Konto</h2><p>Jetzt: <b>${k.stars} ⭐</b>, ${k.tix} 🎟️, ${k.own.length} Sachen. Gilt für alle Flauschi-Apps.</p><p class="muted">Letzte 7 Tage: ${Object.keys(wk).length ? Object.entries(wk).map(([a, v]) => `${a} ${v.stars} ⭐ ${v.tix} 🎟️`).join(' · ') : 'noch keine Buchungen'}.<br>Mathe bucht höchstens ${CAP_STARS} ⭐ und ${CAP_TIX} 🎟️ am Tag: 5 Karotten = 1 Stern, ein Ticket je Runde mit mindestens 60 % gelöst.</p></div>
     <div class="card" style="margin-top:12px"><h2>Einstellungen</h2><p>Tagesziel: ${[2, 3, 4, 5].map(g => `<button class="btn ${S.set.goal === g ? '' : 'alt'}" data-act="goal" data-g="${g}" style="font-size:18px;padding:6px 14px">${g} Runden</button>`).join('')}</p>
     <p>Vollbild: ${[['auto', 'Tablet'], ['on', 'an'], ['off', 'aus']].map(f => `<button class="btn ${S.set.full === f[0] ? '' : 'alt'}" data-act="full" data-f="${f[0]}" style="font-size:18px;padding:6px 14px">${f[1]}</button>`).join('')}</p>
-    <p><button class="btn alt" data-act="who2" style="font-size:18px">🐾 Figur und Name</button><button class="btn alt" data-act="reset" style="font-size:18px">Mathe-Lernstand löschen</button></p><p class="muted">Löschen betrifft nur den Mathe-Lernstand, nicht Sterne, Tickets und Sachen im Konto.</p></div>
+    <p><button class="btn alt" data-act="who2" style="font-size:18px">🐾 Figur und Name${MENU_ON ? ' (im Menü)' : ''}</button><button class="btn alt" data-act="reset" style="font-size:18px">Mathe-Lernstand löschen</button></p><p class="muted">Löschen betrifft nur den Mathe-Lernstand, nicht Sterne, Tickets und Sachen im Konto.</p></div>
     <div class="card" style="margin-top:12px" id="about"><h2>ℹ️ Über die App</h2><p><b>Flauschis Mathe-Abenteuer</b> · Version <b>${esc(META.version || '')}</b>${META.built ? ' vom ' + esc(META.built) : ''}</p>${(META.credits || []).map(c => `<p style="margin:2px 0">${esc(c[0])}: <b>${esc(c[1])}</b></p>`).join('')}<p class="muted">${esc(META.note || '')}</p></div></div></div>`;
   $('parB').innerHTML = h;
-}
-
-/* ================= Flauschi Land ================= */
-function openLand() {
-  if (!WEB || !META.land) { toast('🎮 Flauschi Land gibt es auf der Testseite im Internet. Deine Tickets warten dort.', 3500); return; }
-  save(); location.href = META.land + '?from=mathe';
 }
 
 /* ================= Bedienung ================= */
@@ -3028,10 +3029,11 @@ document.addEventListener('click', e => {
   if (a === 'home') { R = null; clearInterval(tmr); home(); }
   else if (a === 'quit' || a === 'back') { const r = R; if (a === 'quit') { R = null; clearInterval(tmr); } if (!r || r.back === 'home') home(); else if (r.back === 'games') gamesView(); else island(ISL_VIEW); }
   else if (a === 'snd') { S.mute = !S.mute; save(); hud(); if (!S.mute) sOk(); }
-  else if (a === 'info') { const k = b.dataset.k; toast(k === 'star' ? '⭐ Sterne: 5 Karotten = 1 Stern. Damit kaufst du im Laden ein.' : k === 'tix' ? '🎟️ Tickets: eins je geschaffte Runde. Damit spielst du in Flauschi Land.' : k === 'fire' ? '🔥 So viele Tage hintereinander hast du gerechnet.' : k === 'car' ? '🥕 Jede richtige Aufgabe bringt eine Karotte. 5 Karotten = 1 Stern.' : '🎯 Tagesziel: so viele Runden heute.', 3200); }
+  else if (a === 'info') { const k = b.dataset.k; toast(k === 'star' ? '⭐ Sterne: 5 Karotten = 1 Stern. Damit kaufst du im Laden im Menü ein.' : k === 'tix' ? '🎟️ Tickets: eins je geschaffte Runde. Damit spielst du in Flauschi Land (im Menü).' : k === 'fire' ? '🔥 So viele Tage hintereinander hast du gerechnet.' : k === 'car' ? '🥕 Jede richtige Aufgabe bringt eine Karotte. 5 Karotten = 1 Stern.' : '🎯 Tagesziel: so viele Runden heute.', 3200); }
   else if (a === 'pickchar') { WHO_SEL = b.dataset.id; document.querySelectorAll('.chr').forEach(x => x.classList.toggle('sel', x === b)); }
   else if (a === 'namesave') { const n = ($('nameI').value || '').replace(/[<>&"'`\\{}]/g, '').trim().slice(0, 20); if (!n) { toast('Schreib deinen Namen.'); return; } S.name = n; S.char = WHO_SEL; save(); if (FK && !DEMO) { FK.setProfile({ name: n, char: WHO_SEL }); const K = FK.read(); K.char = WHO_SEL; kontoRaw(K); } home(); }
-  else if (a === 'who2') who(true);
+  else if (a === 'who2') { if (MENU_ON) { save(); location.href = MN.pickURL(APP); } else who(true); }
+  else if (a === 'menu') { save(); MN.home(APP); }
   else if (a === 'daily') startRound('daily');
   else if (a === 'map') map();
   else if (a === 'maplist') { MAPLIST = !MAPLIST; map(); }
@@ -3048,18 +3050,12 @@ document.addEventListener('click', e => {
   else if (a === 'opt') choose(+b.dataset.i, b);
   else if (a === 'wg') { if (!busy && W && W.tap2) W.tap2(+b.dataset.i, +b.dataset.d); }
   else if (a === 'wl') { if (!busy && W) { if (b.dataset.add) W.add(+b.dataset.add); else W.rm(+b.dataset.rm); } }
-  else if (a === 'shop') shop();
-  else if (a === 'buy') shop(null, b.dataset.id);
-  else if (a === 'buyok') buy(b.dataset.id);
-  else if (a === 'wear') wear(b.dataset.id);
-  else if (a === 'locked') { const it = item(b.dataset.id); toast(`🔒 ${it.n} gibt es ab ${needMed(it)} Medaillen. Du hast ${medals()} 🏅.`, 3000); }
   else if (a === 'puz') puzzle();
   else if (a === 'par') parents();
   else if (a === 'about') parents();
   else if (a === 'goal') { S.set.goal = +b.dataset.g; save(); parents('Tagesziel: ' + S.set.goal + ' Runden.'); }
   else if (a === 'full') { S.set.full = b.dataset.f; save(); parents(); }
   else if (a === 'reset') { if (window.confirm('Wirklich den Mathe-Lernstand löschen? Medaillen, Puzzle und Statistik sind dann weg. Sterne und Sachen im Konto bleiben.')) { const n = S.name, c = S.char; S = fresh(); S.name = n; S.char = c; save(); parents('Mathe-Lernstand gelöscht.'); } }
-  else if (a === 'land') openLand();
 });
 document.addEventListener('keydown', e => {
   if (SCREEN !== 'play') return;
@@ -3070,11 +3066,11 @@ if (FK) FK.onChange(() => { hud(); if (SCREEN === 'home') home(); });
 window.addEventListener('pageshow', e => { if (e.persisted) { hud(); if (SCREEN === 'home') home(); } });
 
 /* ================= Start, 3D, Testhilfen ================= */
-// ?demo=<Station>&i=<Variante> zeigt eine Aufgabe direkt (Sichtprüfung, nichts wird gespeichert). Außerdem ?demo=shop|puz|map|isl&n=3|games|wichtel&n=3|schatz|done
+// ?demo=<Station>&i=<Variante> zeigt eine Aufgabe direkt (Sichtprüfung, nichts wird gespeichert). Außerdem ?demo=puz|map|isl&n=3|games|wichtel&n=3|schatz|done
 function demo() {
   const d = Q.get('demo'), n = +(Q.get('n') || 3), i = Q.get('i');
   if (!S.name) S.name = 'Mia';
-  if (d === 'shop') return shop(); if (d === 'puz') { S.pz.open = [0, 1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 13, 14, 16, 17, 18]; S.pz.i = n % 3; return puzzle(); }
+  if (d === 'puz') { S.pz.open = [0, 1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 13, 14, 16, 17, 18]; S.pz.i = n % 3; return puzzle(); }
   if (d === 'map') return map(); if (d === 'isl') return island(n); if (d === 'games') return gamesView(); if (d === 'home') return home();
   if (d === 'wichtel') return startRound('wichtel', { isl: n }); if (d === 'schatz') return startRound('schatz'); if (d === 'par') return parents();
   if (d === 'done') { startRound('plus'); R.first = 4; R.solved = 5; R.comboMax = 4; R.i = 4; return finish(); }
@@ -3082,10 +3078,16 @@ function demo() {
   if (FL.station(d)) { ISL_VIEW = FL.station(d).isl; startRound(d); if (i != null) { const t = FL.station(d).v[+i](); t.sid = d; R.tasks[0] = t; showTask(); } return; }
   home();
 }
-function start() { if (DEMO) demo(); else who(); }
+function start() {
+  if (DEMO) return demo();
+  // alter Mathe-Name (v0.1) ins Konto, dann: ohne Figur oder Namen ins Gesamtmenü (kommt danach hierher zurück)
+  const k = konto(); if (FK && !k.name && S.name) FK.setProfile({ name: S.name, char: S.char || 'alpaka' });
+  if (MENU_ON && MN.guard(APP)) return;
+  who();
+}
 start();
 if (window.K3D) window.K3D.ready.then(() => {
-  if (SCREEN === 'home') home(); else if (SCREEN === 'map') map(); else if (SCREEN === 'shop') shop(); else if (SCREEN === 'who') who(true);
+  if (SCREEN === 'home') home(); else if (SCREEN === 'map') map(); else if (SCREEN === 'who') who(true);
   else if (SCREEN === 'play' && R) { $('pAlp').innerHTML = figHTML({ cls: 'f3d' }); $('tb').querySelectorAll('.fig').forEach(f => { const fl = f.querySelector('.mini'); if (fl) fl.outerHTML = miniHTML(); }); } else if (SCREEN === 'done') $('dAlp').innerHTML = figHTML({ pose: 'cheer', t: 0.15 });
 });
 window.MAPP = { startGame, get S() { return S; }, get R() { return R; }, get W() { return W; }, task, get screen() { return SCREEN; }, get busy() { return busy || locked; }, konto, startRound, home, map, island, finish, next, ok, wrong, correct };

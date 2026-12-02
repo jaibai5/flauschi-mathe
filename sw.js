@@ -6,7 +6,7 @@
    - Alles andere (Symbole, vendor/): aus dem Speicher, sonst aus dem Netz und dann gespeichert.
    Der Spielstand liegt in localStorage und wird hier nie angefasst. */
 'use strict';
-const SW = {"version":"0.2.0","cache":"fm-0.2.0-1f61f93792","core":["./","index.html","manifest.webmanifest","icons/icon.svg","icons/icon-192.png","icons/icon-512.png"],"extra":["vendor/three-0.187.0/three.module.js","vendor/three-0.187.0/three.core.js","assets/welt.bin"]};
+const SW = {"version":"0.3.0","cache":"fm-0.3.0-8ca5e3a740","core":["./","index.html","manifest.webmanifest","icons/icon.svg","icons/icon-192.png","icons/icon-512.png"],"extra":["vendor/three-0.187.0/three.module.js","vendor/three-0.187.0/three.core.js","assets/welt.bin"]};
 
 self.addEventListener('install', e => {
   // core muss vollständig ankommen; extra (große Bibliotheken) nur versuchen
