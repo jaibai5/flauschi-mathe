@@ -491,6 +491,7 @@ img.f3d{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:
 /* ---------- Blaues Heft (src/heft.js): Arbeitsblatt zum Tippen, Ziffernblock rechts ---------- */
 .t-heft{background:linear-gradient(160deg,#5b8def,#2f5fc4)}
 #heft.sheetv{padding:0;overflow:hidden}
+#heft.sheetv #heftB{height:100%}
 #heft .hintro{margin:0 4px 10px;font-size:18px}
 .hpages{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .hpage{border:0;border-radius:22px;background:#fff;box-shadow:0 5px 0 #bcd0f5;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:118px}
@@ -499,8 +500,8 @@ img.f3d{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:
 .hpage:active{transform:translateY(3px);box-shadow:0 2px 0 #bcd0f5}
 .hprc{margin-top:14px;font-size:18px}.hprc .btn{font-size:18px;padding:8px 16px}
 .hwrap{display:flex;height:100%}
-.hleft{flex:1;min-width:0;overflow-y:auto;padding:8px 12px 30px}
-.htop{display:flex;align-items:center;gap:4px;position:sticky;top:-8px;z-index:3;background:rgba(240,251,249,.94);padding:6px 4px;border-radius:0 0 16px 16px}
+.hleft{flex:1;min-width:0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 12px 30px}
+.htop{display:flex;align-items:center;gap:4px;position:sticky;top:-8px;z-index:3;background:#effaf8;padding:6px 4px;border-radius:0 0 16px 16px;box-shadow:0 4px 8px -6px rgba(90,70,104,.3)}
 .htop h2{margin:0 6px;font-size:21px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .htop .btn.back,.btn.sm{font-size:17px;padding:7px 12px;margin:2px}
 .hpmc{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0;font-size:17px}.hpmc .btn{font-size:17px;padding:8px 14px}
@@ -681,7 +682,7 @@ table.htab th{font-size:17px;color:#5a4668}
 <div id="fx"></div>
 <div id="toast"></div>
 <div id="hprint"></div>
-<script>window.M_META = {"version":"0.4.0","built":"03.12.2026 20:42","land":"","credits":[["Idee, Konzept, Architektur, Projektleitung und Tests","M.G."],["Programmiert von","KI Claude Opus 5.5 (Anthropic)"]],"note":"Unabhängige Lern-App für zuhause. Die Schulhefte (Flex und Flo) dienen nur als Wegweiser für Themen und Aufgabenarten; alle Aufgaben, Bilder und Texte sind neu erzeugt. 3D: three.js (MIT) und Kenney-Modelle (CC0). Keine Daten verlassen das Gerät."};</script>
+<script>window.M_META = {"version":"0.4.1","built":"03.12.2026 20:48","land":"","credits":[["Idee, Konzept, Architektur, Projektleitung und Tests","M.G."],["Programmiert von","KI Claude Opus 5.5 (Anthropic)"]],"note":"Unabhängige Lern-App für zuhause. Die Schulhefte (Flex und Flo) dienen nur als Wegweiser für Themen und Aufgabenarten; alle Aufgaben, Bilder und Texte sind neu erzeugt. 3D: three.js (MIT) und Kenney-Modelle (CC0). Keine Daten verlassen das Gerät."};</script>
 <script>/* Flauschi-Konto v1 – gemeinsames Punktekonto aller Flauschi-Lernapps (Klarinette, Englisch, Mathe, …).
    Vertrag: docs/FLAUSCHI_KONTO.md. Diese Datei wird in jede Lern-App unverändert kopiert (Prüfsumme vergleichen).
    Funktioniert nur, wenn alle Apps unter derselben Herkunft laufen: https://jaibai5.github.io/<app>/
