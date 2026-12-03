@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#12b3a3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mathe">
 <title>Flauschis Mathe-Abenteuer</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg">
@@ -14,7 +18,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;font-family:"Trebuchet MS","Segoe UI",Roboto,Arial,sans-serif;color:#3a2d4a;background:linear-gradient(160deg,#fff4fb 0%,#eef6ff 55%,#f1fff0 100%);-webkit-user-select:none;user-select:none}
 button{font-family:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
-#app{position:fixed;inset:0;display:flex;flex-direction:column}
+#app{position:fixed;inset: 0; /* Notch und Home-Leiste (iPhone/iPad), sonst 0 */ top: env(safe-area-inset-top, 0px); right: env(safe-area-inset-right, 0px); bottom: env(safe-area-inset-bottom, 0px); left: env(safe-area-inset-left, 0px);display:flex;flex-direction:column}
 #hud{display:flex;align-items:center;gap:8px;padding:6px 10px;min-height:54px;background:rgba(255,255,255,.78);box-shadow:0 2px 8px rgba(90,70,104,.12);z-index:5}
 #hud .sp{flex:1}
 .chip{display:inline-flex;align-items:center;gap:4px;background:#fff;border:2px solid #cdeee8;border-radius:22px;padding:4px 12px;font-weight:800;font-size:20px;white-space:nowrap}
@@ -433,6 +437,8 @@ img.f3d{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:
   .pbody{grid-template-columns:180px 1fr 220px}
   .scene.water{height:160px}
 }
+/* kleine Handys quer (iPhone SE 667 px): Kopfzeile passt ganz hinein */
+@media (max-width:720px){#hud{gap:4px;padding:4px 6px}.chip{font-size:15px;padding:2px 7px}#hDay{min-width:0}.ib{width:38px;font-size:19px}.chip.car{font-size:13px;padding:2px 5px}}
 @media (max-height:540px){
   #hud{min-height:44px;padding:4px 8px}.chip{font-size:17px;padding:2px 10px}.ib{height:38px;width:42px;font-size:21px}#hDay{min-width:96px}
   #home .say{font-size:17px;padding:6px 12px}#home .menu{gap:3px}.mlab{font-size:12px;margin:0 8px -2px}
@@ -682,7 +688,7 @@ table.htab th{font-size:17px;color:#5a4668}
 <div id="fx"></div>
 <div id="toast"></div>
 <div id="hprint"></div>
-<script>window.M_META = {"version":"0.4.1","built":"03.12.2026 20:48","land":"","credits":[["Idee, Konzept, Architektur, Projektleitung und Tests","M.G."],["Programmiert von","KI Claude Opus 5.5 (Anthropic)"]],"note":"Unabhängige Lern-App für zuhause. Die Schulhefte (Flex und Flo) dienen nur als Wegweiser für Themen und Aufgabenarten; alle Aufgaben, Bilder und Texte sind neu erzeugt. 3D: three.js (MIT) und Kenney-Modelle (CC0). Keine Daten verlassen das Gerät."};</script>
+<script>window.M_META = {"version":"0.5.0","built":"03.12.2026 21:38","land":"","credits":[["Idee, Konzept, Architektur, Projektleitung und Tests","M.G."],["Programmiert von","KI Claude Opus 5.5 (Anthropic)"]],"note":"Unabhängige Lern-App für zuhause. Die Schulhefte (Flex und Flo) dienen nur als Wegweiser für Themen und Aufgabenarten; alle Aufgaben, Bilder und Texte sind neu erzeugt. 3D: three.js (MIT) und Kenney-Modelle (CC0). Keine Daten verlassen das Gerät."};</script>
 <script>/* Flauschi-Konto v1 – gemeinsames Punktekonto aller Flauschi-Lernapps (Klarinette, Englisch, Mathe, …).
    Vertrag: docs/FLAUSCHI_KONTO.md. Diese Datei wird in jede Lern-App unverändert kopiert (Prüfsumme vergleichen).
    Funktioniert nur, wenn alle Apps unter derselben Herkunft laufen: https://jaibai5.github.io/<app>/
@@ -749,16 +755,18 @@ table.htab th{font-size:17px;color:#5a4668}
   root.FlauschiKonto = { KEY: KEY, V: V, read: read, earn: earn, spend: spend, setProfile: setProfile, week: week, onChange: onChange, persist: persist, today: today };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
-<script>/* Flauschi-Menü v2 – Verbindung zwischen dem Gesamtmenü (Start, jaibai5.github.io/flauschi/) und allen Flauschi-Apps.
+<script>/* Flauschi-Menü v3 – Verbindung zwischen dem Gesamtmenü (Start, jaibai5.github.io/flauschi/) und allen Flauschi-Apps.
    Vertrag: docs/FLAUSCHI_MENUE.md. Quelle: Start/shared/menue.js. Jede App kopiert die Datei unverändert (Prüfsumme vergleichen).
    Keine Daten, kein Netz: nur Adressen, Fachfarben und kleine Helfer. Figur und Name liegen im Flauschi-Konto (konto.js).
    - FlauschiMenue.APPS        Fächer und Spiele mit Adresse, Fachfarbe und Himmel (Reihenfolge = Reihenfolge im Menü)
    - FlauschiMenue.guard(id)   beim Start einer App aufrufen: fehlt Figur oder Name, geht es ins Menü zur Figurenwahl (true = Weiterleitung läuft)
    - FlauschiMenue.home(id)    zurück ins Menü (z. B. Knopf „Menü“), id = eigener App-Name
-   - FlauschiMenue.pickURL(id) Adresse „Figur und Name ändern“ im Menü, danach zurück in die App */
+   - FlauschiMenue.pickURL(id) Adresse „Figur und Name ändern“ im Menü, danach zurück in die App
+   - v3: Dreh-Hinweis „Bitte quer halten“ auf Touch-Geräten im Hochformat (kommt von selbst; Farbe der App über guard(id) oder dreh(id)).
+     FlauschiMenue.hoch() = gerade Hochformat mit Hinweis; Ereignis 'flauschi-dreh' auf window (detail.hoch), z. B. um ein Spiel anzuhalten. */
 (function (root) {
   'use strict';
-  var V = 2, MENU = '../flauschi/';
+  var V = 3, MENU = '../flauschi/';
   // id = App-Name im Konto (earn), url relativ (alle Seiten liegen unter jaibai5.github.io/)
   // color = Fachfarbe (Knöpfe, Kopfzeile), dark = Schrift auf hellem Grund, sky = Himmel oben/unten in dieser Farbe
   var APPS = [
@@ -785,9 +793,45 @@ table.htab th{font-size:17px;color:#5a4668}
   function needsProfile(k) { k = k || konto(); return !!(k && (!k.char || !String(k.name || '').trim())); }
   function go(url, replace) { var l = loc(); if (replace && l.replace) l.replace(url); else l.href = url; }
   function home(fromId) { go(homeURL(fromId)); }
-  function guard(id) { if (!web() || !needsProfile()) return false; go(pickURL(id), true); return true; }
+  function guard(id) { dreh(id); if (!web() || !needsProfile()) return false; go(pickURL(id), true); return true; }
 
-  root.FlauschiMenue = { V: V, MENU: MENU, APPS: APPS, HOME: HOME, app: app, web: web, from: from, homeURL: homeURL, pickURL: pickURL, appURL: appURL, needsProfile: needsProfile, home: home, guard: guard };
+  // v3: Dreh-Hinweis. Nur Geräte, die man mit dem Finger bedient (Tablet, Handy), im Hochformat; nie am Computer mit Maus und nie beim Drucken.
+  // Ein Gerät (3D aus CSS) dreht sich quer; der Hinweis liegt über allem und fängt alle Tipper ab.
+  var DQ = '(orientation: portrait) and (pointer: coarse)'; // nur Hauptzeiger Finger: Laptops mit Touchscreen und Maus zeigen nichts
+  var DCSS = '#flauschi-dreh{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;flex-direction:column;align-items:center;justify-content:center;gap:3vh;padding:24px;text-align:center;font-family:system-ui,"Segoe UI",Roboto,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none}' +
+    '@media ' + DQ + '{#flauschi-dreh{display:flex}}@media print{#flauschi-dreh{display:none!important}}' +
+    '#flauschi-dreh .fd-st{perspective:600px}' +
+    '#flauschi-dreh .fd-ph{position:relative;width:26vw;height:44vw;max-width:150px;max-height:250px;border-radius:5vw;background:linear-gradient(145deg,#fff,#d9d4e6);box-shadow:inset -6px -8px 0 rgba(0,0,0,.12),inset 4px 5px 0 rgba(255,255,255,.9),0 18px 30px rgba(40,25,70,.35);animation:fd-turn 2.6s ease-in-out infinite;transform-style:preserve-3d}' +
+    '#flauschi-dreh .fd-sc{position:absolute;left:12%;right:12%;top:9%;bottom:14%;border-radius:2.5vw;box-shadow:inset 0 3px 8px rgba(0,0,0,.35)}' +
+    '#flauschi-dreh .fd-bt{position:absolute;left:50%;bottom:4%;width:12%;height:6%;margin-left:-6%;border-radius:50%;background:#bdb5cf;box-shadow:inset 0 2px 2px rgba(0,0,0,.25)}' +
+    '#flauschi-dreh b{font-size:7vw;font-weight:900;text-shadow:0 3px 0 rgba(255,255,255,.7)}#flauschi-dreh span{font-size:4.6vw;font-weight:700;opacity:.85}' +
+    '@keyframes fd-turn{0%,22%{transform:rotateX(14deg) rotateY(-18deg) rotateZ(0)}55%,88%{transform:rotateX(14deg) rotateY(-18deg) rotateZ(-90deg)}100%{transform:rotateX(14deg) rotateY(-18deg) rotateZ(0)}}' +
+    '@media (prefers-reduced-motion:reduce){#flauschi-dreh .fd-ph{animation:none;transform:rotateX(14deg) rotateY(-18deg) rotateZ(-90deg)}}';
+  var D = { mq: null, el: null, col: HOME };
+  function hoch() { return !!(D.mq && D.mq.matches); }
+  function paint() {
+    var e = D.el, c = D.col; if (!e) return;
+    e.style.background = 'linear-gradient(' + c.sky[0] + ',' + c.sky[1] + ')'; e.style.color = c.dark;
+    var sc = e.querySelector('.fd-sc'); if (sc) sc.style.background = 'linear-gradient(160deg,' + c.color + ',' + c.dark + ')';
+  }
+  function dreh(id) { var a = app(id); if (a) D.col = a; paint(); }
+  function drehInit() {
+    var d = root.document; if (!d || !d.createElement || !root.matchMedia || D.mq) return;
+    try { D.mq = root.matchMedia(DQ); } catch (e) { return; }
+    var put = function () {
+      if (D.el || !d.body) return;
+      var st = d.createElement('style'); st.textContent = DCSS; (d.head || d.body).appendChild(st);
+      var el = d.createElement('div'); el.id = 'flauschi-dreh'; el.setAttribute('role', 'alert');
+      el.innerHTML = '<div class="fd-st"><div class="fd-ph"><div class="fd-sc"></div><div class="fd-bt"></div></div></div><b>Bitte quer halten</b><span>Dreh das Gerät zur Seite, dann geht es weiter.</span>';
+      d.body.appendChild(el); D.el = el; paint();
+    };
+    if (d.body) put(); else d.addEventListener('DOMContentLoaded', put);
+    var tell = function () { try { root.dispatchEvent(new root.CustomEvent('flauschi-dreh', { detail: { hoch: hoch() } })); } catch (e) {} };
+    if (D.mq.addEventListener) D.mq.addEventListener('change', tell); else if (D.mq.addListener) D.mq.addListener(tell);
+  }
+  drehInit();
+
+  root.FlauschiMenue = { V: V, MENU: MENU, APPS: APPS, HOME: HOME, app: app, web: web, from: from, homeURL: homeURL, pickURL: pickURL, appURL: appURL, needsProfile: needsProfile, home: home, guard: guard, hoch: hoch, dreh: dreh };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>/* Flauschis Mathe-Abenteuer · Aufgaben-Generatoren (ohne DOM, getestet mit tests/test_logic.mjs).
@@ -3384,7 +3428,7 @@ const medal = g => g >= 3 ? '🥇' : g === 2 ? '🥈' : g === 1 ? '🥉' : '';
 const medals = () => FL.STATIONS.reduce((a, s) => a + (stat(s.id).g || 0), 0) + Object.keys(S.wi).length;
 
 // Vollbild wie Klarinette und Englisch: beim ersten Tippen, 'auto' nur auf Tablets
-const TABLET = /Silk|Android|iPad/i.test(navigator.userAgent) || !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);
+const TABLET = /Silk|Android|iPad/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) /* iPad gibt sich als Mac aus */ || !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);
 function fullOn() {
   const m = S.set.full || 'auto'; if (m === 'off' || (m === 'auto' && !TABLET)) return;
   const d = document, el = d.documentElement;
