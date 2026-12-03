@@ -487,6 +487,130 @@ img.f3d{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:
 .glab{grid-column:1/-1;font-weight:900;font-size:19px;color:#0a7a6f;margin:4px 2px -2px}
 .stn.g3{background:linear-gradient(135deg,#fff 55%,#e3f1ff)}
 .stn.g3 .t:after{content:" 3D";font-size:12px;font-weight:900;color:#fff;background:#3e8fe0;border-radius:8px;padding:1px 6px;vertical-align:middle}
+
+/* ---------- Blaues Heft (src/heft.js): Arbeitsblatt zum Tippen, Ziffernblock rechts ---------- */
+.t-heft{background:linear-gradient(160deg,#5b8def,#2f5fc4)}
+#heft.sheetv{padding:0;overflow:hidden}
+#heft .hintro{margin:0 4px 10px;font-size:18px}
+.hpages{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.hpage{border:0;border-radius:22px;background:#fff;box-shadow:0 5px 0 #bcd0f5;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:118px}
+.hpage b{font-size:28px;color:#2f5fc4}.hpage span{font-size:19px;font-weight:800}.hpage small{font-size:14px;color:#7d6d8c;font-weight:700}
+.hpage em{font-style:normal;font-weight:800;color:#1d7d3c;font-size:15px;margin-top:auto}
+.hpage:active{transform:translateY(3px);box-shadow:0 2px 0 #bcd0f5}
+.hprc{margin-top:14px;font-size:18px}.hprc .btn{font-size:18px;padding:8px 16px}
+.hwrap{display:flex;height:100%}
+.hleft{flex:1;min-width:0;overflow-y:auto;padding:8px 12px 30px}
+.htop{display:flex;align-items:center;gap:4px;position:sticky;top:-8px;z-index:3;background:rgba(240,251,249,.94);padding:6px 4px;border-radius:0 0 16px 16px}
+.htop h2{margin:0 6px;font-size:21px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.htop .btn.back,.btn.sm{font-size:17px;padding:7px 12px;margin:2px}
+.hpmc{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0;font-size:17px}.hpmc .btn{font-size:17px;padding:8px 14px}
+.hmsg{background:#fff;border-radius:16px;padding:8px 14px;margin:6px 0;font-size:18px;font-weight:700;box-shadow:0 3px 10px rgba(90,70,104,.1)}
+.hmsg.ok{background:#e6f9ee;color:#137a43}.hmsg.warn{background:#fff4e0}
+.sheet{text-align:left;background:#fff;border-radius:20px;padding:6px 16px 10px;box-shadow:0 6px 18px rgba(90,70,104,.1)}
+.hend{text-align:center;padding:10px}
+.hpad{width:206px;flex:none;display:flex;flex-direction:column;gap:8px;padding:10px 10px 12px;background:rgba(255,255,255,.6)}
+.hpk{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;flex:1;max-height:340px}
+.hpk .key{min-height:46px}.hpk .key.nx{color:#12b3a3}.hpk.sym .key{font-size:30px}
+.hpad .btn{margin:0;min-height:56px;font-size:22px}
+.hex{padding:10px 0 12px;border-bottom:2px dashed #dff2ee}
+.hex:last-child{border-bottom:0}
+.hq{display:flex;gap:10px;align-items:flex-start;font-size:19px;font-weight:800;line-height:1.3}
+.hn{flex:none;width:32px;height:32px;border-radius:50%;background:#12b3a3;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:19px}
+.hq .ref{color:#7d6d8c;font-size:14px;font-weight:700}
+.hbody{font-size:21px;font-weight:700;margin:8px 0 0 42px}
+.htip{margin:4px 0 0 42px;font-size:17px;color:#a45a00;font-weight:700}
+.hf{display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:40px;padding:0 6px;margin:2px 3px;border-radius:10px;background:#eefbf8;box-shadow:inset 0 0 0 2px #b5e9e0;font-weight:800;font-size:21px;color:#0a7a6f;vertical-align:middle;cursor:pointer;font-family:inherit}
+.hf.ks{min-width:40px;width:40px;padding:0;border-radius:50%;font-size:23px}
+.hf.kl{min-width:38px;color:#c2185b}
+.hf.kc{min-width:28px;width:28px;height:28px;padding:0;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #9fd9cf;font-size:16px}
+.hf.kc.on{background:#12b3a3;box-shadow:none}.hf.kc.on::after{content:'✓';color:#fff;font-weight:900}
+.hf.circ{border-radius:50%/50%;box-shadow:inset 0 0 0 3px #12b3a3}
+.hf.cur{box-shadow:inset 0 0 0 3px #12b3a3;background:#fff}
+.hf.good{box-shadow:inset 0 0 0 3px #2fb35a;background:#e6f9ee;color:#137a43}
+.hf.kc.good{background:#2fb35a}
+.hf.bad{box-shadow:inset 0 0 0 3px #ff5a5a;background:#ffe9e9;color:#c62828}
+.hf.kc.bad{background:#ff5a5a}
+.hf.shown{box-shadow:inset 0 0 0 3px #5aa2ff;background:#e3f0ff;color:#1c5fb8}
+.hg{display:grid;gap:8px 22px}
+.hg.c1{grid-template-columns:1fr}.hg.c2{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.hg.c3{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
+.hg.c4{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}.hg.c5{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.hi{display:flex;gap:6px;align-items:flex-start;min-width:0}
+.hl{font-weight:800;color:#7d6d8c;min-width:22px;padding-top:8px}
+.hcell{flex:1;min-width:0}
+.hrow{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:4px}
+.hp{white-space:nowrap}.hp .lt,td.lt{font-weight:900;color:#2f5fc4;margin-right:2px}
+.seq{line-height:2.05}
+.rg{font-size:18px;color:#5a4668}
+.eqn,.hcmp{white-space:nowrap;line-height:1.95}
+.sg{display:inline-block;min-width:26px;text-align:center;font-weight:900}
+.hze{display:inline-block;min-width:96px}
+.nums{color:#5a4668;margin-bottom:2px}
+.pbox{border:2px solid #cdeee8;border-radius:12px;padding:6px 10px 6px 44px;display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:4px;position:relative;min-height:46px}
+.pbox .sg{position:absolute;left:6px;top:6px;background:#e9f8f5;border-radius:8px;line-height:30px}
+.pr .sg{width:28px}
+table.htab{border-collapse:collapse;margin-top:8px}
+table.htab th,table.htab td{border:2px solid #d7efea;padding:2px 6px;text-align:center;white-space:nowrap}
+table.htab th{font-size:17px;color:#5a4668}
+.nb{display:inline-block;min-width:44px;font-weight:900;text-align:center}
+.vn{white-space:nowrap}.vn .nb{min-width:46px}
+.vb+div{white-space:nowrap}
+.card2{background:#f6fffd;border:2px solid #cdeee8;border-radius:14px;padding:8px 10px;font-size:18px;height:100%;line-height:1.5}
+.vb{color:#5a4668}.vb u{display:inline-block;width:36px;border-bottom:2px solid #5a4668;text-decoration:none}
+.keys2{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
+.key2{display:inline-flex;align-items:center;gap:8px;border:2px solid #f0c419;border-radius:20px 8px 8px 20px;background:#fff8d6;padding:2px 10px 2px 14px;font-size:19px}
+.key2 i{font-style:normal;font-weight:900;color:#c2185b}
+.hnote{font-size:16px;color:#7d6d8c;margin:4px 0 0}
+.eqn.own{color:#5a4668}
+/* Zahlenstrahl: Striche als SVG, Beschriftung und Felder darüber (Position in %) */
+.nl{position:relative;margin:6px 18px 2px}
+.nl svg{position:absolute;left:0;width:100%;height:28px;overflow:visible}
+.nl svg line{stroke:#3a2d4a;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.nl svg line.ax{stroke-width:2.4}
+.nlab{position:absolute;transform:translateX(-50%);font-size:15px;font-weight:800;white-space:nowrap}
+.nl.fine .nlab{font-size:13px}
+.nfg{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.nfg i{font-style:normal;min-width:24px;height:24px;padding:0 3px;border:2px solid #3a2d4a;border-radius:4px;background:#fffbe6;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;color:#2f5fc4}
+.nfg b{width:2px;background:#3a2d4a}
+.nbox{position:absolute;transform:translateX(-50%)}
+.nbox .hf{min-width:52px;height:38px;font-size:19px}
+.nl.sm{max-width:330px}
+#hprint{display:none}
+@media (orientation:portrait){.hwrap{flex-direction:column}.hpad{width:auto;flex-direction:row;padding:6px}.hpk{grid-template-columns:repeat(6,1fr);max-height:none}.hpad .btn{min-width:130px}}
+@media (max-height:540px){.hbody{font-size:19px}.hf{height:36px;font-size:19px;min-width:48px}.hpk .key{min-height:38px;font-size:23px}.hpad .btn{min-height:46px;font-size:19px}.hpad{width:180px}.hq{font-size:17px}}
+
+/* ---------- Druck (DIN A4): nur die Blätter aus #hprint ---------- */
+@media print{
+  @page{size:A4 portrait;margin:11mm 12mm 12mm}
+  html,body{height:auto;overflow:visible;background:#fff!important}
+  #app,#fx,#toast{display:none!important}
+  #hprint{display:block!important;color:#000;font-size:11pt}
+  .pg{break-after:page;page-break-after:always}
+  .pg:last-child{break-after:auto;page-break-after:auto}
+  .phead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.4pt solid #000;padding-bottom:3pt;margin-bottom:2pt;font-size:13pt}
+  .phead span{font-size:11pt}
+  .pfoot{font-size:8pt;color:#555;margin-top:6pt;text-align:right}
+  .hex{break-inside:avoid;page-break-inside:avoid;padding:5pt 0 6pt;border-bottom:.6pt dashed #aaa}
+  .hq{font-size:11.5pt;gap:6pt}.hn{width:18pt;height:18pt;background:#fff;color:#000;border:1.2pt solid #000;font-size:11pt}
+  .hq .ref{color:#444;font-size:9pt}
+  .hbody{font-size:12pt;margin:4pt 0 0 24pt}
+  .htip{display:none}
+  .hf{background:#fff!important;box-shadow:none!important;border:1.1pt solid #333;color:#123c9c!important;min-width:11mm;height:7.5mm;font-size:11.5pt;border-radius:1.6mm;margin:1pt 2pt}
+  .hf.ks{width:7mm;min-width:7mm;height:7mm;border-radius:50%}
+  .hf.kl{min-width:7mm}
+  .hf.kc{display:none}
+  .hf.circ{border:1.8pt solid #123c9c;border-radius:50%}
+  .nbox .hf{min-width:11mm;height:7mm;font-size:11pt}
+  .hg{gap:3pt 14pt}.hl{color:#000;padding-top:3pt}
+  .seq,.eqn,.hcmp{line-height:1.75}
+  .nl svg line{stroke:#000}.nfg i{background:#fff;color:#000;border-color:#000}.nfg b{background:#000}
+  .nlab{font-size:9.5pt}.nl.fine .nlab{font-size:8.5pt}
+  .card2{background:#fff;border:1pt solid #999;font-size:11pt}
+  .pbox{border:1pt solid #999}.pbox .sg{background:#fff;border:1pt solid #999}
+  table.htab th,table.htab td{border:1pt solid #777}
+  .key2{background:#fff;border:1.2pt solid #777;font-size:11pt}.key2 i{color:#000}
+  .hp .lt,td.lt{color:#000}.rg,.nums,.vb,.eqn.own{color:#000}
+  .hg.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.hg.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.hg.c4{grid-template-columns:repeat(3,minmax(0,1fr))}.hg.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -516,6 +640,7 @@ img.f3d{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:
           <button class="tile t-new" data-act="games"><b>🎮</b>3D-Spiele<small>Du steuerst Flauschi</small></button>
         </div>
         <div class="tiles">
+          <button class="tile t-heft" data-act="heft"><b>📘</b>Blaues Heft<small>S. 20–25, auch drucken</small></button>
           <button class="tile t-test" data-act="test"><b>🏁</b>Mathetest<small>10 Aufgaben, Stoppuhr</small></button>
           <button class="tile t-puz" data-act="puz"><b>🧩</b>Puzzle<small id="hPuz">Bild aufdecken</small></button>
         </div>
@@ -546,6 +671,8 @@ img.f3d{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:
     <section class="scr" id="done"><div class="dwrap"><div class="dfig"><div class="alp" id="dAlp"></div></div><div class="card dcard" id="dPane"></div></div></section>
 
 
+    <section class="scr" id="heft"><div id="heftB"></div></section>
+
     <section class="scr" id="puz"><h1><button class="btn alt back" data-act="home">⬅ Zurück</button>🧩 Puzzle</h1><div id="puzB"></div></section>
 
     <section class="scr" id="par"><div id="parB"></div></section>
@@ -553,7 +680,8 @@ img.f3d{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:
 </div>
 <div id="fx"></div>
 <div id="toast"></div>
-<script>window.M_META = {"version":"0.3.0","built":"02.12.2026 22:11","land":"","credits":[["Idee, Konzept, Architektur, Projektleitung und Tests","M.G."],["Programmiert von","KI Claude Opus 5.5 (Anthropic)"]],"note":"Unabhängige Lern-App für zuhause. Die Schulhefte (Flex und Flo) dienen nur als Wegweiser für Themen und Aufgabenarten; alle Aufgaben, Bilder und Texte sind neu erzeugt. 3D: three.js (MIT) und Kenney-Modelle (CC0). Keine Daten verlassen das Gerät."};</script>
+<div id="hprint"></div>
+<script>window.M_META = {"version":"0.4.0","built":"03.12.2026 20:42","land":"","credits":[["Idee, Konzept, Architektur, Projektleitung und Tests","M.G."],["Programmiert von","KI Claude Opus 5.5 (Anthropic)"]],"note":"Unabhängige Lern-App für zuhause. Die Schulhefte (Flex und Flo) dienen nur als Wegweiser für Themen und Aufgabenarten; alle Aufgaben, Bilder und Texte sind neu erzeugt. 3D: three.js (MIT) und Kenney-Modelle (CC0). Keine Daten verlassen das Gerät."};</script>
 <script>/* Flauschi-Konto v1 – gemeinsames Punktekonto aller Flauschi-Lernapps (Klarinette, Englisch, Mathe, …).
    Vertrag: docs/FLAUSCHI_KONTO.md. Diese Datei wird in jede Lern-App unverändert kopiert (Prüfsumme vergleichen).
    Funktioniert nur, wenn alle Apps unter derselben Herkunft laufen: https://jaibai5.github.io/<app>/
@@ -620,7 +748,7 @@ img.f3d{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:
   root.FlauschiKonto = { KEY: KEY, V: V, read: read, earn: earn, spend: spend, setProfile: setProfile, week: week, onChange: onChange, persist: persist, today: today };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
-<script>/* Flauschi-Menü v1 – Verbindung zwischen dem Gesamtmenü (Start, jaibai5.github.io/flauschi/) und allen Flauschi-Apps.
+<script>/* Flauschi-Menü v2 – Verbindung zwischen dem Gesamtmenü (Start, jaibai5.github.io/flauschi/) und allen Flauschi-Apps.
    Vertrag: docs/FLAUSCHI_MENUE.md. Quelle: Start/shared/menue.js. Jede App kopiert die Datei unverändert (Prüfsumme vergleichen).
    Keine Daten, kein Netz: nur Adressen, Fachfarben und kleine Helfer. Figur und Name liegen im Flauschi-Konto (konto.js).
    - FlauschiMenue.APPS        Fächer und Spiele mit Adresse, Fachfarbe und Himmel (Reihenfolge = Reihenfolge im Menü)
@@ -629,14 +757,16 @@ img.f3d{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:
    - FlauschiMenue.pickURL(id) Adresse „Figur und Name ändern“ im Menü, danach zurück in die App */
 (function (root) {
   'use strict';
-  var V = 1, MENU = '../flauschi/';
+  var V = 2, MENU = '../flauschi/';
   // id = App-Name im Konto (earn), url relativ (alle Seiten liegen unter jaibai5.github.io/)
   // color = Fachfarbe (Knöpfe, Kopfzeile), dark = Schrift auf hellem Grund, sky = Himmel oben/unten in dieser Farbe
   var APPS = [
     { id: 'klarinette', name: 'Klarinette', url: '../flauschi-klarinette/', kind: 'lernen', color: '#ff4f8b', dark: '#b8195a', sky: ['#ff9cc2', '#ffe6f0'] },
     { id: 'englisch', name: 'Englisch', url: '../flauschi-englisch/', kind: 'lernen', color: '#7b5cff', dark: '#4b2fc4', sky: ['#a996ff', '#ece7ff'] },
     { id: 'mathe', name: 'Mathe', url: '../flauschi-mathe/', kind: 'lernen', color: '#12b3a3', dark: '#0a7a6f', sky: ['#62d9cb', '#dcf8f3'] },
-    { id: 'flauschi-land', name: 'Flauschi Land', url: '../flauschi-land/', kind: 'spielen', color: '#ffa424', dark: '#b8650a', sky: ['#ffcd6a', '#fff4d9'] }
+    { id: 'flauschi-land', name: 'Flauschi Land', url: '../flauschi-land/', kind: 'spielen', color: '#ffa424', dark: '#b8650a', sky: ['#ffcd6a', '#fff4d9'] },
+    // v2: Musik-Garten (Lieder hören, tanzen; verdient nichts)
+    { id: 'musik', name: 'Musik', url: '../flauschi-musik/', kind: 'musik', color: '#9bd43a', dark: '#4f8a12', sky: ['#c3ec84', '#f4fde6'] }
   ];
   var HOME = { id: 'menue', name: 'Menü', color: '#3fa9f5', dark: '#1d6fae', sky: ['#7fd0ff', '#e3f6ff'] };
 
@@ -1109,7 +1239,7 @@ function gTabelle() {
 function R3(q, opts, correct, hint, sol, meta) { return { kind: 'run', q: q, opts: opts.map(String), correct: correct, hint: hint, sol: sol, meta: meta }; }
 function three(v, cands) { var o = [v]; cands.forEach(function (x) { if (o.length < 3 && x >= 0 && x <= 1000 && o.indexOf(x) < 0) o.push(x); }); return shuffle(o); }
 function rFolge() {
-  var p = folgeParams(4), a = p.a, d = p.d, v = a + 3 * d, o = three(v, shuffle([v + d, v - d + (d > 0 ? 5 : -5), v + (d > 0 ? 10 : -10), v + 1, v - 1, v + 5]));
+  var p = folgeParams(4), a = p.a, d = p.d, v = a + 3 * d, o = three(v, shuffle([v + d, v - d + (d > 0 ? 5 : -5), v + (d > 0 ? 10 : -10), v + 1, v - 1, v + 5]).concat([v - 2, v - 10, v + 2]));
   return R3(a + ', ' + (a + d) + ', ' + (a + 2 * d) + ', <b>?</b>', o, o.indexOf(v), 'Immer ' + sgn(d) + Math.abs(d) + '.', (a + 2 * d) + ' ' + sgn(d) + ' ' + Math.abs(d) + ' = ' + v, { k: 'rfolge', a: a, d: d });
 }
 function rMitte() {
@@ -1199,6 +1329,444 @@ var STATIONS = [
   { id: 'schreib', isl: 8, n: 'Euro, Cent, Komma', ic: '✏️', p: 'lila S. 13', v: [gSwCtKomma, gSwKommaCt, gSwGemKomma, gSwCtGem, gSwGemCt] },
   { id: 'vergleich', isl: 8, n: 'Geld vergleichen', ic: '⚖️', p: 'lila S. 13', v: [gVergleich] }
 ];
+/* =====================================================================
+   Blaues Heft S. 20–25 als Arbeitsblatt (Kachel „Blaues Heft“, Oberfläche: src/heft.js)
+   Gleiche Nummern und Aufgabenarten wie im Heft, bei jedem Würfeln neue Zahlen. Texte neu formuliert.
+   Blatt   = { id, page, title, ex: [Aufgabe] }
+   Aufgabe = { nr, q, html, f: [Feld], tip, meta: { k }, chk?, ref? }
+   Feld    = { a: Musterlösung (Text), t: 'n' Zahl | 's' Zeichen (opts) | 'c' Einkreisen ('1'/'0') | 'l' Buchstabe (opts), ok?: function(v), u?: Gruppe (Werte verschieden) }
+   Im html stehen Felder als <b class="hf k…" data-i="…">. Zeilen tragen Klassen und data-Werte, damit tests/test_logic.mjs unabhängig nachrechnen kann:
+   .nl (data-from, data-to) mit .nfg/.nbox (data-v, Position in %), .eqn (Gleichung), .hcmp (Vergleich), tr.nbrow (data-u, Nachbarzahlen), .seq (Folge), .ord (data-n, Ordnen).
+   ===================================================================== */
+var HL = 'ABCDEFGHIJKLMNOP', CMP = ['<', '>', '='], PM = ['+', '−'], ESC = { '<': '&lt;', '>': '&gt;' };
+function hx(nr, q, k, tip) {
+  var x = { nr: nr, q: q, html: '', f: [], tip: tip || '', meta: { k: k }, chk: null };
+  x.F = function (a, o) {
+    o = o || {}; var i = x.f.length, t = o.t || 'n';
+    x.f.push({ a: String(a), t: t, opts: o.opts || null, ok: o.ok || null, u: o.u == null ? null : o.u, g: o.grp == null ? null : o.grp });
+    return '<b class="hf k' + t + (o.cls ? ' ' + o.cls : '') + '" data-i="' + i + '"' + (o.grp != null ? ' data-grp="' + o.grp + '"' : '') + '></b>';
+  };
+  return x;
+}
+function cmpOf(a, b) { return a < b ? '<' : a > b ? '>' : '='; }
+function hgrid(cols, items, nolab) { return '<div class="hg c' + cols + '">' + items.map(function (s, i) { return '<div class="hi">' + (nolab ? '' : '<span class="hl">' + 'abcdefghij'.charAt(i) + ')</span>') + '<div class="hcell">' + s + '</div></div>'; }).join('') + '</div>'; }
+function hrow(items) { return '<div class="hrow">' + items.map(function (s) { return '<span class="hp">' + s + '</span>'; }).join('') + '</div>'; }
+function eqn(s) { return '<div class="eqn">' + s + '</div>'; }
+function asc(a) { return a.slice().sort(function (x, y) { return x - y; }); }
+/* n verschiedene Vielfache von step in [lo, hi] mit Mindestabstand gap (aufsteigend) */
+function spread(n, lo, hi, step, gap, bad) {
+  for (var t = 0; t < 400; t++) {
+    var a = [];
+    for (var k = 0; k < 300 && a.length < n; k++) { var v = lo + step * ri(0, Math.floor((hi - lo) / step)); if ((!bad || !bad(v)) && a.every(function (w) { return Math.abs(w - v) >= gap; })) a.push(v); }
+    if (a.length === n) return asc(a);
+  }
+  throw new Error('spread: keine Lösung');
+}
+/* Zahlenstrahl: Striche als SVG, Zahlen, Fähnchen und Felder als HTML darüber.
+   o: from, to, step, mid, maj, lab (Liste der beschrifteten Zahlen; Standard: Vielfache von maj), lev(v) (Strichlänge 0..2),
+      flags [[v, Text]], boxes [[v, html]] (unter dem Strahl, stag = abwechselnd zwei Reihen), cls */
+function hnl(o) {
+  var span = o.to - o.from, P = function (v) { return (100 * (v - o.from) / span).toFixed(3) + '%'; };
+  var lev = o.lev || function (v) { return v % o.maj === 0 ? 2 : (o.mid && v % o.mid === 0 ? 1 : 0); };
+  var lab = o.lab; if (!lab) { lab = []; for (var w = o.from; w <= o.to; w += o.step) if (w % o.maj === 0) lab.push(w); }
+  var hasF = o.flags && o.flags.length, ft = hasF ? 36 : 2, lt = ft + 28, bt = lt + (lab.length ? 22 : 2), stag = !!o.stag;
+  var h = bt + (o.boxes && o.boxes.length ? (stag ? 92 : 48) : 0);
+  var s = '<div class="nl' + (o.cls ? ' ' + o.cls : '') + '" data-from="' + o.from + '" data-to="' + o.to + '" style="height:' + h + 'px">';
+  s += '<svg style="top:' + ft + 'px" viewBox="0 0 1000 28" preserveAspectRatio="none"><line class="ax" x1="-30" y1="14" x2="1030" y2="14"/>';
+  for (var v = o.from; v <= o.to; v += o.step) { var L = [5, 8, 12][lev(v)], x = (1000 * (v - o.from) / span).toFixed(2); s += '<line x1="' + x + '" y1="' + (14 - L) + '" x2="' + x + '" y2="' + (14 + L) + '"/>'; }
+  s += '</svg>';
+  lab.forEach(function (v) { s += '<span class="nlab" style="left:' + P(v) + ';top:' + lt + 'px">' + v + '</span>'; });
+  (o.flags || []).forEach(function (f) { s += '<span class="nfg" data-v="' + f[0] + '" style="left:' + P(f[0]) + '"><i>' + f[1] + '</i><b style="height:' + (ft + 14 - 24) + 'px"></b></span>'; });
+  (o.boxes || []).forEach(function (b, i) { s += '<span class="nbox" data-v="' + b[0] + '" style="left:' + P(b[0]) + ';top:' + (bt + (stag && i % 2 ? 46 : 0)) + 'px">' + b[1] + '</span>'; });
+  return s + '</div>';
+}
+/* Startwert einer Folge mit n Gliedern und Schritt d (Vielfaches von unit), alle Glieder in [lo0, 1000] */
+function seqStart(d, n, unit, lo0) {
+  lo0 = lo0 || 0; var lo = d > 0 ? lo0 : lo0 - (n - 1) * d, hi = d > 0 ? 1000 - (n - 1) * d : 1000;
+  lo = Math.ceil(lo / unit) * unit; return lo + unit * ri(0, Math.floor((hi - lo) / unit));
+}
+/* Folge: drei Zahlen vorgegeben, dann Felder, die letzte Zahl vorgegeben */
+function hseq(x, s, d, n) { var out = []; for (var i = 0; i < n; i++) { var v = s + i * d; out.push(i < 3 || i === n - 1 ? String(v) : x.F(v)); } return '<div class="seq">' + out.join(', ') + '</div>'; }
+/* ---------- S. 20 Zahlenstrahl bis 1000 ---------- */
+function flagFields(x, v) { return hrow(v.map(function (n, i) { return '<b class="lt">' + HL[i] + '</b>' + x.F(n); })); }
+function h20_1() {
+  var x = hx(1, 'Bei welchen Zahlen stehen die Fähnchen?', 'fl', 'Von Strich zu Strich sind es 10. Der mittlere Strich ist die 50, der lange Strich ein Hunderter.');
+  var from = 100 * ri(0, 5), v = spread(6, from + 10, from + 490, 10, 40);
+  x.html = hnl({ from: from, to: from + 500, step: 10, mid: 50, maj: 100, flags: v.map(function (n, i) { return [n, HL[i]]; }) }) + flagFields(x, v);
+  return x;
+}
+function hSeqEx(nr, q, k, tip, steps, units, cnt) {
+  var x = hx(nr, q, k, tip), it = [];
+  for (var i = 0; i < cnt; i++) { var d = steps[i % steps.length], n = ri(7, 9); it.push(hseq(x, seqStart(d, n, pick(units)), d, n)); }
+  x.html = hgrid(1, it); return x;
+}
+function h20_2() { return hSeqEx(2, 'Zähle weiter. Der Zahlenstrahl hilft dir.', 'seq', 'Immer 50 weiter: 100, 150, 200 … Rückwärts immer 50 weniger.', shuffle([50, -50, 50, -50]), [50], 4); }
+function h20_3() { return hSeqEx(3, 'Zähle in Zwanzigerschritten.', 'seq', '20 weiter heißt: 2 Zehner mehr. 180 + 20 = 200.', shuffle([20, -20, 20, -20]), [10, 20], 4); }
+function h20_4() {
+  var x = hx(4, 'In welchen Schritten wird gezählt? Schreibe die Regel auf und zähle weiter.', 'regel', 'Schau, wie sich die erste und die zweite Zahl unterscheiden. Größer: plus. Kleiner: minus.'), it = [];
+  shuffle([5, 10, 11, 15, 20, 25, 50]).slice(0, 5).forEach(function (st) {
+    var d = rnd() < 0.5 ? st : -st, n = ri(6, 7), unit = st % 10 === 0 ? 10 : st === 11 ? 1 : 5, s = seqStart(d, n, unit, st === 11 ? 100 : 0);
+    it.push(hseq(x, s, d, n) + '<div class="rg">Regel: ' + x.F(d > 0 ? '+' : '−', { t: 's', opts: PM }) + x.F(st) + '</div>');
+  });
+  x.html = hgrid(1, it); return x;
+}
+function h20_5() {
+  var x = hx(5, 'Welche Zahl liegt genau in der Mitte?', 'mitte', 'Rechne den Abstand aus und nimm die Hälfte davon. Zähle sie zur linken Zahl dazu.'), it = [];
+  shuffle([200, 100, 20, 50, 250, 40, 60, 300, 100]).slice(0, 6).forEach(function (d) {
+    var unit = d >= 100 && d !== 250 ? 100 : d >= 50 ? 50 : 10, a = unit * ri(0, Math.floor((1000 - d) / unit)), m = a + d / 2;
+    it.push(hnl({ from: a, to: a + d, step: d / 2, maj: 1, lev: function () { return 2; }, lab: [a, a + d], boxes: [[m, x.F(m)]], cls: 'sm' }));
+  });
+  x.html = hgrid(3, it); return x;
+}
+function h20_6() {
+  var x = hx(6, 'Welche Zahlen sind es?', 'abc', 'Rechne zuerst aus, wie weit es von Strich zu Strich ist: der ganze Abstand geteilt durch die Zahl der Stücke.'), it = [];
+  shuffle([[200, 4], [100, 4], [200, 10], [60, 6], [300, 6], [300, 3], [100, 10], [500, 5], [400, 8]]).slice(0, 4).forEach(function (c) {
+    var span = c[0], dv = c[1], step = span / dv, from = span % 100 ? 10 * ri(10, (1000 - span) / 10) : 100 * ri(0, (1000 - span) / 100);
+    var idx = dv <= 5 ? asc(shuffle(Array.from({ length: dv - 1 }, function (_, i) { return i + 1; })).slice(0, Math.min(3, dv - 1))) : spread(3, 1, dv - 1, 1, 2), v = idx.map(function (i) { return from + i * step; });
+    it.push(hnl({ from: from, to: from + span, step: step, maj: 1, lev: function (w) { return w === from || w === from + span ? 2 : 1; }, lab: [from, from + span], flags: v.map(function (n, i) { return [n, HL[i]]; }) }) + flagFields(x, v));
+  });
+  x.html = hgrid(2, it); return x;
+}
+/* ---------- S. 21 Zahlenstrahl mit Einer-Strichen ---------- */
+function hFine(nr) {
+  var x = hx(nr, nr === 1 ? 'Bei welchen Zahlen stehen die Fähnchen?' : 'Und hier? Welche Zahlen zeigen die Fähnchen?', 'fl', 'Jeder kleine Strich ist 1 weiter, der mittlere Strich ist die 5. Zähle vom nächsten Zehner aus.');
+  var span = nr === 3 ? 110 : 100, from = nr === 3 ? (function () { var f; do { f = 10 * ri(10, 89); } while (f % 100 === 0); return f; })() : 100 * ri(nr === 2 ? 5 : 0, 9);
+  var v = spread(7, from + 2, from + span - 2, 1, 5);
+  x.html = hnl({ from: from, to: from + span, step: 1, mid: 5, maj: 10, flags: v.map(function (n, i) { return [n, HL[i]]; }), cls: 'fine' }) + flagFields(x, v);
+  return x;
+}
+function h21_1() { return hFine(1); }
+function h21_2() { return hFine(2); }
+function h21_3() { return hFine(3); }
+function h21_4() {
+  var x = hx(4, 'Welche Zahlen sind es? Schreibe immer den Vorgänger (V) und den Nachfolger (N) dazu.', 'vnfl', 'Der Vorgänger ist 1 kleiner, der Nachfolger 1 größer.');
+  var from = 50 * ri(0, 19), v = spread(6, from + 1, from + 49, 1, 4), rows = [], th = '<table class="htab"><tr><th></th><th>V</th><th>Zahl</th><th>N</th></tr>';
+  v.forEach(function (n, i) { rows.push('<tr class="vnrow"><td class="lt">' + HL[i] + '</td><td>' + x.F(n - 1) + '</td><td class="z">' + x.F(n) + '</td><td>' + x.F(n + 1) + '</td></tr>'); });
+  x.html = hnl({ from: from, to: from + 50, step: 1, mid: 5, maj: 10, flags: v.map(function (n, i) { return [n, HL[i]]; }), cls: 'fine' }) + hgrid(2, [th + rows.slice(0, 3).join('') + '</table>', th + rows.slice(3).join('') + '</table>'], true);
+  return x;
+}
+function h21_5() {
+  var x = hx(5, 'Schreibe den Vorgänger (V) und den Nachfolger (N) zu den Zahlen auf.', 'vn', 'Aufgepasst bei 0 und 9 am Ende: Vorgänger von 400 ist 399, Nachfolger von 299 ist 300.');
+  var ns = [], add = function (g) { var n; do { n = g(); } while (ns.indexOf(n) >= 0); ns.push(n); };
+  add(function () { return 100 * ri(1, 9); }); add(function () { return 100 * ri(1, 8) + 99; }); add(function () { return 100 * ri(1, 9) + 10 * ri(1, 9); });
+  add(function () { return 100 * ri(1, 9) + 10 * ri(0, 8) + 9; }); add(function () { return ri(990, 999); });
+  for (var i = 0; i < 5; i++) add(function () { return ri(101, 989); });
+  ns = shuffle(ns);
+  x.html = hgrid(5, ns.map(function (n) { return '<div class="vn" data-n="' + n + '">' + x.F(n - 1) + '<span class="nb">' + n + '</span>' + x.F(n + 1) + '</div>'; }), true);
+  return x;
+}
+function h21_6() {
+  var x = hx(6, 'Wie heißt die Zahl? Aufgepasst: Einmal gibt es zwei Lösungen.', 'wer', 'Lies jeden Satz einzeln und prüfe deine Zahl mit allen Sätzen.'), M = [], t1 = pick(['nach', 'vor', 'mitte']), h, z;
+  if (t1 === 'nach') M.push({ t: 'nach', n: pick([100 * ri(2, 10), ri(101, 999)]) });
+  else if (t1 === 'vor') M.push({ t: 'vor', n: pick([100 * ri(1, 8) + 99, ri(100, 998)]) });
+  else { var a = 10 * ri(10, 90); M.push({ t: 'mitte', a: a, b: a + 20 * ri(1, 5) }); }
+  M.push({ t: 'drei', h: ri(1, 9) });
+  do { h = ri(1, 9); z = ri(1, 9); } while (h === z);
+  M.push({ t: 'zwei', lo: 100 * h + 10 * z, h: h, z: z });
+  M = shuffle(M); x.meta.r = M;
+  x.html = hgrid(3, M.map(function (m) {
+    var s;
+    if (m.t === 'nach') s = 'Der Nachfolger der Zahl ist ' + m.n + '.<br>' + x.F(m.n - 1);
+    else if (m.t === 'vor') s = 'Der Vorgänger der Zahl ist ' + m.n + '.<br>' + x.F(m.n + 1);
+    else if (m.t === 'mitte') s = 'Die Zahl liegt genau in der Mitte zwischen ' + m.a + ' und ' + m.b + '.<br>' + x.F((m.a + m.b) / 2);
+    else if (m.t === 'drei') s = 'Die Zahl hat drei gleiche Ziffern. Sie liegt zwischen ' + m.h * 100 + ' und ' + (m.h * 100 + 100) + '.<br>' + x.F(111 * m.h);
+    else { var sol = asc([m.lo + m.h, m.lo + m.z]), ok = function (v) { return sol.indexOf(+v) >= 0; }; s = 'Die Zahl liegt zwischen ' + m.lo + ' und ' + (m.lo + 10) + '. Sie hat zwei gleiche Ziffern.<br>' + x.F(sol[0], { ok: ok, u: 'zw' }) + ' und ' + x.F(sol[1], { ok: ok, u: 'zw' }); }
+    return '<div class="card2">' + s + '</div>';
+  }));
+  return x;
+}
+function h21_7() {
+  var x = hx(7, 'Welche Zahlen gehören in die Kästchen?', 'fl', 'Von Strich zu Strich sind es 50. Der lange Strich in der Mitte ist die 500.');
+  var v = spread(7, 50, 950, 50, 100);
+  x.html = hnl({ from: 0, to: 1000, step: 50, maj: 500, lev: function (w) { return w % 500 === 0 ? 2 : w % 100 === 0 ? 1 : 0; }, lab: [0, 1000], boxes: v.map(function (n) { return [n, x.F(n)]; }), stag: true });
+  return x;
+}
+/* ---------- S. 22 Vergleichen und Ordnen ---------- */
+function pEq() { var h = ri(1, 9), a, b; do { a = h * 100 + ri(0, 99); b = h * 100 + ri(0, 99); } while (a === b); return [a, b]; }
+function pDiffH() { var a, b; do { a = ri(100, 999); b = ri(100, 999); } while (Math.floor(a / 100) === Math.floor(b / 100)); return [a, b]; }
+function pSwap() { var d, a, b; do { d = [ri(1, 9), ri(0, 9), ri(0, 9)]; var p = pick([[0, 2, 1], [1, 0, 2], [2, 1, 0]]); a = 100 * d[0] + 10 * d[1] + d[2]; b = 100 * d[p[0]] + 10 * d[p[1]] + d[p[2]]; } while (a === b || b < 100); return [a, b]; }
+function pCross() { var H = 100 * ri(2, 9), a = H - ri(1, 15), b = H + ri(0, 15); return rnd() < 0.5 ? [a, b] : [b, a]; }
+function pNear() { var a = ri(110, 980), b; do { b = a + ri(-25, 25); } while (b === a || b < 100 || b > 999); return [a, b]; }
+function pSame() { var a = ri(100, 999); return [a, a]; }
+function hCmp(nr, gens) {
+  var x = hx(nr, nr === 1 ? 'Kleiner, größer oder gleich? Setze ein: <, > oder =.' : 'Und hier? Setze ein: <, > oder =.', 'cmp', 'Vergleiche zuerst die Hunderter, dann die Zehner, dann die Einer.'), it = [];
+  gens = shuffle(gens);
+  for (var i = 0; i < 4; i++) { var r = ''; for (var j = 0; j < 2; j++) { var p = gens[2 * i + j](); r += '<div class="hcmp">' + p[0] + x.F(cmpOf(p[0], p[1]), { t: 's', opts: CMP }) + p[1] + '</div>'; } it.push(r); }
+  x.html = hgrid(4, it); return x;
+}
+function h22_1() { return hCmp(1, [pEq, pDiffH, pSwap, pEq, pDiffH, pSwap, pSame, pNear]); }
+function h22_2() { return hCmp(2, [pCross, pCross, pSwap, pNear, pCross, pSwap, pNear, pEq]); }
+function uniqList(n, g) { var a = []; for (var k = 0; k < 500 && a.length < n; k++) { var v = g(a); if (a.indexOf(v) < 0) a.push(v); } return a; }
+function h22_3() {
+  var x = hx(3, 'Ordne der Größe nach. Beginne mit der kleinsten Zahl.', 'ord', 'Zahlen mit weniger Ziffern sind kleiner. Sonst: erst Hunderter, dann Zehner, dann Einer vergleichen.'), it = [];
+  var A = uniqList(4, function () { return ri(100, 999); }).concat([ri(10, 99)]);
+  var h = ri(4, 7), e = h + pick([-1, 1]), n = 100 * h + 10 * ri(0, 9) + e, sw = 100 * e + (n % 100 - e) + h, lo = 100 * Math.min(h, e);
+  var B = [n, sw].concat(uniqList(3, function (q) { var v; do { v = ri(lo, lo + 199); } while (v === n || v === sw); return v; }));
+  var base = ri(110, 980), C = uniqList(5, function () { return base + ri(0, 12); });
+  [A, B, C].forEach(function (L) { L = shuffle(L); var s = asc(L); it.push('<div class="ord" data-n="' + L.join(',') + '"><div class="nums">' + L.join(', ') + '</div>' + s.map(function (v) { return x.F(v); }).join(' &lt; ') + '</div>'); });
+  x.html = hgrid(1, it); return x;
+}
+function digitSet(d) { var out = []; [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].forEach(function (p) { var v = 100 * d[p[0]] + 10 * d[p[1]] + d[p[2]]; if (v >= 100 && out.indexOf(v) < 0) out.push(v); }); return out; }
+function h22_4() {
+  var x = hx(4, 'Vergleiche immer zwei Zahlen. Nimm jede Zahl nur einmal.', 'paar', 'Suche zu jeder großen Zahl eine kleinere (bei >) oder zu jeder kleinen eine größere (bei <).'), it = [], boxes = [];
+  [['>', 'r10'], ['>', 'dig'], ['<', 'r'], ['<', 'dig']].forEach(function (c) {
+    var L;
+    if (c[1] === 'r10') L = uniqList(6, function () { return 10 * ri(10, 99); });
+    else if (c[1] === 'r') L = uniqList(6, function () { return ri(100, 999); });
+    else { do { var p = ri(1, 9), q = ri(1, 9), r3 = rnd() < 0.5 ? 0 : ri(1, 9); L = digitSet([p, q, r3]).concat(digitSet([p, p, q]), digitSet([q, q, r3])).filter(function (v, i, a) { return a.indexOf(v) === i; }); } while (L.length < 6); L = shuffle(L).slice(0, 6); }
+    var s = asc(L), rows = '', fi = [];
+    for (var i = 0; i < 3; i++) { var l = c[0] === '>' ? s[5 - i] : s[i], r = c[0] === '>' ? s[2 - i] : s[3 + i]; fi.push(x.f.length, x.f.length + 1); rows += '<div class="hcmp pr">' + x.F(l) + '<span class="sg">' + ESC[c[0]] + '</span>' + x.F(r) + '</div>'; }
+    boxes.push({ sign: c[0], nums: L.slice(), fi: fi });
+    it.push('<div class="pbox"><span class="sg">' + ESC[c[0]] + '</span>' + shuffle(L).map(function (v) { return '<span class="pn">' + v + '</span>'; }).join('') + '</div>' + rows);
+  });
+  x.meta.boxes = boxes;
+  x.chk = function (vals, res) {
+    boxes.forEach(function (b) { var used = {}; for (var i = 0; i < 3; i++) { var li = b.fi[2 * i], ri2 = b.fi[2 * i + 1], l = +vals[li], r = +vals[ri2], okL = vals[li] !== '' && b.nums.indexOf(l) >= 0 && !used[l], okR = vals[ri2] !== '' && b.nums.indexOf(r) >= 0 && !used[r] && l !== r;
+      var rel = okL && okR && (b.sign === '>' ? l > r : l < r); res[li] = rel; res[ri2] = rel; if (rel) { used[l] = 1; used[r] = 1; } } });
+    return res;
+  };
+  x.html = hgrid(2, it); return x;
+}
+function h22_5() {
+  var x = hx(5, 'Schreibe immer zwei passende Zahlen auf.', 'zwei', 'Bei > muss deine Zahl kleiner sein, bei < größer. Unsere Zahlen gehen bis 1000.'), it = [], M = [];
+  for (var i = 0; i < 6; i++) {
+    var rel = i % 2 ? '<' : '>', n = i === 5 ? ri(995, 997) : i === 3 ? ri(970, 990) : pick([ri(101, 989), 100 * ri(1, 9)]);
+    if (i === 3) rel = '>';
+    var okf = (function (n, rel) { return function (v) { v = +v; return v >= 0 && v <= 1000 && (rel === '>' ? n > v : n < v); }; })(n, rel), u = 'z' + i;
+    M.push({ n: n, rel: rel });
+    it.push('<div class="hcmp">' + n + '<span class="sg">' + ESC[rel] + '</span>' + x.F(rel === '>' ? n - 1 : n + 1, { ok: okf, u: u }) + '</div><div class="hcmp">' + n + '<span class="sg">' + ESC[rel] + '</span>' + x.F(rel === '>' ? n - 2 : n + 2, { ok: okf, u: u }) + '</div>');
+  }
+  x.meta.it = M; x.html = hgrid(3, it); return x;
+}
+function h22_6() {
+  var x = hx(6, 'Welche Zahlen passen? Schreibe: alle Zahlen von … bis …', 'vonbis', 'Die Randzahlen gehören nicht dazu: Bei 80 < __ < 90 geht es von 81 bis 89.'), it = [], M = [];
+  for (var i = 0; i < 6; i++) {
+    var g = ri(4, 15), a = ri(10, 1000 - g), b = a + g, down = i % 2 === 1;
+    M.push({ a: a, b: b });
+    it.push('<div class="vb">' + (down ? b + ' &gt; <u></u> &gt; ' + a : a + ' &lt; <u></u> &lt; ' + b) + '</div><div>von ' + x.F(a + 1) + ' bis ' + x.F(b - 1) + '</div>');
+  }
+  x.meta.it = M; x.html = hgrid(3, it); return x;
+}
+function hzeText(n) { var d = [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10], p = []; ['H', 'Z', 'E'].forEach(function (L, i) { if (d[i]) p.push(d[i] + L); }); return p; }
+function h22_7() {
+  var x = hx(7, 'Aufgepasst! Setze ein: <, > oder =.', 'cmp', 'Schau genau auf H, Z und E: Die Reihenfolge ist durcheinander. Schreibe die Zahl zuerst richtig auf.'), it = [];
+  for (var i = 0; i < 3; i++) {
+    var r = '';
+    for (var j = 0; j < 2; j++) {
+      var n, p, m, ty = pick(['ord', 'ord', 'eq', 'near']);
+      do { n = 100 * ri(1, 9) + 10 * ri(0, 9) + ri(0, 9); p = hzeText(n); } while (p.length < 2);
+      var sh; do { sh = shuffle(p); } while (p.length === 3 && sh.join() === p.join() && rnd() < 0.8);
+      if (ty === 'ord') m = parseInt(sh.map(function (s) { return s.charAt(0); }).join(''), 10); else if (ty === 'eq') m = n; else m = n + ri(-30, 30);
+      if (m < 100 || m > 999 || (ty === 'ord' && sh.length < 3)) m = n + pick([-1, 1]) * ri(1, 9) * 10;
+      if (m < 100 || m > 999) m = n;
+      r += '<div class="hcmp">' + '<span class="hze">' + sh.join(' ') + '</span>' + x.F(cmpOf(n, m), { t: 's', opts: CMP }) + m + '</div>';
+    }
+    it.push(r);
+  }
+  x.html = hgrid(3, it); return x;
+}
+/* ---------- S. 23 Nachbarhunderter, S. 24 Nachbarzehner ---------- */
+/* Tabellenzeile: [Kreis] Nachbar unten | Zahl | Nachbar oben [Kreis]. Der nähere Nachbar wird eingekreist. */
+function nbRow(x, n, u, lab, given) {
+  var lo = Math.floor(n / u) * u, hi = lo + u, g = 'g' + x.f.length, near = n - lo < hi - n ? 0 : 1;
+  return '<tr class="nbrow" data-u="' + u + '"' + (given ? ' data-n="' + n + '"' : '') + '>' + (lab ? '<td class="lt">' + lab + '</td>' : '') +
+    '<td class="nbl">' + x.F(near === 0 ? 1 : 0, { t: 'c', grp: g }) + x.F(lo) + '</td><td class="z">' + (given ? '<span class="nb">' + n + '</span>' : x.F(n)) + '</td><td class="nbr">' + x.F(hi) + x.F(near === 1 ? 1 : 0, { t: 'c', grp: g }) + '</td></tr>';
+}
+function nbTable(x, ns, u, labs, given) {
+  var w = u === 100 ? 'NH' : 'NZ';
+  return '<table class="htab nbt"><tr>' + (labs ? '<th></th>' : '') + '<th>' + w + '</th><th>Zahl</th><th>' + w + '</th></tr>' + ns.map(function (n, i) { return nbRow(x, n, u, labs ? labs[i] : '', given); }).join('') + '</table>';
+}
+/* Sprung zum Nachbarn: n + __ = oberer Nachbar, n − __ = unterer Nachbar; showT = Ziel vorgegeben */
+function nbJump(x, n, u, op, showT) {
+  var lo = Math.floor(n / u) * u, T = op === '+' ? lo + u : lo, d = Math.abs(T - n);
+  return eqn(n + ' ' + op + ' ' + x.F(d) + ' = ' + (showT ? T : x.F(T)));
+}
+function h23_1() {
+  var x = hx(1, 'Welche Zahlen sind es? Schreibe beide Nachbarhunderter (NH) dazu. Welcher liegt näher? Kreise ihn ein.', 'nbfl', 'Nachbarhunderter sind der Hunderter davor und der danach. Bis 49 ist der untere näher, ab 51 der obere.');
+  var from = 100 * ri(0, 7), v = spread(5, from + 10, from + 290, 10, 30, function (w) { return w % 50 === 0; });
+  x.html = hnl({ from: from, to: from + 300, step: 10, mid: 50, maj: 100, flags: v.map(function (n, i) { return [n, HL[i]]; }) }) + nbTable(x, v, 100, HL.slice(0, 5).split(''), false);
+  return x;
+}
+function nbNums(n, u, extra) {
+  var bad = function (v) { return v % u === 0 || v % (u / 2) === 0; };
+  return uniqList(n, function (a) { var v; do { v = a.length === 0 && extra ? extra() : (u === 100 ? ri(101, 999) : ri(101, 999)); } while (bad(v)); return v; });
+}
+function h23_2() {
+  var x = hx(2, 'Schreibe beide Nachbarhunderter (NH) auf. Welcher liegt näher? Kreise ihn ein.', 'nb', 'Schau auf die Zehner: 0 bis 4 Zehner – der untere Hunderter ist näher, 6 bis 9 Zehner – der obere.');
+  var A = nbNums(5, 100), B = nbNums(5, 100, function () { return ri(901, 999); });
+  x.html = hgrid(2, [nbTable(x, A, 100, null, true), nbTable(x, shuffle(B), 100, null, true)]); return x;
+}
+function hJumpLines(nr, q, u, cnt, cols, tip) {
+  var x = hx(nr, q, 'jump', tip), it = [];
+  for (var i = 0; i < cnt; i++) {
+    var lo = u === 100 ? 100 * ri(1, 9) : 10 * ri(10, 99), n;
+    do { n = lo + (u === 100 ? 10 * ri(1, 9) : ri(1, 9)); } while (u === 100 && n === lo + 50 && rnd() < 0.7);
+    it.push(hnl({ from: lo, to: lo + u, step: u / 10, maj: u, lev: function (w) { return (w - lo) % u === 0 ? 2 : (w - lo) % (u / 2) === 0 ? 1 : 0; }, lab: [lo, lo + u], flags: [[n, n]], cls: 'sm' }) + nbJump(x, n, u, '+', true) + nbJump(x, n, u, '−', true));
+  }
+  x.html = hgrid(cols, it); return x;
+}
+function h23_3() { return hJumpLines(3, 'Springe zu den Nachbarhundertern.', 100, 4, 2, 'Wie viele Zehner fehlen bis zum nächsten Hunderter? Und wie viele sind es zurück?'); }
+function hVorZur(nr, q, u, plan, tip) {
+  var x = hx(nr, q, 'jump', tip), it = [];
+  plan.forEach(function (ops) {
+    var r = '';
+    ops.forEach(function (op) { var n; do { n = u === 100 ? 10 * ri(11, 99) : ri(101, 999); } while (n % u === 0); r += nbJump(x, n, u, op.charAt(0), op.length === 1); });
+    it.push(r);
+  });
+  x.html = hgrid(4, it); return x;
+}
+function h23_4() { return hVorZur(4, 'Vor und zurück zum Nachbarhunderter.', 100, [['+', '+'], ['−', '−'], ['−?', '+?'], ['−?', '+?']], 'Bei „+“ springst du zum nächsten Hunderter, bei „−“ zurück zum Hunderter davor.'); }
+function h23_5() {
+  var x = hx(5, 'Kannst du das schon?', 'jump', 'Erst bis zum vollen Hunderter, dann den Rest: 250 + 60 = 250 + 50 + 10.'), it = [];
+  uniqList(6, function () { return 100 * ri(1, 8) + 10 * ri(2, 8); }).forEach(function (a) { var b = 100 - a % 100, b2 = b + 10 * ri(1, Math.min(3, (90 - b) / 10)); it.push(eqn(a + ' + ' + b + ' = ' + x.F(a + b)) + eqn(a + ' + ' + b2 + ' = ' + x.F(a + b2))); });
+  x.html = hgrid(3, it); return x;
+}
+function h23_6() {
+  var x = hx(6, 'Welche Zahl fehlt?', 'jump', 'Rechne rückwärts: Bei __ + 50 = 400 rechnest du 400 − 50.'), it = [];
+  [['+', '+'], ['−', '−'], ['−', '+'], ['−', '+']].forEach(function (ops) {
+    var r = ''; ops.forEach(function (op) { var k = 10 * ri(1, 9), T = op === '+' ? 100 * ri(1, 10) : 100 * ri(0, 9); r += eqn(x.F(op === '+' ? T - k : T + k) + ' ' + op + ' ' + k + ' = ' + T); });
+    it.push(r);
+  });
+  x.html = hgrid(4, it); return x;
+}
+function h24_1() {
+  var x = hx(1, 'Welche Zahlen sind es? Schreibe beide Nachbarzehner (NZ) dazu. Welcher liegt näher? Kreise ihn ein.', 'nbfl', 'Nachbarzehner sind der Zehner davor und der danach. Bei 1 bis 4 Einern ist der untere näher, bei 6 bis 9 der obere.');
+  var from = 50 * ri(2, 19), v = spread(5, from + 1, from + 49, 1, 5, function (w) { return w % 5 === 0; });
+  x.html = hnl({ from: from, to: from + 50, step: 1, mid: 5, maj: 10, flags: v.map(function (n, i) { return [n, HL[i]]; }), cls: 'fine' }) + nbTable(x, v, 10, HL.slice(0, 5).split(''), false);
+  return x;
+}
+function h24_2() {
+  var x = hx(2, 'Schreibe beide Nachbarzehner (NZ) auf. Welcher liegt näher? Kreise ihn ein.', 'nb', 'Schau auf die Einer: 1 bis 4 – der untere Zehner ist näher, 6 bis 9 – der obere.');
+  var A = nbNums(6, 10, function () { return ri(991, 999); });
+  A = shuffle(A); x.html = hgrid(2, [nbTable(x, A.slice(0, 3), 10, null, true), nbTable(x, A.slice(3), 10, null, true)]); return x;
+}
+function h24_3() { return hJumpLines(3, 'Springe zu den Nachbarzehnern.', 10, 6, 3, 'Wie viele Einer fehlen bis zum nächsten Zehner? Und wie viele sind es zurück?'); }
+function h24_4() {
+  var x = hx(4, 'Finde die Nachbarzehner. Schreibe wie in Aufgabe 3.', 'jump', 'Erst plus bis zum nächsten Zehner, dann minus zurück zum Zehner davor.'), it = [];
+  var ns = uniqList(7, function (a) { var v; do { v = a.length === 0 ? ri(991, 999) : ri(101, 989); } while (v % 10 === 0); return v; });
+  shuffle(ns).forEach(function (n) { it.push(nbJump(x, n, 10, '+', false) + nbJump(x, n, 10, '−', false)); });
+  x.html = hgrid(4, it); return x;
+}
+function h24_5() { return hVorZur(5, 'Vor und zurück zum Nachbarzehner.', 10, [['+', '+'], ['−', '−'], ['+?', '−?'], ['+?', '−?']], 'Bei „+“ springst du zum nächsten Zehner, bei „−“ zurück zum Zehner davor.'); }
+/* ---------- S. 25 Rechnen rund um Zehner und Hunderter ---------- */
+function overPlus() { var a, b; do { a = ri(12, 989); } while (a % 10 < 2 || Math.floor(a / 10) % 10 > 8); b = ri(11 - a % 10, 9); return [a, b]; }
+function overMinus() { var a, b; do { a = ri(110, 998); } while (a % 10 > 8 || Math.floor(a / 10) % 10 < 1); b = ri(a % 10 + 1, 9); return [a, b]; }
+function h25_1() {
+  var x = hx(1, 'Über den Zehner: Rechne.', 'calc', 'In zwei Sprüngen: erst bis zum Zehner, dann den Rest. 124 + 8: 124 + 6 = 130, 130 + 2 = 132.'), it = [];
+  for (var i = 0; i < 3; i++) { var r = ''; for (var j = 0; j < 3; j++) { var p = overPlus(); r += eqn(p[0] + ' + ' + p[1] + ' = ' + x.F(p[0] + p[1])); } it.push(r); }
+  x.html = hgrid(3, it); return x;
+}
+function h25_3() {
+  var x = hx(3, 'Über den Zehner: Rechne.', 'calc', 'In zwei Sprüngen: erst zurück bis zum Zehner, dann den Rest. 144 − 6: 144 − 4 = 140, 140 − 2 = 138.'), it = [];
+  for (var i = 0; i < 3; i++) { var r = ''; for (var j = 0; j < 3; j++) { var p = overMinus(); r += eqn(p[0] + ' − ' + p[1] + ' = ' + x.F(p[0] - p[1])); } it.push(r); }
+  x.html = hgrid(3, it); return x;
+}
+/* Ähnliche Aufgaben: drei vorgegeben (gleiche Zehner und Einer, andere Hunderter), zwei schreibt das Kind selbst */
+function hAehnlich(nr, op) {
+  var x = hx(nr, 'Rechne und schreibe immer zwei ähnliche Aufgaben dazu.', 'aehn', 'Ähnlich heißt: gleiche Zehner und Einer, nur ein anderer Hunderter. Dann ist auch das Ergebnis ähnlich.'), it = [], M = [];
+  for (var i = 0; i < 3; i++) {
+    var p = op === '+' ? overPlus() : overMinus(), e = p[0] % 100, b = p[1], hs = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8].filter(function (h) { return op === '+' || h > 0 || e >= 10; })).slice(0, 3), r = '';
+    var given = hs.map(function (h) { return 100 * h + e; }), rest = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (h) { return 100 * h + e; }).filter(function (v) { return given.indexOf(v) < 0 && (op === '+' ? v + b <= 1000 : v - b >= 0); });
+    given.forEach(function (a) { r += eqn(a + ' ' + op + ' ' + b + ' = ' + x.F(op === '+' ? a + b : a - b)); });
+    var free = [];
+    for (var j = 0; j < 2; j++) { free.push([x.f.length, x.f.length + 1]); r += '<div class="eqn own">' + x.F(rest[j]) + ' ' + op + ' ' + b + ' = ' + x.F(op === '+' ? rest[j] + b : rest[j] - b) + '</div>'; }
+    M.push({ e: e, b: b, given: given, free: free });
+    it.push(r);
+  }
+  x.meta.it = M;
+  x.chk = function (vals, res) {
+    M.forEach(function (m) {
+      var used = m.given.slice();
+      m.free.forEach(function (fr) {
+        var s = vals[fr[0]], a = +s, ok = /^\d+$/.test(s) && a % 100 === m.e && used.indexOf(a) < 0 && (op === '+' ? a + m.b <= 1000 : a - m.b >= 0);
+        res[fr[0]] = ok; res[fr[1]] = ok && vals[fr[1]] !== '' && +vals[fr[1]] === (op === '+' ? a + m.b : a - m.b);
+        if (ok) used.push(a);
+      });
+    });
+    return res;
+  };
+  x.html = hgrid(3, it); return x;
+}
+function h25_2() { return hAehnlich(2, '+'); }
+function h25_4() { return hAehnlich(4, '−'); }
+var KEYWORDS = ['STERN', 'SONNE', 'KRONE', 'WOLKE', 'BLUME', 'HURRA', 'SUPER', 'LAMPE', 'PIRAT', 'BRAVO', 'TIGER', 'MUTIG', 'APFEL', 'FEDER', 'KATZE', 'NUDEL'];
+function h25_5() {
+  var x = hx(5, 'Rechne die Aufgaben. Suche den Schlüssel mit deinem Ergebnis und schreibe den Buchstaben dazu.', 'key', 'Rechne in zwei Sprüngen über den Zehner. Dein Ergebnis steht auf einem Schlüssel.'), it = [], keys = [], res = [];
+  var w = shuffle(KEYWORDS).slice(0, 2), tasks = [];
+  w.forEach(function (word, c) {
+    word.split('').forEach(function (L) { var p, r; do { p = c === 0 || rnd() < 0.5 ? ['+', overPlus()] : ['−', overMinus()]; r = p[0] === '+' ? p[1][0] + p[1][1] : p[1][0] - p[1][1]; } while (res.indexOf(r) >= 0); res.push(r); tasks.push({ c: c, op: p[0], a: p[1][0], b: p[1][1], r: r, L: L }); keys.push([r, L]); });
+  });
+  for (var d = 0; d < 2; d++) { var r; do { r = ri(110, 990); } while (res.indexOf(r) >= 0); res.push(r); keys.push([r, pick('BDGHRT'.split(''))]); }
+  var letters = keys.map(function (k) { return k[1]; }).filter(function (L, i, a) { return a.indexOf(L) === i; }).sort();
+  w.forEach(function (word, c) { var s = ''; tasks.filter(function (t) { return t.c === c; }).forEach(function (t) { s += '<div class="eqn kt">' + t.a + ' ' + t.op + ' ' + t.b + ' = ' + x.F(t.r) + x.F(t.L, { t: 'l', opts: letters }) + '</div>'; }); it.push(s); });
+  x.meta.tasks = tasks; x.meta.keys = keys; x.meta.words = w;
+  x.html = '<div class="keys2">' + shuffle(keys).map(function (k) { return '<span class="key2"><b>' + k[0] + '</b><i>' + k[1] + '</i></span>'; }).join('') + '</div>' + hgrid(2, it) + '<p class="hnote">Lösungswörter: Lies die Buchstaben von oben nach unten.</p>';
+  return x;
+}
+function h25_6() {
+  var x = hx(6, 'Über den Hunderter: Rechne.', 'calc', 'Erst bis zum Hunderter, dann den Rest. 394 + 9: 394 + 6 = 400, 400 + 3 = 403.'), it = [];
+  for (var i = 0; i < 4; i++) { var a = 100 * ri(1, 8) + ri(92, 98), b = 100 - a % 100, b2 = ri(b + 1, 9); it.push(eqn(a + ' + ' + b + ' = ' + x.F(a + b)) + eqn(a + ' + ' + b2 + ' = ' + x.F(a + b2))); }
+  x.html = hgrid(4, it); return x;
+}
+function h25_7() {
+  var x = hx(7, 'Über den Hunderter zurück: Rechne.', 'calc', 'Erst zurück bis zum Hunderter, dann den Rest. 504 − 9: 504 − 4 = 500, 500 − 5 = 495.'), it = [];
+  for (var i = 0; i < 4; i++) { var e = ri(2, 8), a = 100 * ri(1, 9) + e, b2 = ri(e + 1, 9); it.push(eqn(a + ' − ' + e + ' = ' + x.F(a - e)) + eqn(a + ' − ' + b2 + ' = ' + x.F(a - b2))); }
+  x.html = hgrid(4, it); return x;
+}
+function h25_8() {
+  var x = hx(8, 'Fülle die Tabellen aus.', 'tab', 'Rechne jede Zeilenzahl mit jeder Spaltenzahl. Im leeren Kopf fehlt die Zahl: 502 − __ = 498.');
+  var ra = uniqList(2, function () { return 100 * ri(1, 8) + ri(95, 99); }), ca = shuffle([3, 4, 5, 6, 7, 8, 9]).slice(0, 3);
+  var rb = uniqList(2, function () { return 100 * ri(1, 9) + ri(1, 5); }), cb = shuffle([3, 4, 5, 6, 7, 8, 9]).slice(0, 3);
+  var ta = '<table class="htab tab" data-op="+"><tr><th>+</th>' + ca.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr>' + ra.map(function (r) { return '<tr><th>' + r + '</th>' + ca.map(function (c) { return '<td>' + x.F(r + c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+  var tb = '<table class="htab tab" data-op="−"><tr><th>−</th>' + cb.map(function (c, j) { return '<th>' + (j === 2 ? x.F(c) : c) + '</th>'; }).join('') + '</tr>' + rb.map(function (r, i) { return '<tr><th>' + r + '</th>' + cb.map(function (c, j) { return '<td>' + (i === 1 && j === 2 ? '<span class="nb">' + (r - c) + '</span>' : x.F(r - c)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+  x.meta.a = { r: ra, c: ca }; x.meta.b = { r: rb, c: cb };
+  x.html = hgrid(2, [ta, tb]); return x;
+}
+/* ---------- Blätter ---------- */
+var HEFT = [
+  { id: 's20', page: 20, title: 'Zahlenstrahl', topic: 'Zählen in Schritten, Mitte, Fähnchen', g: [h20_1, h20_2, h20_3, h20_4, h20_5, h20_6] },
+  { id: 's21', page: 21, title: 'Zahlenstrahl', topic: 'Einer-Striche, Vorgänger und Nachfolger', g: [h21_1, h21_2, h21_3, h21_4, h21_5, h21_6, h21_7] },
+  { id: 's22', page: 22, title: 'Zahlenstrahl: Vergleichen', topic: '<, >, =, Ordnen, Aufgepasst', g: [h22_1, h22_2, h22_3, h22_4, h22_5, h22_6, h22_7] },
+  { id: 's23', page: 23, title: 'Zahlenstrahl: Nachbarhunderter', topic: 'NH, näher an, Sprünge zum Hunderter', g: [h23_1, h23_2, h23_3, h23_4, h23_5, h23_6] },
+  { id: 's24', page: 24, title: 'Zahlenstrahl: Nachbarzehner', topic: 'NZ, näher an, Sprünge zum Zehner', g: [h24_1, h24_2, h24_3, h24_4, h24_5] },
+  { id: 's25', page: 25, title: 'Rechnen rund um Zehner und Hunderter', topic: 'Über den Zehner und Hunderter, Schlüssel, Tabellen', g: [h25_1, h25_2, h25_3, h25_4, h25_5, h25_6, h25_7, h25_8] }
+];
+function heftPage(id) { for (var i = 0; i < HEFT.length; i++) if (HEFT[i].id === id) return HEFT[i]; return null; }
+/* Probetest S. 20–25: aus jeder Seite eine Aufgabe, dazu zwei weitere; neu nummeriert, Herkunft in ref */
+function heftTest() {
+  var pool = [];
+  HEFT.forEach(function (p) { var g = shuffle(p.g.map(function (f, i) { return [p, f, i]; })); pool.push(g[0]); pool.push(g[1]); });
+  var first = [], extra = [];
+  pool.forEach(function (e, i) { (i % 2 === 0 ? first : extra).push(e); });
+  var pick8 = first.concat(shuffle(extra).slice(0, 2));
+  pick8.sort(function (a, b) { return a[0].page - b[0].page || a[2] - b[2]; });
+  return { id: 'test', page: 0, title: 'Probetest S. 20–25', ex: pick8.map(function (e, i) { var x = e[1](); x.ref = 'S. ' + e[0].page + ' Nr. ' + x.nr; x.nr = i + 1; return x; }) };
+}
+function heftSheet(id) {
+  if (id === 'test') return heftTest();
+  var p = heftPage(id); if (!p) return null;
+  return { id: p.id, page: p.page, title: p.title, ex: p.g.map(function (g) { return g(); }) };
+}
+/* Prüfen: Werte (Text je Feld) → true/false je Feld. Leere Felder sind falsch (außer Einkreisen: leer = nicht eingekreist). */
+function hNorm(v, t) { v = String(v == null ? '' : v).trim(); if (t === 'c') return v === '1' ? '1' : '0'; if (t === 'n') v = v.replace(/^0+(?=\d)/, ''); return v; }
+function hCheck(x, vals) {
+  var seen = {}, nv = x.f.map(function (f, i) { return hNorm(vals[i], f.t); });
+  var res = x.f.map(function (f, i) {
+    var v = nv[i]; if (v === '') return false;
+    if (f.t === 'n' && !/^\d+$/.test(v)) return false;
+    var ok = f.ok ? !!f.ok(v) : v === f.a;
+    if (ok && f.u != null) { var key = f.u + '|' + v; if (seen[key]) ok = false; seen[key] = 1; }
+    return ok;
+  });
+  return x.chk ? x.chk(nv, res) : res;
+}
+/* Ist das Feld ausgefüllt? Einkreisen zählt als Gruppe (eins der beiden gewählt). */
+function hFilled(x, vals) {
+  return x.f.map(function (f, i) {
+    if (f.t !== 'c') return String(vals[i] == null ? '' : vals[i]).trim() !== '';
+    return x.f.some(function (h, j) { return h.g === f.g && String(vals[j]) === '1'; });
+  });
+}
 /* Inseln der Karte: eine je Hunderter. t = 3D-Ausstattung in k3d_app.js. Insel 9 ist die Wichtel-Burg (Mathetest). */
 var ISLANDS = [
   { n: 0, name: 'Plus-Minus-Wiese', topic: 'Rechnen bis 100', ic: '🌈', t: 'wiese' },
@@ -1226,7 +1794,8 @@ function makeWichtel(isl) { var sts = shuffle(stationsOf(isl).filter(function (s
 function makeMix(ids, per) { var out = []; ids.forEach(function (id) { out = out.concat(makeRound(id, per)); }); return out; }
 
 root.FL = { STATIONS: STATIONS, ISLANDS: ISLANDS, WORDS: WORDS, station: station, stationsOf: stationsOf, makeRound: makeRound, makeTest: makeTest, makeWichtel: makeWichtel, makeMix: makeMix,
-  wort: wort, eur: eur, fK: fK, fC: fC, fG: fG, hze: hze, greedy: greedy, DEN_EUR: DEN_EUR, DEN_CT: DEN_CT, moClass: moClass, moLabel: moLabel, sum: sum, ri: ri, pick: pick, shuffle: shuffle, sprungParams: sprungParams };
+  wort: wort, eur: eur, fK: fK, fC: fC, fG: fG, hze: hze, greedy: greedy, DEN_EUR: DEN_EUR, DEN_CT: DEN_CT, moClass: moClass, moLabel: moLabel, sum: sum, ri: ri, pick: pick, shuffle: shuffle, sprungParams: sprungParams,
+  HEFT: HEFT, heftSheet: heftSheet, hCheck: hCheck, hFilled: hFilled, hNorm: hNorm };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>/* Flauschis Mathe-Abenteuer · Figuren als 2D-Notlösung (eigene SVG, übernommen aus Englisch/Klarinette src/draw.js, Figuren und Kleidung).
@@ -1592,6 +2161,198 @@ const MAKERS = { pfad, lupe, maul, treppe, zaun, stall, sprung };
 G.has = w => !!MAKERS[w];
 G.make = (t, api) => MAKERS[t.w](t, api);
 G.mouthSVG = mouthSVG;
+})();
+</script>
+<script>/* Flauschis Mathe-Abenteuer · Blaues Heft: Arbeitsblätter zu S. 20–25 zum Eintippen (Tablet) und Drucken (DIN A4).
+   Aufgaben kommen aus FL.heftSheet (logic.js), geprüft wird mit FL.hCheck. app.js verbindet mit MHEFT.init(api).
+   Belohnung: 1 Karotte je ganz richtiger Aufgabe (einmal je Blatt), ganzes Blatt richtig = Runde (Ticket, Tagesziel).
+   Nach „Lösungen zeigen“ gibt es für dieses Blatt nichts mehr. Für Tests: window.MHEFT. */
+(function () {
+'use strict';
+const FL = window.FL, $ = id => document.getElementById(id);
+let A = null;                                   // Schnittstelle aus app.js
+let SH = null, VALS = [], CUR = null, SHOWN = false, PAID = {}, DONE = false, PMENU = false;
+
+const FIELD_RE = /<b class="hf k(\w)([^"]*)" data-i="(\d+)"([^>]*)><\/b>/g;
+const sheetName = s => s.id === 'test' ? s.title : 'Blaues Heft S. ' + s.page + ' · ' + s.title;
+const stats = () => { const S = A.state(); if (!S.heft || typeof S.heft !== 'object') S.heft = {}; return S.heft; };
+
+/* Felder im HTML einer Aufgabe füllen. mode 'sol' = Musterlösung */
+function fillHTML(x, xi, vals, mode) {
+  return x.html.replace(FIELD_RE, (m, t, cls, i, rest) => {
+    const f = x.f[+i], v = mode === 'sol' ? f.a : (vals[+i] || '');
+    const on = t === 'c' && v === '1';
+    return `<b class="hf k${t}${cls}${on ? ' on' : ''}" data-i="${i}" data-x="${xi}"${rest}>${t === 'c' ? '' : esc(v)}</b>`;
+  });
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function exHTML(x, xi, vals, mode) {
+  return `<div class="hex" data-x="${xi}"><div class="hq"><span class="hn">${x.nr}</span><span>${x.q}${x.ref ? ` <small class="ref">${x.ref}</small>` : ''}</span></div><div class="hbody">${fillHTML(x, xi, vals, mode)}</div><div class="htip" id="htip${xi}"></div></div>`;
+}
+
+/* ================= Übersicht ================= */
+function overview() {
+  SH = null; CUR = null; A.show('heft'); $('heft').classList.remove('sheetv');
+  const st = stats(), card = (id, h, t, s) => { const n = (st[id] && st[id].n) || 0; return `<button class="hpage" data-hact="open" data-id="${id}"><b>${h}</b><span>${t}</span><small>${s}</small>${n ? `<em>✓ ${n}× geschafft</em>` : ''}</button>`; };
+  $('heftB').innerHTML = `<h1><button class="btn alt back" data-act="home">⬅ Zurück</button>📘 Blaues Heft · Seiten 20–25</h1>
+    <p class="muted hintro">Die Aufgaben wie im Heft, mit neuen Zahlen. Auf dem Tablet direkt in die Kästchen tippen – oder ausdrucken und mit dem Stift rechnen.</p>
+    <div class="hpages">${FL.HEFT.map(p => card(p.id, 'S. ' + p.page, p.title, p.topic)).join('')}${card('test', 'Probetest', 'Seiten 20–25 gemischt', '8 Aufgaben wie in der Arbeit')}</div>
+    <div class="card hprc"><b>🖨 Alles drucken (DIN A4):</b> <button class="btn" data-hact="printall" data-sol="0">Seiten 20–25</button><button class="btn alt" data-hact="printall" data-sol="1">mit Lösungsblättern</button><button class="btn alt" data-hact="printtest">Probetest + Lösung</button>
+    <div class="muted">Jeder Ausdruck hat neue Zahlen. Am Computer kannst du im Druckfenster auch „Als PDF speichern“ wählen.</div></div>`;
+}
+
+/* ================= Blatt ================= */
+function open(id) {
+  const s = FL.heftSheet(id); if (!s) return overview();
+  SH = s; VALS = s.ex.map(x => x.f.map(() => '')); CUR = null; SHOWN = false; PAID = {}; DONE = false; PMENU = false;
+  A.show('heft'); $('heft').classList.add('sheetv');
+  $('heftB').innerHTML = `<div class="hwrap"><div class="hleft" id="hLeft">
+      <div class="htop"><button class="btn alt back" data-hact="list">⬅ Übersicht</button><h2>${s.id === 'test' ? '🏁 ' + s.title : 'S. ' + s.page + ' · ' + s.title}</h2>
+        <button class="btn alt sm" data-hact="new">🎲 Neu</button><button class="btn alt sm" data-hact="sol">💡 Lösung</button><button class="btn alt sm" data-hact="print">🖨 Drucken</button></div>
+      <div class="hpm" id="hPm"></div>
+      <div class="hmsg" id="hMsg">Tippe auf ein Kästchen und schreibe mit den Tasten. Mit ✓ Prüfen schaust du nach.</div>
+      <div class="sheet">${s.ex.map((x, xi) => exHTML(x, xi, VALS[xi])).join('')}</div>
+      <div class="hend"><button class="btn green" data-hact="check">✓ Prüfen</button><button class="btn alt" data-hact="new">🎲 Neue Zahlen</button></div>
+    </div><div class="hpad" id="hPad"></div></div>`;
+  pad();
+}
+const fieldEl = (xi, i) => $('heftB').querySelector(`.hf[data-x="${xi}"][data-i="${i}"]`);
+function setVal(xi, i, v) {
+  VALS[xi][i] = v; const el = fieldEl(xi, i), f = SH.ex[xi].f[i]; if (!el) return;
+  el.classList.remove('good', 'bad', 'shown');
+  if (f.t === 'c') { el.classList.toggle('on', v === '1'); const td = el.parentNode; td.querySelectorAll('.kn').forEach(n => n.classList.toggle('circ', v === '1')); }
+  else el.textContent = v;
+}
+function select(xi, i) {
+  const old = $('heftB').querySelector('.hf.cur'); if (old) old.classList.remove('cur');
+  CUR = xi == null ? null : { x: xi, i: i };
+  if (CUR) { const el = fieldEl(xi, i); el.classList.add('cur'); try { el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { el.scrollIntoView(false); } }
+  pad();
+}
+function order() { const o = []; SH.ex.forEach((x, xi) => x.f.forEach((f, i) => { if (f.t !== 'c') o.push([xi, i]); })); return o; }
+function nextField(fromEmpty) {
+  const o = order(); let k = CUR ? o.findIndex(p => p[0] === CUR.x && p[1] === CUR.i) : -1;
+  for (let n = 1; n <= o.length; n++) { const p = o[(k + n) % o.length]; if (!fromEmpty || !VALS[p[0]][p[1]]) return select(p[0], p[1]); }
+  select(null);
+}
+function pad() {
+  const f = CUR ? SH.ex[CUR.x].f[CUR.i] : null, t = f ? f.t : 'n';
+  const keys = t === 'n' ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '➜'] : f.opts.concat(['⌫', '➜']);
+  $('hPad').innerHTML = `<div class="hpk${t === 'n' ? '' : ' sym'}">${keys.map(k => `<button class="key${k === '⌫' ? ' x' : ''}${k === '➜' ? ' nx' : ''}" data-hact="k" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>
+    <button class="btn green" data-hact="check">✓ Prüfen</button>`;
+}
+function typeKey(k) {
+  if (!SH) return;
+  if (k === '➜') return nextField(false);
+  if (!CUR) { nextField(true); if (!CUR) return; }
+  const f = SH.ex[CUR.x].f[CUR.i], v = VALS[CUR.x][CUR.i];
+  if (k === '⌫') return setVal(CUR.x, CUR.i, v.slice(0, -1));
+  if (f.t === 'n') { if (/^\d$/.test(k) && v.length < 4) setVal(CUR.x, CUR.i, v + k); return; }
+  if (f.opts.indexOf(k) >= 0) { setVal(CUR.x, CUR.i, k); nextField(false); }
+}
+function toggleC(xi, i) {
+  const x = SH.ex[xi], f = x.f[i], on = VALS[xi][i] !== '1';
+  x.f.forEach((h, j) => { if (h.g === f.g && j !== i && VALS[xi][j] === '1') setVal(xi, j, ''); });
+  setVal(xi, i, on ? '1' : '');
+}
+
+/* ================= Prüfen, Lösungen ================= */
+function check() {
+  if (!SH) return;
+  let ok = 0, bad = 0, empty = 0, newly = 0, allOk = true;
+  SH.ex.forEach((x, xi) => {
+    const r = FL.hCheck(x, VALS[xi]), fil = FL.hFilled(x, VALS[xi]); let exBad = false;
+    x.f.forEach((f, i) => {
+      const el = fieldEl(xi, i); el.classList.remove('good', 'bad');
+      if (f.t === 'c') {
+        if (VALS[xi][i] === '1') { el.classList.add(r[i] ? 'good' : 'bad'); if (r[i]) ok++; else { bad++; exBad = true; } }
+        else if (f.a === '1' && !fil[i]) empty++;
+        return;
+      }
+      if (!fil[i]) { empty++; return; }
+      if (el.classList.contains('shown')) return;
+      if (r[i]) { el.classList.add('good'); ok++; } else { el.classList.add('bad'); bad++; exBad = true; }
+    });
+    const all = r.every(Boolean); if (!all) allOk = false;
+    $('htip' + xi).innerHTML = exBad ? '💡 ' + esc(x.tip) : '';
+    if (all && !PAID[xi] && !SHOWN) { PAID[xi] = 1; newly++; }
+  });
+  let msg = `<b>${ok} richtig</b>` + (bad ? ` · ${bad} noch nicht (rot) – schau dir den Tipp an und versuche es nochmal.` : '') + (empty ? ` · ${empty} Kästchen ${empty === 1 ? 'ist' : 'sind'} noch leer.` : '');
+  if (newly) { A.addCarrots(newly, 'Blaues Heft: ' + sheetName(SH)); msg += ` &nbsp;🥕 +${newly}`; }
+  if (allOk && !DONE && !SHOWN) {
+    DONE = true; const st = stats(), e = st[SH.id] || (st[SH.id] = { n: 0 }); e.n++; e.last = Date.now();
+    const rd = A.roundDone('Blaues Heft: ' + sheetName(SH));
+    msg = `<b>Alles richtig! Super gerechnet!</b> 🥕 +${newly}` + (rd.tix ? ' &nbsp;🎟️ +1 Ticket' : '') + (rd.goal ? ' &nbsp;🎯 Tagesziel geschafft!' : '') + ' &nbsp;Mit 🎲 gibt es neue Zahlen.';
+    A.confetti(); A.snd('star');
+  } else if (allOk) msg = '<b>Alles richtig!</b> Mit 🎲 Neue Zahlen kannst du weiter üben.';
+  else A.snd(bad ? 'bad' : 'ok');
+  A.save(); msgOut(msg, allOk ? 'ok' : bad ? 'warn' : '');
+}
+function msgOut(h, cls) { const m = $('hMsg'); m.className = 'hmsg ' + (cls || ''); m.innerHTML = h; try { $('hLeft').scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { $('hLeft').scrollTop = 0; } }
+function showSol() {
+  if (!SH) return;
+  if (!SHOWN && !DONE && !window.confirm('Lösungen zeigen? Für dieses Blatt gibt es dann keine Karotten mehr.')) return;
+  SHOWN = true; select(null);
+  SH.ex.forEach((x, xi) => { const r = FL.hCheck(x, VALS[xi]); x.f.forEach((f, i) => { if (r[i]) return; const el = fieldEl(xi, i); setVal(xi, i, f.a); VALS[xi][i] = f.a; el.classList.add('shown'); }); });
+  msgOut('Die Lösungen sind blau eingetragen. Mit 🎲 Neue Zahlen kannst du es selbst versuchen.', '');
+}
+function renew() {
+  const any = VALS.some(v => v.some(Boolean));
+  if (any && !DONE && !SHOWN && !window.confirm('Neue Zahlen würfeln? Deine Eingaben auf diesem Blatt sind dann weg.')) return;
+  open(SH.id); $('hLeft').scrollTop = 0;
+}
+
+/* ================= Drucken ================= */
+function printHTML(s, sol) {
+  return `<div class="pg"><div class="phead"><b>${esc(sheetName(s))}${sol ? ' · Lösungen' : ''}</b><span>${sol ? '' : 'Name: ____________________ &nbsp; Datum: ____________'}</span></div>` +
+    s.ex.map((x, xi) => exHTML(x, xi, [], sol ? 'sol' : '')).join('') + `<div class="pfoot">Flauschis Mathe-Abenteuer · Übungsblatt mit neuen Zahlen, Aufgabenarten wie im Heft</div></div>`;
+}
+function doPrint(sheets, withSol) {
+  const host = $('hprint');
+  host.innerHTML = sheets.map(s => printHTML(s, false)).join('') + (withSol ? sheets.map(s => printHTML(s, true)).join('') : '');
+  // eingekreiste Nachbarn in der Lösung sichtbar machen
+  host.querySelectorAll('.hf.kc.on').forEach(c => c.parentNode.querySelectorAll('.kn').forEach(n => n.classList.add('circ')));
+  if (typeof window.print !== 'function') { A.toast('Drucken geht hier nicht. Öffne die Seite am Computer.', 3500); return; }
+  setTimeout(() => { try { window.print(); } catch (e) { A.toast('Drucken geht hier nicht. Öffne die Seite am Computer.', 3500); } }, 60);
+}
+function printMenu() {
+  PMENU = !PMENU;
+  $('hPm').innerHTML = PMENU ? `<div class="card hpmc"><b>Dieses Blatt drucken (gleiche Zahlen wie hier):</b><button class="btn" data-hact="pr1" data-sol="0">nur Aufgaben</button><button class="btn alt" data-hact="pr1" data-sol="1">mit Lösungsblatt</button><button class="btn alt sm" data-hact="print">✕</button></div>` : '';
+}
+
+/* ================= Bedienung ================= */
+document.addEventListener('click', e => {
+  if (!A || A.screen() !== 'heft') return;
+  const fe = e.target.closest ? e.target.closest('.hf') : null;
+  if (fe && SH && fe.dataset.x != null && fe.closest('#heftB')) { const xi = +fe.dataset.x, i = +fe.dataset.i; if (fe.classList.contains('kc')) toggleC(xi, i); else select(xi, i); return; }
+  const b = e.target.closest ? e.target.closest('[data-hact]') : null; if (!b) return;
+  const a = b.dataset.hact;
+  if (a === 'open') open(b.dataset.id);
+  else if (a === 'list') overview();
+  else if (a === 'k') typeKey(b.dataset.k);
+  else if (a === 'check') check();
+  else if (a === 'sol') showSol();
+  else if (a === 'new') renew();
+  else if (a === 'print') printMenu();
+  else if (a === 'pr1') { printMenu(); doPrint([SH], b.dataset.sol === '1'); }
+  else if (a === 'printall') doPrint(FL.HEFT.map(p => FL.heftSheet(p.id)), b.dataset.sol === '1');
+  else if (a === 'printtest') doPrint([FL.heftSheet('test')], true);
+});
+document.addEventListener('keydown', e => {
+  if (!A || A.screen() !== 'heft' || !SH) return;
+  const k = e.key;
+  if (/^[0-9]$/.test(k)) typeKey(k);
+  else if (k === 'Backspace') { e.preventDefault(); typeKey('⌫'); }
+  else if (k === 'Enter' || k === 'Tab') { e.preventDefault(); typeKey('➜'); }
+  else if (k === '-') typeKey('−');
+  else if (k.length === 1) typeKey(k.toUpperCase());
+});
+
+window.MHEFT = {
+  init: api => { A = api; }, open: id => (id ? open(id) : overview()), overview,
+  // Testhilfen
+  get sheet() { return SH; }, get vals() { return VALS; }, typeKey, select, toggleC, check, printHTML, doPrint
+};
 })();
 </script>
 <script type="module">import * as T from "./vendor/three-0.187.0/three.module.js"; window.THREE = T; window.dispatchEvent(new Event("three-ready"));</script>
@@ -2513,12 +3274,12 @@ G.walker = (host, cfg) => {
 })();
 </script>
 <script>/* Flauschis Mathe-Abenteuer · Oberfläche. Braucht FL (logic.js), MDRAW (draw.js), MGAMES (games.js), FlauschiKonto (konto.js), optional K3D/K3DAPP (nur Testseite).
-   Bildschirme: who (Erststart), home, map (Zahlenstrahl-Karte), isl (Insel), play (Aufgaben), done (Ergebnis), puz, par. Laden, Flauschi Land und Figurenwahl liegen im Gesamtmenü (../flauschi/).
+   Bildschirme: who (Erststart), home, map (Zahlenstrahl-Karte), isl (Insel), play (Aufgaben), done (Ergebnis), puz, par, heft (Blaues Heft, src/heft.js). Laden, Flauschi Land und Figurenwahl liegen im Gesamtmenü (../flauschi/).
    Sterne und Tickets laufen über das gemeinsame Flauschi-Konto (App-Name 'mathe'), der Lernstand bleibt in flauschi_mathe_v1.
    Für Tests: window.MAPP. */
 (function () {
 'use strict';
-const FL = window.FL, DR = window.MDRAW, GM = window.MGAMES, FK = window.FlauschiKonto || null, META = window.M_META || {};
+const FL = window.FL, DR = window.MDRAW, GM = window.MGAMES, FK = window.FlauschiKonto || null, META = window.M_META || {}, HEFT = window.MHEFT;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const Q = new URLSearchParams(location.search);
@@ -2534,7 +3295,7 @@ let LS; try { LS = window.localStorage; LS.getItem('x'); } catch (e) { const m =
 /* ================= Spielstand ================= */
 const today = (d) => { d = d || new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
 function fresh() { return { v: SAVE_V, car: 0, tot: 0, pz: { i: 0, open: [], done: 0 }, st: {}, cur: 'plus', isl: 0, best: null, mute: false, wi: {}, name: '', char: '', konto: 1,
-  day: { d: '', rounds: 0, stars: 0, tix: 0, goal: false }, streak: { n: 0, last: '' }, comboBest: 0, set: { full: 'auto', goal: 3 } }; }
+  day: { d: '', rounds: 0, stars: 0, tix: 0, goal: false }, streak: { n: 0, last: '' }, comboBest: 0, set: { full: 'auto', goal: 3 }, heft: {} }; }
 function load() {
   let s = null; try { s = JSON.parse(LS.getItem(KEY) || 'null'); } catch (e) {}
   if (!s || typeof s !== 'object') return fresh();
@@ -2858,12 +3619,23 @@ const API = {
   lock: on => { locked = !!on; }
 };
 
+// Eine geschaffte Runde zählt für Tagesziel und Serie (Tage hintereinander)
+function countRound() {
+  const d = day(), td = today(), y = today(new Date(Date.now() - 864e5));
+  d.rounds++;
+  if (S.streak.last !== td) { S.streak.n = S.streak.last === y ? S.streak.n + 1 : 1; S.streak.last = td; }
+}
+// Blaues Heft: ganzes Blatt richtig = eine Runde (Ticket, Tagesziel)
+function heftDone(title) {
+  countRound(); const d = day(), tix = earn(0, 1, title).x; let goal = false;
+  if (!d.goal && d.rounds >= (S.set.goal || 3)) { d.goal = true; goal = true; if (earn(1, 0, 'Tagesziel').s) starFx(1); }
+  save(); hud(); return { tix, goal };
+}
 function finish() {
   clearInterval(tmr); const n = R.tasks.length, secs = Math.round((Date.now() - R.t0) / 1000), d = day(), td = today(), y = today(new Date(Date.now() - 864e5));
   const good = R.first >= Math.ceil(n * 0.8), lines = [];
   if (R.game) $('gHost').innerHTML = '';
-  d.rounds++;
-  if (S.streak.last !== td) { S.streak.n = S.streak.last === y ? S.streak.n + 1 : 1; S.streak.last = td; }
+  countRound();
   let tix = 0, bonus = 0, medalNow = '', wiOk = false;
   if (R.solved >= Math.ceil(n * 0.6)) tix = earn(0, 1, 'Runde: ' + R.title.replace(/^\S+\s/, '')).x;
   if (R.test) { if (!S.best || R.first > S.best.ok || (R.first === S.best.ok && secs < S.best.s)) S.best = { ok: R.first, s: secs }; }
@@ -3009,7 +3781,8 @@ function parents(msg) {
   FL.ISLANDS.forEach(I => { const sts = FL.stationsOf(I.n).filter(s => s.id !== 'schatz'); if (!sts.length) return; h += `<tr><th colspan="5" style="background:#effbf8">${I.ic} ${I.n * 100} · ${I.name}${S.wi[I.n] ? ' 🚩' : ''}</th></tr>`;
     sts.forEach(st => { const s = stat(st.id); h += `<tr><td>${st.ic} ${st.n}</td><td class="r">${s.n}</td><td class="r">${s.n ? Math.round(100 * s.ok / s.n) + ' %' : '–'}</td><td class="r">${s.n ? Math.round(s.ms / s.n / 1000) + ' s' : '–'}</td><td>${medal(s.g)}</td></tr>`; }); });
   h += `</table><p class="rule">Gelöst: ${S.tot} · Beste Serie: ${S.comboBest || 0} · Beste Mathetest-Übung: ${S.best ? S.best.ok + ' von 10 in ' + Math.floor(S.best.s / 60) + ':' + ('0' + S.best.s % 60).slice(-2) + ' min' : 'noch keine'}</p>
-    <p class="rule">Medaille: 4 von 5 beim ersten Versuch richtig (drei gute Runden = Gold). Wichtel-Fahne: alle 3 Aufgaben der Wichtel-Prüfung gelöst.</p></div>`;
+    <p class="rule">Medaille: 4 von 5 beim ersten Versuch richtig (drei gute Runden = Gold). Wichtel-Fahne: alle 3 Aufgaben der Wichtel-Prüfung gelöst.</p>
+    <h2>📘 Blaues Heft</h2><p>${FL.HEFT.map(p => p.id).concat(['test']).map(id => `${id === 'test' ? 'Probetest' : 'S. ' + id.slice(1)}: <b>${(S.heft[id] && S.heft[id].n) || 0}×</b>`).join(' · ')}</p><p class="rule">Gezählt werden Blätter, die ganz richtig gelöst wurden, ohne „Lösung“ anzuschauen.</p></div>`;
   h += `<div><div class="card"><h2>Flauschi-Konto</h2><p>Jetzt: <b>${k.stars} ⭐</b>, ${k.tix} 🎟️, ${k.own.length} Sachen. Gilt für alle Flauschi-Apps.</p><p class="muted">Letzte 7 Tage: ${Object.keys(wk).length ? Object.entries(wk).map(([a, v]) => `${a} ${v.stars} ⭐ ${v.tix} 🎟️`).join(' · ') : 'noch keine Buchungen'}.<br>Mathe bucht höchstens ${CAP_STARS} ⭐ und ${CAP_TIX} 🎟️ am Tag: 5 Karotten = 1 Stern, ein Ticket je Runde mit mindestens 60 % gelöst.</p></div>
     <div class="card" style="margin-top:12px"><h2>Einstellungen</h2><p>Tagesziel: ${[2, 3, 4, 5].map(g => `<button class="btn ${S.set.goal === g ? '' : 'alt'}" data-act="goal" data-g="${g}" style="font-size:18px;padding:6px 14px">${g} Runden</button>`).join('')}</p>
     <p>Vollbild: ${[['auto', 'Tablet'], ['on', 'an'], ['off', 'aus']].map(f => `<button class="btn ${S.set.full === f[0] ? '' : 'alt'}" data-act="full" data-f="${f[0]}" style="font-size:18px;padding:6px 14px">${f[1]}</button>`).join('')}</p>
@@ -3050,6 +3823,7 @@ document.addEventListener('click', e => {
   else if (a === 'opt') choose(+b.dataset.i, b);
   else if (a === 'wg') { if (!busy && W && W.tap2) W.tap2(+b.dataset.i, +b.dataset.d); }
   else if (a === 'wl') { if (!busy && W) { if (b.dataset.add) W.add(+b.dataset.add); else W.rm(+b.dataset.rm); } }
+  else if (a === 'heft') HEFT.open();
   else if (a === 'puz') puzzle();
   else if (a === 'par') parents();
   else if (a === 'about') parents();
@@ -3066,11 +3840,12 @@ if (FK) FK.onChange(() => { hud(); if (SCREEN === 'home') home(); });
 window.addEventListener('pageshow', e => { if (e.persisted) { hud(); if (SCREEN === 'home') home(); } });
 
 /* ================= Start, 3D, Testhilfen ================= */
-// ?demo=<Station>&i=<Variante> zeigt eine Aufgabe direkt (Sichtprüfung, nichts wird gespeichert). Außerdem ?demo=puz|map|isl&n=3|games|wichtel&n=3|schatz|done
+// ?demo=<Station>&i=<Variante> zeigt eine Aufgabe direkt (Sichtprüfung, nichts wird gespeichert). Außerdem ?demo=puz|map|isl&n=3|games|wichtel&n=3|schatz|done|heft[&p=s20…s25|test]
 function demo() {
   const d = Q.get('demo'), n = +(Q.get('n') || 3), i = Q.get('i');
   if (!S.name) S.name = 'Mia';
   if (d === 'puz') { S.pz.open = [0, 1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 13, 14, 16, 17, 18]; S.pz.i = n % 3; return puzzle(); }
+  if (d === 'heft') return HEFT.open(Q.get('p'));
   if (d === 'map') return map(); if (d === 'isl') return island(n); if (d === 'games') return gamesView(); if (d === 'home') return home();
   if (d === 'wichtel') return startRound('wichtel', { isl: n }); if (d === 'schatz') return startRound('schatz'); if (d === 'par') return parents();
   if (d === 'done') { startRound('plus'); R.first = 4; R.solved = 5; R.comboMax = 4; R.i = 4; return finish(); }
@@ -3085,6 +3860,7 @@ function start() {
   if (MENU_ON && MN.guard(APP)) return;
   who();
 }
+HEFT.init({ show, toast, save, confetti, snd, addCarrots, roundDone: heftDone, state: () => S, screen: () => SCREEN });
 start();
 if (window.K3D) window.K3D.ready.then(() => {
   if (SCREEN === 'home') home(); else if (SCREEN === 'map') map(); else if (SCREEN === 'who') who(true);
