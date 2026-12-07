@@ -585,6 +585,89 @@ table.htab th{font-size:17px;color:#5a4668}
 @media (orientation:portrait){.hwrap{flex-direction:column}.hpad{width:auto;flex-direction:row;padding:6px}.hpk{grid-template-columns:repeat(6,1fr);max-height:none}.hpad .btn{min-width:130px}}
 @media (max-height:540px){.hbody{font-size:19px}.hf{height:36px;font-size:19px;min-width:48px}.hpk .key{min-height:38px;font-size:23px}.hpad .btn{min-height:46px;font-size:19px}.hpad{width:180px}.hq{font-size:17px}}
 
+/* ---------- Extra-Training (src/train.js, src/k3d_train.js): Übersicht, Werkstatt in 3D, Zahlenstraße ---------- */
+.t-train{background:linear-gradient(160deg,#ffb347,#ff7a3d);position:relative}
+.t-train.hot::after{content:"!";position:absolute;top:-6px;right:-4px;width:24px;height:24px;border-radius:50%;background:#ff4f8b;color:#fff;font-size:17px;line-height:24px;box-shadow:0 2px 0 #c2185b;animation:pop 1.6s infinite}
+.trsub{font-size:18px;color:#7d6d8c;font-weight:800;margin-left:6px}
+.trtop{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;margin-bottom:12px}
+.trsay{flex:1 1 380px;display:flex;align-items:center;gap:10px;font-size:20px;margin:0}
+.trsay .mini,.trsay svg{width:74px;height:auto;flex:none}
+.trsks{flex:1 1 300px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.trsk{background:#fff;border-radius:16px;padding:6px 10px;box-shadow:0 3px 10px rgba(90,70,104,.1);display:flex;flex-direction:column;gap:1px;font-size:14px}
+.trsk b{font-size:14px}.trsk small{color:#7d6d8c;font-weight:700}
+.trsk.hot{box-shadow:0 0 0 3px #ff7a3d,0 3px 10px rgba(90,70,104,.1)}
+.trsk em{display:flex;gap:3px}.trsk em i{width:22px;height:8px;border-radius:4px;background:#e4ece9}.trsk em i.on{background:#ff7a3d}
+.trparts{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.trp{background:#fff;border-radius:22px;padding:12px 14px;box-shadow:0 5px 0 #f2d3bd;display:flex;flex-direction:column;gap:4px;position:relative}
+.trp.rec{box-shadow:0 0 0 4px #ff7a3d,0 5px 0 #f2b38c;background:#fff8f1}
+.trrec{position:absolute;top:-12px;right:12px;background:#ff7a3d;color:#fff;font-weight:900;font-size:14px;padding:2px 10px;border-radius:12px;animation:pop 1.8s infinite}
+.trh{display:flex;align-items:center;gap:8px}.trh b{font-size:20px;flex:1}
+.trn{width:30px;height:30px;border-radius:50%;background:#12b3a3;color:#fff;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.trp small{font-size:15px;color:#7d6d8c;font-weight:700}
+.trb{display:flex;flex-wrap:wrap;gap:2px;margin-top:auto}.trb .btn{font-size:17px;padding:8px 12px;margin:3px}.trb .btn.lv{font-size:15px;padding:7px 9px}
+.trst i{font-style:normal;color:#e0d8e6;font-size:20px}.trst i.on{color:#ffbf1f}.trst.big i{font-size:46px}
+.trprint{margin-top:12px;font-size:17px}.trprint .btn{font-size:17px;padding:8px 14px}
+/* Werkstatt (3D über den ganzen Bildschirm) */
+#werk{padding:0;overflow:hidden;background:linear-gradient(#8fd6ff,#f2fbff 55%,#86d36a 56%)}
+#wPips{display:flex;gap:6px;flex:1;justify-content:center}
+#wPips b{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.7);border:3px solid #fff}
+#wPips b.now{background:#c4f1ea;border-color:#12b3a3}#wPips b.y{background:#2fb35a;border-color:#fff}#wPips b.h{background:#ffd23f;border-color:#fff}#wPips b.n{background:#ff4f8b;border-color:#fff}
+#werk .gqc{top:58px;font-size:25px;padding:8px 22px}#werk .gqc b{font-size:30px}
+#werk .gmsg{top:auto;bottom:118px}
+.wctl{position:absolute;left:0;right:0;bottom:10px;z-index:3;display:flex;justify-content:center;align-items:center;gap:8px;padding:0 10px;flex-wrap:wrap}
+.wctl .btn{margin:0;font-size:22px;padding:12px 20px}
+.went{min-width:110px;height:58px;background:#fff;border-radius:16px;box-shadow:inset 0 0 0 3px #12b3a3;font-size:34px;font-weight:900;color:#0a7a6f;display:flex;align-items:center;justify-content:center;padding:0 10px}
+.wkeys{display:flex;gap:5px}.wkeys .key{width:52px;min-height:58px;font-size:27px}
+.wsw{font-size:19px!important;padding:10px 14px!important}
+.wbau{display:flex;gap:14px}
+.wcol{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);border-radius:20px;padding:6px 8px;font-weight:900;font-size:17px;box-shadow:0 4px 10px rgba(30,60,110,.2)}
+.wpm{border:0;width:64px;height:60px;border-radius:16px;font-size:36px;font-weight:900;color:#fff}
+.wcol.c0 .wpm{background:#e5533d;box-shadow:0 4px 0 #a8321f}.wcol.c1 .wpm{background:#3e8fe0;box-shadow:0 4px 0 #1f5fa5}.wcol.c2 .wpm{background:#2fb35a;box-shadow:0 4px 0 #1d7d3c}
+.wcol.c0 span{color:#c8372a}.wcol.c1 span{color:#2366b8}.wcol.c2 span{color:#1d8a45}
+.wpm:active{transform:translateY(3px);box-shadow:none!important}
+.whs{display:flex;gap:16px}
+.wh{border:0;width:170px;height:96px;border-radius:24px;color:#fff;font-weight:900;font-size:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.wh b{font-size:44px}
+.wh.c0{background:#e5533d;box-shadow:0 6px 0 #a8321f}.wh.c1{background:#3e8fe0;box-shadow:0 6px 0 #1f5fa5}.wh.c2{background:#2fb35a;box-shadow:0 6px 0 #1d7d3c}
+.wh:active{transform:translateY(4px);box-shadow:none}
+.wopts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.wopts .opt{font-size:22px;min-width:240px;padding:12px 16px}
+.wparts{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
+.wparts i{font-style:normal;background:#f1edff;border-radius:12px;padding:0 10px;font-size:26px;font-weight:900;color:#5a4668;border:3px solid transparent}
+.wparts i.cur{border-color:#ff7a3d;background:#fff4e6;animation:pop 1.2s infinite}
+.wparts i.und{color:#b9adc6;background:#f6f4f8;font-size:20px}
+.wparts i.done{color:#fff}.wparts i.c0{background:#e5533d}.wparts i.c1{background:#3e8fe0}.wparts i.c2{background:#2fb35a}
+.wnext{order:9}
+.wend{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;display:none;text-align:center;min-width:420px}
+.wend.on{display:block;animation:pop .5s}.wend h2{font-size:30px}.wend p{font-size:20px;margin:6px}
+@media (max-height:540px){.wkeys .key{width:44px;min-height:50px;font-size:23px}.went{height:50px;font-size:28px;min-width:90px}.wh{height:80px;width:140px}.wpm{width:54px;height:52px}#werk .gqc{font-size:20px;top:50px}#werk .gqc b{font-size:24px}.wparts i{font-size:21px}#werk .gmsg{bottom:100px}}
+/* Zahlenstraße: oben 3D-Straße, unten Tabelle wie das Aufgabenblatt und Ziffernblock */
+#zs.on{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.zs3d{height:34%;min-height:150px;flex:none;position:relative;background:linear-gradient(#8fd6ff,#f2fbff)}
+#zs.no3d .zs3d{display:none}
+.zsbot{flex:1;min-height:0;display:flex}
+#zLeft{padding:4px 10px 20px}
+table.zst{border-collapse:collapse;width:100%;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(90,70,104,.1);margin-top:4px}
+table.zst th{font-size:13px;color:#5a4668;padding:4px 2px;border:2px solid #d7efea;hyphens:manual;line-height:1.1}
+table.zst td{border:2px solid #d7efea;text-align:center;padding:2px;height:46px}
+table.zst .zz{background:#fff7b8}
+table.zst tr.on td{background:#eafaf6}table.zst tr.on td.zz{background:#fff09a}
+.zg{font-size:22px;font-weight:900}
+.zf{min-width:62px!important;width:92%;margin:0!important}
+.ztips p{margin:4px 2px;font-size:17px;color:#a45a00;font-weight:700}
+@media (max-height:540px){.zs3d{height:30%}table.zst td{height:40px}.zg{font-size:19px}}
+#hprint .zrul{display:block;width:100%;height:16mm}
+@media print{
+  .zpb{break-inside:avoid;margin:6mm 0 4mm}
+  .zrul line{stroke:#000;stroke-width:1.4;vector-effect:non-scaling-stroke}.zrul line.ax{stroke-width:2}
+  .zrul text{font-size:24px;text-anchor:middle;font-family:Arial,sans-serif}
+  table.zpt{border-collapse:collapse;width:100%;margin-top:2mm}
+  table.zpt th{font-size:8.5pt;font-weight:400;border:1pt solid #000;padding:1.5mm .5mm;hyphens:manual}
+  table.zpt td{border:1pt solid #000;height:9mm;text-align:center;font-size:13pt;width:14.28%}
+  table.zpt .zz{background:#fff3a0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-weight:700}
+  table.zpt td.sol{color:#123c9c}
+  .zpi{font-size:11pt;margin:2mm 0}
+}
+
 /* ---------- Druck (DIN A4): nur die Blätter aus #hprint ---------- */
 @media print{
   @page{size:A4 portrait;margin:11mm 12mm 12mm}
@@ -645,6 +728,7 @@ table.htab th{font-size:17px;color:#5a4668}
         <div class="tiles">
           <button class="tile t-isl" data-act="map"><b>🗺️</b>Zahlen-Reise<small>10 Inseln bis 1000</small></button>
           <button class="tile t-new" data-act="games"><b>🎮</b>3D-Spiele<small>Du steuerst Flauschi</small></button>
+          <button class="tile t-train hot" data-act="train"><b>💪</b>Extra-Training<small id="hTrain">Zahlenstraße</small></button>
         </div>
         <div class="tiles">
           <button class="tile t-heft" data-act="heft"><b>📘</b>Blaues Heft<small>S. 20–25, auch drucken</small></button>
@@ -680,6 +764,19 @@ table.htab th{font-size:17px;color:#5a4668}
 
     <section class="scr" id="heft"><div id="heftB"></div></section>
 
+    <section class="scr" id="train"><div id="trainB"></div></section>
+
+    <section class="scr" id="werk">
+      <div class="ghost" id="wHost"></div>
+      <div class="gtop"><button class="btn alt back" data-tact="wquit">✕ Aufhören</button><h2 id="wT"></h2><div id="wPips"></div></div>
+      <div class="gqc" id="wQ"></div>
+      <div class="gmsg" id="wMsg"></div>
+      <div class="wctl" id="wCtl"></div>
+      <div class="wend card" id="wEnd"></div>
+    </section>
+
+    <section class="scr" id="zs"><div class="zs3d" id="zHost"></div><div class="zsbot"><div class="hleft" id="zLeft"></div><div class="hpad" id="zPad"></div></div></section>
+
     <section class="scr" id="puz"><h1><button class="btn alt back" data-act="home">⬅ Zurück</button>🧩 Puzzle</h1><div id="puzB"></div></section>
 
     <section class="scr" id="par"><div id="parB"></div></section>
@@ -688,7 +785,7 @@ table.htab th{font-size:17px;color:#5a4668}
 <div id="fx"></div>
 <div id="toast"></div>
 <div id="hprint"></div>
-<script>window.M_META = {"version":"0.6.0","built":"07.12.2026 14:46","land":"","credits":[["Idee, Konzept, Architektur, Projektleitung und Tests","M.G."],["Programmiert von","KI Claude Opus 5.5 (Anthropic)"]],"note":"Unabhängige Lern-App für zuhause. Die Schulhefte (Flex und Flo) dienen nur als Wegweiser für Themen und Aufgabenarten; alle Aufgaben, Bilder und Texte sind neu erzeugt. 3D: three.js (MIT) und Kenney-Modelle (CC0). Keine Daten verlassen das Gerät."};</script>
+<script>window.M_META = {"version":"0.7.0","built":"07.12.2026 19:56","land":"","credits":[["Idee, Konzept, Architektur, Projektleitung und Tests","M.G."],["Programmiert von","KI Claude Opus 5.5 (Anthropic)"]],"note":"Unabhängige Lern-App für zuhause. Die Schulhefte (Flex und Flo) dienen nur als Wegweiser für Themen und Aufgabenarten; alle Aufgaben, Bilder und Texte sind neu erzeugt. 3D: three.js (MIT) und Kenney-Modelle (CC0). Keine Daten verlassen das Gerät."};</script>
 <script>/* Flauschi-Konto v1 – gemeinsames Punktekonto aller Flauschi-Lernapps (Klarinette, Englisch, Mathe, …).
    Vertrag: docs/FLAUSCHI_KONTO.md. Diese Datei wird in jede Lern-App unverändert kopiert (Prüfsumme vergleichen).
    Funktioniert nur, wenn alle Apps unter derselben Herkunft laufen: https://jaibai5.github.io/<app>/
@@ -1347,6 +1444,177 @@ function wSprung() {
   return W3('sprung', { a: lo, b: hi, start: p.a, targets: [p.mid, p.r], p: p, q: '<b>' + p.a + ' ' + p.op + ' ' + p.b + '</b>: Lauf erst zum vollen ' + (p.v >= 2 ? 'Hunderter' : 'Zehner') + '!', hint: 'Der volle ' + (p.v >= 2 ? 'Hunderter' : 'Zehner') + ' ist ' + p.mid + '. Dann noch ' + p.op + p.j2 + '.', sol: p.a + ' ' + p.op + ' ' + p.j1 + ' = ' + p.mid + ', ' + p.mid + ' ' + p.op + ' ' + p.j2 + ' = ' + p.r, meta: { k: 'wsprung', p: p } });
 }
 
+/* =====================================================================
+   EXTRA-TRAINING „Stellenwerte und Zahlenstraße“ (seit v0.7.0, src/train.js + src/k3d_train.js)
+   Anlass: Aufgabenblatt Zahlenstraße (Nachbarzahlen). Schwierigkeiten des Kindes: H Z E, Übergänge x9 → x0 und x99 → x00
+   (vorwärts und rückwärts), Zahlendreher (vierundsechzig = 64). Fehlerarten: 'stelle', 'ueber', 'dreher', 'nachbar'.
+   Nachbarzahlen (Absprache mit dem Menschen 07.12.2026): Ist die Zahl selbst ein voller Zehner, sind die Nachbarzehner
+   der Zehner davor und danach (600 → 590 und 610), ebenso bei Hundertern (600 → 500 und 700).
+   ===================================================================== */
+function nachbarn(n) { var z = n % 10, h = n % 100; return [h ? n - h : n - 100, z ? n - z : n - 10, n - 1, n, n + 1, n - z + 10, n - h + 100]; }
+var ZS_HEAD = ['Nachbar­hunderter', 'Nachbar­zehner', 'Vorgänger', 'Zahl', 'Nachfolger', 'Nachbar­zehner', 'Nachbar­hunderter'];
+var ZS_SHORT = ['NH', 'NZ', 'V', 'Zahl', 'N', 'NZ', 'NH'];
+/* Zahl mit Schwerpunkt auf den Übergängen: f = Anteil der Zahlen direkt an einem vollen Zehner oder Hunderter */
+function trPick(lo, hi, f) {
+  for (var k = 0; k < 50; k++) {
+    var n;
+    if (rnd() < f) {
+      var full = rnd() < 0.45 ? ri(Math.ceil(lo / 100), Math.floor((hi + 1) / 100)) * 100 : ri(Math.ceil(lo / 10), Math.floor((hi + 1) / 10)) * 10;
+      n = full + pick([-1, -1, 0, 0, 1, -2]);
+    } else n = ri(lo, hi);
+    if (n >= lo && n <= hi) return n;
+  }
+  return ri(lo, hi);
+}
+function dreh(n) { var d = hze(n); return n >= 100 ? d[0] * 100 + d[2] * 10 + d[1] : d[2] * 10 + d[1]; }
+/* Fehlerart einer falschen Eingabe: Zahlendreher, Übergang (Zehner oder Hunderter wechselt) oder Stelle */
+function trErr(want, got, from) {
+  if (got !== want && got === dreh(want) && want % 10 !== Math.floor(want / 10) % 10) return 'dreher';
+  if (got >= 1000 && want < 1000) return 'dreher'; // wie gehört aufgeschrieben: 9954 statt 954, 2910 statt 290 …
+  if (from != null && (Math.floor(from / 10) !== Math.floor(want / 10))) return 'ueber';
+  if (want % 10 === 0) return 'ueber';
+  return 'stelle';
+}
+/* Zahlwort in Teilen, in der Reihenfolge, in der man sie spricht. s = Stelle (0 = H, 1 = Z, 2 = E, -1 = „und“), d = Ziffer */
+function wortTeile(n) {
+  var h = Math.floor(n / 100), r = n % 100, z = Math.floor(r / 10), e = r % 10, p = [];
+  if (h) p.push({ t: EIN[h] + 'hundert', s: 0, d: h });
+  if (r === 0) return p;
+  if (r === 1) { p.push({ t: 'eins', s: 2, d: 1 }); return p; }
+  if (r === 11 || r === 12) { p.push({ t: EIN[r], s: 1, d: 1, both: 1 }); return p; } // elf, zwölf: ein Wort für Z und E
+  if (r < 10) { p.push({ t: EIN[r], s: 2, d: e }); return p; }
+  if (r < 20) { if (e) p.push({ t: EIN[e].replace(/^sechs$/, 'sech').replace(/^sieben$/, 'sieb'), s: 2, d: e }); p.push({ t: 'zehn', s: 1, d: 1 }); return p; }
+  if (e) { p.push({ t: EIN[e], s: 2, d: e }); p.push({ t: 'und', s: -1 }); }
+  p.push({ t: ZEHN[z], s: 1, d: z });
+  return p;
+}
+/* Zahl für Zahlendreher-Aufgaben: Zehner und Einer verschieden, kein voller Zehner */
+function drehNum(three) { var n; do { n = three ? ri(101, 999) : ri(21, 99); } while (n % 10 === 0 || Math.floor(n / 10) % 10 === n % 10 || Math.floor(n / 10) % 10 < 2 && n % 100 > 9); return n; }
+function WK(mode, o) { o.kind = 'werk'; o.mode = mode; return o; }
+/* --- Teil 1: Stellen-Haus --- */
+function wkBau() {
+  var n = rnd() < 0.25 ? ri(12, 99) : ri(101, 999), d = hze(n);
+  return WK('bau', { n: n, q: 'Baue die Zahl <b>' + n + '</b>!', hint: n + ' hat ' + d[0] + ' Hunderter, ' + d[1] + ' Zehner und ' + d[2] + ' Einer. Fang vorne an: Die erste Ziffer sagt die Hunderter.', sol: n + ' = ' + d[0] + ' H + ' + d[1] + ' Z + ' + d[2] + ' E', cat: 'stelle', meta: { k: 'wkbau', n: n } });
+}
+function wkLies() {
+  var n = ri(101, 999), d = hze(n);
+  if (rnd() < 0.35) { d[ri(1, 2)] = 0; n = d[0] * 100 + d[1] * 10 + d[2]; }
+  return WK('lies', { n: n, d: d, q: 'Wie heißt die Zahl im Stellen-Haus?', hint: 'Zähle in jedem Haus: Hunderter-Platten, Zehner-Stangen, Einer-Würfel. Ein leeres Haus bedeutet 0.', sol: d[0] + ' H, ' + d[1] + ' Z, ' + d[2] + ' E = ' + n, cat: 'stelle', meta: { k: 'wklies', n: n, d: d } });
+}
+function wkTausch() {
+  var h = ri(1, 8), z, e, ez = rnd() < 0.6;
+  if (ez) { z = ri(0, 8); e = ri(10, 18); } else { z = ri(10, 14); e = ri(0, 9); }
+  var n = h * 100 + z * 10 + e;
+  return WK('tausch', { n: n, d: [h, z, e], q: 'Aufgepasst! <b>' + h + ' H · ' + z + ' Z · ' + e + ' E</b>. Wie heißt die Zahl?', hint: ez ? '10 Einer sind 1 Zehner. Tausche 10 Würfel gegen eine Stange!' : '10 Zehner sind 1 Hunderter. Tausche 10 Stangen gegen eine Platte!', sol: h + ' H + ' + z + ' Z + ' + e + ' E = ' + n, cat: 'stelle', meta: { k: 'wktausch', n: n, d: [h, z, e] } });
+}
+/* --- Teil 2: Zähl-Maschine (Übergänge) --- */
+function wkNach() {
+  var n = rnd() < 0.4 ? ri(1, 9) * 100 - 1 : ri(1, 99) * 10 - 1; if (rnd() < 0.15) n = ri(12, 997);
+  return WK('nach', { n: n, step: 1, ans: n + 1, q: 'Was kommt <b>nach ' + n + '</b>?', hint: (n % 10 === 9 ? 'Nach der 9 bei den Einern ist das Haus voll: 10 Einer werden 1 Zehner.' : 'Ein Einer mehr.') + (n % 100 === 99 ? ' Dann sind es 10 Zehner, das ist 1 Hunderter!' : ''), sol: n + ' + 1 = ' + (n + 1), cat: 'ueber', meta: { k: 'wknach', n: n } });
+}
+function wkVor() {
+  var n = rnd() < 0.4 ? ri(1, 9) * 100 : ri(1, 99) * 10; if (rnd() < 0.15) n = ri(12, 997);
+  return WK('vor', { n: n, step: -1, ans: n - 1, q: 'Was kommt <b>vor ' + n + '</b>?', hint: (n % 10 === 0 ? 'Bei den Einern ist nichts da. Tausche einen Zehner in 10 Einer und nimm einen weg: Es bleiben 9 Einer.' : 'Ein Einer weniger.') + (n % 100 === 0 ? ' Bei den Zehnern ist auch nichts: Erst einen Hunderter in 10 Zehner tauschen.' : ''), sol: n + ' − 1 = ' + (n - 1), cat: 'ueber', meta: { k: 'wkvor', n: n } });
+}
+function wkZehn() {
+  var up = rnd() < 0.5, n;
+  if (up) n = ri(1, 9) * 100 - 10 + ri(0, 9); else n = ri(1, 9) * 100 + ri(0, 9);
+  if (rnd() < 0.2) n = up ? ri(100, 980) : ri(20, 999);
+  var r = n + (up ? 10 : -10);
+  return WK('zehn', { n: n, step: up ? 10 : -10, ans: r, q: '<b>' + n + (up ? ' + 10' : ' − 10') + '</b> = ?', hint: up ? 'Eine Zehner-Stange dazu. Sind es 10 Zehner, wird daraus ein Hunderter.' : 'Eine Zehner-Stange weg. Ist keine da, tausche einen Hunderter in 10 Zehner.', sol: n + (up ? ' + 10 = ' : ' − 10 = ') + r, cat: 'ueber', meta: { k: 'wkzehn', n: n, up: up } });
+}
+/* --- Teil 3: Zahlendreher --- */
+function wkWort() {
+  var n = rnd() < 0.55 ? drehNum(false) : drehNum(true); if (rnd() < 0.12) n = ri(1, 9) * 100 + ri(13, 19);
+  var p = wortTeile(n);
+  return WK('wort', { n: n, parts: p, q: 'Wohin gehört jeder Teil von <b>' + wort(n) + '</b>?', hint: 'Im Deutschen sagen wir die Einer vor den Zehnern: „vier-und-sechzig“. Geschrieben steht der Zehner aber vorne: 64.', sol: wort(n) + ' = ' + n, cat: 'dreher', meta: { k: 'wkwort', n: n, parts: p } });
+}
+function wkWahl() {
+  var n = rnd() < 0.5 ? drehNum(false) : drehNum(true), o = [n, dreh(n)], d = hze(n);
+  var c3 = n >= 100 ? [d[1] * 100 + d[0] * 10 + d[2], d[2] * 100 + d[1] * 10 + d[0], n + 10, n - 10] : [d[1] * 100 + d[2], d[2] * 100 + d[1], n + 10, n - 10];
+  for (var i = 0; i < c3.length && o.length < 3; i++) if (o.indexOf(c3[i]) < 0 && c3[i] > 0 && c3[i] < 1000) o.push(c3[i]);
+  o = shuffle(o);
+  return WK('wahl', { n: n, opts: o.map(wort), correct: o.indexOf(n), q: 'Wie spricht man <b>' + n + '</b>?', hint: 'Lies die Einer zuerst, dann „und“, dann die Zehner: ' + (n % 10) + ' und ' + (Math.floor(n / 10) % 10) + '0.', sol: n + ' = ' + wort(n), cat: 'dreher', meta: { k: 'wkwahl', n: n, o: o } });
+}
+function wkSchreib() {
+  var n = rnd() < 0.5 ? drehNum(false) : drehNum(true);
+  return WK('schreib', { n: n, ans: n, q: 'Schreibe die Zahl: <b>' + wort(n) + '</b>', hint: 'Achtung Zahlendreher! Was du zuerst hörst (die Einer), schreibst du ganz hinten.', sol: wort(n) + ' = ' + n, cat: 'dreher', meta: { k: 'wkschreib', n: n } });
+}
+/* --- Zahlen-Lauf (3D, k3d_game.js): Übergänge und Zahlendreher --- */
+function rUeber() {
+  var m = ri(0, 3), n, q, v, c, s;
+  if (m === 0) { n = rnd() < 0.5 ? ri(1, 9) * 100 - 1 : ri(1, 99) * 10 - 1; v = n + 1; q = 'Lauf über die Zahl <b>nach ' + n + '</b>!'; c = [n - 9, n + 10, v + 10, v - 100, v + 100]; s = n + ' + 1 = ' + v; }
+  else if (m === 1) { n = rnd() < 0.5 ? ri(1, 9) * 100 : ri(1, 99) * 10; v = n - 1; q = 'Lauf über die Zahl <b>vor ' + n + '</b>!'; c = [n - 10, n + 9, n - 91, v + 100, v - 9]; s = n + ' − 1 = ' + v; }
+  else if (m === 2) { n = ri(1, 9) * 100 - 10 + ri(0, 9); v = n + 10; q = '<b>' + n + ' + 10</b> = ?'; c = [v - 100, n + 1, v + 100, v - 1]; s = n + ' + 10 = ' + v; }
+  else { n = ri(1, 9) * 100 + ri(0, 9); v = n - 10; q = '<b>' + n + ' − 10</b> = ?'; c = [v + 100, n - 1, v - 100, v + 1]; s = n + ' − 10 = ' + v; }
+  var o = three(v, shuffle(c).concat([v + 2, v - 2, v + 20]));
+  return R3(q, o, o.indexOf(v), m < 2 ? 'Schau auf die Einer: Bei 9 ist das Haus voll, bei 0 ist es leer.' : 'Schau auf die Zehner: Werden es 10, gibt es einen neuen Hunderter.', s, { k: 'rueber', m: m, n: n, cat: 'ueber' });
+}
+function rDreher() {
+  var three3 = rnd() < 0.45, n = drehNum(three3), d = hze(n), c = [dreh(n), three3 ? d[1] * 100 + d[0] * 10 + d[2] : d[2] * 100 + d[1], three3 ? d[2] * 100 + d[1] * 10 + d[0] : d[1] * 100 + d[2], n + 10];
+  var o = three(n, c);
+  return R3('Lauf über: <b>' + wort(n) + '</b>', o, o.indexOf(n), 'Gehört wird zuerst die ' + d[2] + ' (Einer), geschrieben steht sie hinten.', wort(n) + ' = ' + n, { k: 'rdreher', n: n, cat: 'dreher' });
+}
+/* --- Teil 4: Zahlenstraße (Tabelle wie das Aufgabenblatt) ---
+   Zeile: n = eine Lösung, g = vorgegebene Spalte (0..6), gv = Wert darin, lvl = Stufe.
+   Stufe 1: Zahl gegeben, ein Hunderter-Raum. Stufe 2: Zahl, Vorgänger oder Nachfolger gegeben. Stufe 3: bis 1000, viele Übergänge.
+   Stufe 4: nur ein Nachbar gegeben (rückwärts denken, mehrere Lösungen möglich). */
+function zsRow(lvl, a) {
+  var n, g;
+  if (lvl === 1) { n = ri(a + 1, a + 99); g = 3; }
+  else if (lvl === 2) { n = trPick(a + 2, a + 98, 0.35); g = pick([3, 2, 4, 2, 4]); }
+  else if (lvl === 3) { n = trPick(2, 998, 0.7); g = pick([3, 3, 2, 4]); }
+  else { n = trPick(11, 989, 0.5); g = pick([0, 1, 2, 4, 5, 6, 1, 5]); }
+  var c = nachbarn(n);
+  return { n: n, g: g, gv: c[g], lvl: lvl, c: c };
+}
+function zsSheet(lvl, cnt, a) {
+  if (a == null) a = ri(1, 8) * 100;
+  var rows = [], seen = {};
+  for (var k = 0; rows.length < cnt && k < 400; k++) { var r = zsRow(lvl, a), key = r.g + ':' + r.gv; if (!seen[key] && !seen['n' + r.n]) { seen[key] = 1; seen['n' + r.n] = 1; rows.push(r); } }
+  return { lvl: lvl, a: a, rows: rows };
+}
+/* Prüft eine Zeile. vals = 7 Einträge (Text). Rückgabe { ok: [7 × bool], z: benutzte Zahl oder null, cons: Zahl passt zur Vorgabe }.
+   Die vorgegebene Spalte gilt immer als richtig. Bei Stufe 4 zählt jede Zahl, die zur Vorgabe passt. */
+function zsZ(row, vals) {
+  if (row.g === 3) return row.n;
+  if (row.g === 2) return row.gv + 1;
+  if (row.g === 4) return row.gv - 1;
+  var z = /^\d{1,4}$/.test(String(vals[3] || '')) ? parseInt(vals[3], 10) : null;
+  return z != null && z >= 1 && z <= 999 ? z : null;
+}
+function zsCheck(row, vals) {
+  var z = zsZ(row, vals), c = z != null ? nachbarn(z) : null, cons = !!(c && c[row.g] === row.gv), ok = [];
+  for (var i = 0; i < 7; i++) {
+    if (i === row.g) { ok.push(true); continue; }
+    var v = String(vals[i] == null ? '' : vals[i]);
+    if (!/^\d{1,4}$/.test(v) || !c) { ok.push(false); continue; }
+    ok.push(cons && parseInt(v, 10) === c[i]);
+  }
+  return { ok: ok, z: z, cons: cons };
+}
+/* Fehlerart eines falschen Feldes der Zahlenstraße */
+function zsErr(row, col, got, z) {
+  var c = nachbarn(z != null ? z : row.n), want = c[col], n = c[3];
+  if (isNaN(got)) return 'nachbar';
+  var e = trErr(want, got, n); if (e === 'dreher') return e;
+  if (col === 2 && n % 10 === 0 || col === 4 && n % 10 === 9 || (col === 1 || col === 5) && (n % 10 === 0 || n % 10 === 9) || (col === 0 || col === 6) && (n % 100 === 0 || n % 100 >= 90)) return 'ueber';
+  return 'nachbar';
+}
+/* Lern-Teile der Lektion (Reihenfolge = empfohlene Reihenfolge) */
+var TRAIN = {
+  id: 'zs', title: 'Stellenwerte und Zahlenstraße',
+  parts: [
+    { id: 'haus', n: 'Stellen-Haus', sub: 'Hunderter, Zehner, Einer', cat: 'stelle', ic: '🏠', werk: [wkBau, wkLies, wkBau, wkTausch, wkLies, wkTausch] },
+    { id: 'zaehl', n: 'Zähl-Maschine', sub: '39 → 40 und 299 → 300', cat: 'ueber', ic: '⚙️', werk: [wkNach, wkVor, wkNach, wkZehn, wkVor, wkZehn], run: 'trUeber' },
+    { id: 'dreher', n: 'Zahlendreher-Brücke', sub: 'vierundsechzig = 64', cat: 'dreher', ic: '🔁', werk: [wkWort, wkWort, wkWahl, wkSchreib, wkWort, wkWahl], run: 'trDreher' },
+    { id: 'strasse', n: 'Zahlenstraße', sub: 'Wer wohnt in der Nachbarschaft?', cat: 'nachbar', ic: '🏘️', street: true }
+  ],
+  cats: { stelle: 'Hunderter, Zehner, Einer', ueber: 'Übergänge (39 → 40, 299 → 300)', dreher: 'Zahlendreher (64 oder 46?)', nachbar: 'Nachbarzahlen' },
+  levels: ['Zahl gegeben (ein Hunderter)', 'Vorgänger oder Nachfolger gegeben', 'bis 1000 mit Übergängen', 'Rückwärts: nur ein Nachbar']
+};
+function makeWerk(pid) { var p = null; TRAIN.parts.forEach(function (x) { if (x.id === pid) p = x; }); if (!p || !p.werk) return []; return p.werk.map(function (g) { var t = g(); t.sid = 'tr_' + pid; return t; }); }
+
 /* ---------- Stationen ----------
    isl = Insel auf der Zahlenstrahl-Karte (0 = bei 0, 1 = bei 100, … 9 = bei 900). p = Buchseite (nur zur Orientierung, nichts kopiert). */
 var STATIONS = [
@@ -1382,7 +1650,10 @@ var STATIONS = [
   { id: 'geldzaehlen', isl: 8, n: 'Geld zählen', ic: '💰', p: 'lila S. 11–12', v: [gGeldEuro, gGeldKomma, gGeldTafel, gGeldKomma, gGeldTafel] },
   { id: 'geldlegen', isl: 8, n: 'Geld legen', ic: '👛', p: 'lila S. 11', v: [gLegen] },
   { id: 'schreib', isl: 8, n: 'Euro, Cent, Komma', ic: '✏️', p: 'lila S. 13', v: [gSwCtKomma, gSwKommaCt, gSwGemKomma, gSwCtGem, gSwGemCt] },
-  { id: 'vergleich', isl: 8, n: 'Geld vergleichen', ic: '⚖️', p: 'lila S. 13', v: [gVergleich] }
+  { id: 'vergleich', isl: 8, n: 'Geld vergleichen', ic: '⚖️', p: 'lila S. 13', v: [gVergleich] },
+  // isl 10 = Extra-Training (Kachel, nicht auf der Karte)
+  { id: 'trUeber', isl: 10, n: 'Zahlen-Lauf: Übergänge', ic: '🏃', p: 'Extra-Training', g3d: 'run', v: [rUeber] },
+  { id: 'trDreher', isl: 10, n: 'Zahlen-Lauf: Zahlendreher', ic: '🏃', p: 'Extra-Training', g3d: 'run', v: [rDreher] }
 ];
 /* =====================================================================
    Blaues Heft S. 20–25 als Arbeitsblatt (Kachel „Blaues Heft“, Oberfläche: src/heft.js)
@@ -1850,7 +2121,8 @@ function makeMix(ids, per) { var out = []; ids.forEach(function (id) { out = out
 
 root.FL = { STATIONS: STATIONS, ISLANDS: ISLANDS, WORDS: WORDS, station: station, stationsOf: stationsOf, makeRound: makeRound, makeTest: makeTest, makeWichtel: makeWichtel, makeMix: makeMix,
   wort: wort, eur: eur, fK: fK, fC: fC, fG: fG, hze: hze, greedy: greedy, DEN_EUR: DEN_EUR, DEN_CT: DEN_CT, moClass: moClass, moLabel: moLabel, sum: sum, ri: ri, pick: pick, shuffle: shuffle, sprungParams: sprungParams,
-  HEFT: HEFT, heftSheet: heftSheet, hCheck: hCheck, hFilled: hFilled, hNorm: hNorm };
+  HEFT: HEFT, heftSheet: heftSheet, hCheck: hCheck, hFilled: hFilled, hNorm: hNorm,
+  TRAIN: TRAIN, makeWerk: makeWerk, nachbarn: nachbarn, zsRow: zsRow, zsSheet: zsSheet, zsCheck: zsCheck, zsErr: zsErr, trErr: trErr, wortTeile: wortTeile, dreh: dreh, ZS_HEAD: ZS_HEAD, ZS_SHORT: ZS_SHORT };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>/* Flauschis Mathe-Abenteuer · Figuren als 2D-Notlösung (eigene SVG, übernommen aus Englisch/Klarinette src/draw.js, Figuren und Kleidung).
@@ -2407,6 +2679,382 @@ window.MHEFT = {
   init: api => { A = api; }, open: id => (id ? open(id) : overview()), overview,
   // Testhilfen
   get sheet() { return SH; }, get vals() { return VALS; }, typeKey, select, toggleC, check, printHTML, doPrint
+};
+})();
+</script>
+<script>/* Flauschis Mathe-Abenteuer · Extra-Training (seit v0.7.0). Erste Lektion: „Stellenwerte und Zahlenstraße“.
+   Die Kachel hebt immer hervor, was gerade am meisten Übung braucht (Fehler je Art: stelle, ueber, dreher, nachbar).
+   Teile: 1 Stellen-Haus, 2 Zähl-Maschine, 3 Zahlendreher-Brücke (je eine 3D-Werkstatt-Runde, MT3D.werk), 2 und 3 auch als Zahlen-Lauf
+   (Stationen trUeber, trDreher in app.js), 4 Zahlenstraße (Tabelle wie das Aufgabenblatt mit 3D-Straße, MT3D.strasse, Drucken DIN A4).
+   Aufgaben aus FL (logic.js). Lernstand in S.tr: p (je Teil: Runden n, Sterne g), sk (je Fehlerart: ok, bad, s = Gewicht), zs (Blätter je Stufe).
+   app.js verbindet mit MTRAIN.init(api). Für Tests: window.MTRAIN. */
+(function () {
+'use strict';
+const FL = window.FL, TR = FL.TRAIN, $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let A = null;
+const HN = ['H', 'Z', 'E'], HNAME = ['Hunderter', 'Zehner', 'Einer'];
+const PRAISE = ['Super!', 'Klasse!', 'Genau!', 'Spitze!', 'Richtig!', 'Toll!', 'Stark!', 'Bravo!'];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const part = id => TR.parts.find(p => p.id === id);
+
+/* ================= Lernstand ================= */
+function st() {
+  const S = A.state(); if (!S.tr || typeof S.tr !== 'object') S.tr = {};
+  const t = S.tr; ['p', 'sk', 'zs'].forEach(k => { if (!t[k] || typeof t[k] !== 'object') t[k] = {}; }); return t;
+}
+const pst = id => { const t = st(); return t.p[id] || (t.p[id] = { n: 0, g: 0 }); };
+const skill = c => { const t = st(); return t.sk[c] || (t.sk[c] = { ok: 0, bad: 0, s: 0 }); };
+/* Ergebnis merken: Fehler zählen mehr, Erfolge lassen das Gewicht langsam sinken */
+function note(cat, ok) {
+  if (!cat || !TR.cats[cat]) return; const k = skill(cat);
+  if (ok) { k.ok++; k.s = Math.round(k.s * 0.85 * 100) / 100; } else { k.bad++; k.s = Math.round((k.s * 0.9 + 1) * 100) / 100; }
+  A.save();
+}
+/* Was ist gerade dran? Erst die Fehlerart mit dem größten Gewicht, sonst der erste Teil ohne drei Sterne */
+function focus() {
+  let best = null, bs = 0.9;
+  TR.parts.forEach(p => { const s = skill(p.cat).s; if (s > bs) { bs = s; best = p; } });
+  return best || TR.parts.find(p => pst(p.id).g < 3) || TR.parts[1];
+}
+const tileText = () => 'Jetzt: ' + focus().n;
+
+/* ================= Übersicht ================= */
+const stars = g => [0, 1, 2].map(i => `<i class="${i < g ? 'on' : ''}">★</i>`).join('');
+function overview() {
+  stopAll(); A.show('train');
+  const f = focus(), t = st();
+  const sk = Object.keys(TR.cats).map(c => { const k = skill(c), lv = Math.min(3, Math.ceil(k.s)); return `<span class="trsk${c === f.cat ? ' hot' : ''}"><b>${TR.cats[c]}</b><em>${[0, 1, 2].map(i => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</em><small>${k.ok + k.bad ? k.ok + ' ✓ · ' + k.bad + ' ✗' : 'noch nicht geübt'}</small></span>`; }).join('');
+  const card = (p, i) => {
+    const s = pst(p.id), rec = p.id === f.id;
+    let btn = '';
+    if (p.werk) btn += `<button class="btn" data-tact="werk" data-p="${p.id}">▶ ${p.id === 'dreher' ? 'Brücke' : p.id === 'haus' ? 'Bauen' : 'Maschine'}</button>`;
+    if (p.run) btn += `<button class="btn alt" data-tact="run" data-id="${p.run}">🏃 Zahlen-Lauf</button>`;
+    if (p.street) btn += TR.levels.map((l, j) => `<button class="btn ${j ? 'alt' : ''} lv" data-tact="zs" data-l="${j + 1}" title="${esc(l)}">Stufe ${j + 1}${t.zs[j + 1] ? ' ✓' : ''}</button>`).join('');
+    return `<div class="trp${rec ? ' rec' : ''}">${rec ? '<span class="trrec">Jetzt üben!</span>' : ''}<div class="trh"><span class="trn">${i + 1}</span><b>${p.ic} ${p.n}</b><span class="trst">${stars(s.g)}</span></div><small>${p.sub}${p.street ? ' · Stufe 1: ' + TR.levels[0] : ''}</small><div class="trb">${btn}</div></div>`;
+  };
+  $('trainB').innerHTML = `<h1><button class="btn alt back" data-act="home">⬅ Zurück</button>💪 Extra-Training <small class="trsub">${TR.title}</small></h1>
+    <div class="trtop"><div class="say trsay">${A.fig()}<span><b>${f.ic} ${f.n}</b> ist jetzt dran: ${focusSay(f)}</span></div><div class="trsks">${sk}</div></div>
+    <div class="trparts">${TR.parts.map(card).join('')}</div>
+    <div class="card trprint"><b>🖨 Arbeitsblatt Zahlenstraße (DIN A4, immer neue Zahlen):</b> <button class="btn alt" data-tact="print" data-sol="0">Blatt</button><button class="btn alt" data-tact="print" data-sol="1">Blatt + Lösungen</button></div>`;
+}
+function focusSay(p) {
+  return { stelle: 'Welche Ziffer gehört zu den Hundertern, Zehnern und Einern?', ueber: 'Was passiert bei 39 + 1 und bei 300 − 1? Die Zähl-Maschine zeigt es.', dreher: 'Wir sagen „vier-und-sechzig“, schreiben aber 64. Pass auf den Zahlendreher auf!', nachbar: 'Wer wohnt neben der Zahl? Vorgänger, Nachfolger, Nachbarzehner und Nachbarhunderter.' }[p.cat];
+}
+
+/* ================= Werkstatt (Teil 1–3) ================= */
+let W = null, SC = null, ZS = null;
+function stopAll() { W = null; ZS = null; SC = null; }
+function startWerk(pid) {
+  if (!A.G3D() || !window.MT3D) { A.toast('Die Werkstatt braucht 3D. Öffne die Testseite im Browser.', 3200); return overview(); }
+  const p = part(pid); ZS = null;
+  W = { pid, p, tasks: FL.makeWerk(pid), i: 0, first: 0, solved: 0, res: [], tries: 0, lock: false, ent: '', pi: 0 };
+  A.show('werk'); $('wT').textContent = p.ic + ' ' + p.n; $('wEnd').className = 'wend card'; $('wEnd').innerHTML = '';
+  const m = A.me(), host = $('wHost'); host.innerHTML = '';
+  SC = window.MT3D.werk(host, { char: m.char, wear: m.wear, onHouse: k => { if (W && task() && task().mode === 'wort') house(k); }, onCarry: () => A.snd('hop') });
+  showTask();
+}
+const task = () => W && W.tasks[W.i];
+function wQ(html) { const q = $('wQ'); q.innerHTML = html; q.classList.remove('new'); void q.offsetWidth; q.classList.add('new'); }
+function wMsg(h, cls, ms) { const m = $('wMsg'); clearTimeout(wMsg.t); if (!h) { m.className = 'gmsg'; return; } m.className = 'gmsg on ' + (cls || ''); m.innerHTML = h; if (ms !== 0) wMsg.t = setTimeout(() => { m.className = 'gmsg'; }, ms || 2600); }
+function wPips() { if (!W) return; $('wPips').innerHTML = W.tasks.map((x, i) => { const r = W.res[i]; return `<b class="${r === 2 ? 'y' : r === 1 ? 'h' : r === 0 ? 'n' : (i === W.i ? 'now' : '')}"></b>`; }).join(''); }
+const keysHTML = (ok) => `<div class="went" id="wEnt"></div><div class="wkeys">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map(k => `<button class="key" data-tact="k" data-k="${k}">${k}</button>`).join('')}<button class="key x" data-tact="k" data-k="⌫">⌫</button></div><button class="btn green" data-tact="${ok || 'ok'}">OK ✓</button>`;
+function showTask() {
+  const t = task(); W.tries = 0; W.lock = false; W.ent = ''; W.pi = 0; t.start = Date.now();
+  wMsg(''); wPips();
+  const d = FL.hze(t.n), ctl = $('wCtl');
+  if (t.mode === 'bau') {
+    SC.set([0, 0, 0]); SC.digits(true);
+    wQ(t.q + '<small>Tippe + und − bei jedem Haus. Dann ✓ Fertig.</small>');
+    ctl.innerHTML = `<div class="wbau">${[0, 1, 2].map(k => `<div class="wcol c${k}"><button class="wpm" data-tact="pm" data-k="${k}" data-d="-1">−</button><span>${HNAME[k]}</span><button class="wpm" data-tact="pm" data-k="${k}" data-d="1">+</button></div>`).join('')}</div><button class="btn green" data-tact="bauok">✓ Fertig</button>`;
+  } else if (t.mode === 'lies') {
+    SC.set(t.d); SC.digits(false);
+    wQ(t.q + '<small>Zähle Platten, Stangen und Würfel.</small>'); ctl.innerHTML = keysHTML();
+  } else if (t.mode === 'tausch') {
+    SC.set(t.d); SC.digits(true);
+    wQ(t.q + '<small>Tipp: Mit 🔁 Tauschen packt Flauschi volle Häuser um.</small>'); ctl.innerHTML = `<button class="btn alt wsw" data-tact="swap">🔁 Tauschen</button>` + keysHTML();
+  } else if (t.mode === 'nach' || t.mode === 'vor' || t.mode === 'zehn') {
+    SC.set(d); SC.digits(true);
+    wQ(t.q + `<small>${t.mode === 'zehn' ? 'Denk an die Zehner-Stangen.' : 'Denk an die Einer-Würfel.'} Tippe deine Antwort.</small>`); ctl.innerHTML = keysHTML();
+  } else if (t.mode === 'wort') {
+    SC.set([0, 0, 0]); SC.digits(true); wortQ();
+    ctl.innerHTML = `<div class="whs">${[0, 1, 2].map(k => `<button class="wh c${k}" data-tact="house" data-k="${k}"><b>${HN[k]}</b>${HNAME[k]}</button>`).join('')}</div>`;
+  } else if (t.mode === 'wahl') {
+    SC.set(d); SC.digits(true);
+    wQ(t.q + '<small>Welches Wort passt?</small>');
+    ctl.innerHTML = `<div class="wopts">${t.opts.map((o, i) => `<button class="opt" data-tact="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  } else if (t.mode === 'schreib') {
+    SC.set([0, 0, 0]); SC.digits(true);
+    wQ(t.q + '<small>Tippe die Zahl mit Ziffern.</small>'); ctl.innerHTML = keysHTML();
+  }
+  ent();
+}
+function wortQ() {
+  const t = task();
+  while (W.pi < t.parts.length && t.parts[W.pi].s < 0) W.pi++;
+  wQ(`Wohin gehört jeder Teil? <span class="wparts">${t.parts.map((p, i) => `<i class="${p.s < 0 ? 'und' : i < W.pi ? 'done c' + p.s : i === W.pi ? 'cur' : ''}">${p.t}</i>`).join('')}</span><small>${W.pi < t.parts.length ? 'Tippe das Haus für <b>„' + t.parts[W.pi].t + '“</b>.' : ''}</small>`);
+}
+function ent() { const e = $('wEnt'); if (e) e.textContent = W.ent || ' '; }
+function key(k) {
+  if (!W || W.lock) return; const t = task(); if (!t || !$('wEnt')) return;
+  if (k === '⌫') W.ent = W.ent.slice(0, -1); else if (/^\d$/.test(k) && W.ent.length < 4) W.ent += k;
+  ent();
+}
+const wantOf = t => t.ans != null ? t.ans : t.n;
+async function okNum() {
+  if (!W || W.lock) return; const t = task();
+  if (!W.ent) { wMsg('Tippe erst deine Antwort.', 'bad'); return; }
+  const got = parseInt(W.ent, 10), want = wantOf(t);
+  if (got === want) return good(async () => {
+    if (t.mode === 'lies') SC.digits(true);
+    if (t.mode === 'tausch') await SC.normalize();
+    if (t.mode === 'nach' || t.mode === 'vor' || t.mode === 'zehn') await SC.step(t.step);
+    if (t.mode === 'schreib') { const d = FL.hze(t.n); for (let k = 0; k < 3; k++) for (let i = 0; i < d[k]; i++) await SC.add(k, 1, false); }
+  });
+  const e = FL.trErr(want, got, t.mode === 'nach' || t.mode === 'vor' || t.mode === 'zehn' ? t.n : null);
+  let m = t.hint;
+  if (e === 'dreher') { m = `Zahlendreher! Du hast <b>${got}</b> geschrieben. ` + (t.mode === 'schreib' ? 'Was du zuerst hörst, steht bei den Einern ganz hinten.' : 'Schau genau, welche Ziffer zu welchem Haus gehört.'); if (t.cat !== 'dreher') note('dreher', false); }
+  else if (t.mode === 'nach' && got === t.n + 10 - (t.n % 10)) m = `Fast! ${got} ist der nächste Zehner. ` + t.hint;
+  else if (t.mode === 'tausch') m = `Du hast ${got}. ` + t.hint;
+  bad(m, async () => {
+    W.ent = String(want); ent();
+    if (t.mode === 'lies') SC.digits(true);
+    if (t.mode === 'tausch') await SC.normalize();
+    if (t.mode === 'nach' || t.mode === 'vor' || t.mode === 'zehn') await SC.step(t.step);
+    if (t.mode === 'schreib') SC.set(FL.hze(t.n));
+  }, () => { W.ent = ''; ent(); });
+}
+function bauOk() {
+  if (!W || W.lock || SC.busy()) return; const t = task(), c = SC.counts(), d = FL.hze(t.n);
+  if (c[0] === d[0] && c[1] === d[1] && c[2] === d[2]) return good();
+  const got = c[0] * 100 + c[1] * 10 + c[2], wrongK = [0, 1, 2].filter(k => c[k] !== d[k]);
+  if (got === FL.dreh(t.n)) note('dreher', false);
+  bad(`Du hast <b>${got}</b> gebaut. ${wrongK.map(k => HNAME[k] + ': ' + (c[k] < d[k] ? 'noch mehr' : 'zu viele')).join(', ')}. ` + t.hint, () => { SC.set(d); });
+}
+async function house(k) {
+  if (!W || W.lock || SC.busy()) return; const t = task(), p = t.parts[W.pi]; if (!p) return;
+  const okK = p.both ? (k === 1 || k === 2) : k === p.s;
+  if (!okK) {
+    W.tries++; note('dreher', false); A.snd('bad'); SC.oops();
+    const why = p.s === 2 ? `„${p.t}“ sind Einer. Die hören wir zuerst, sie stehen aber hinten.` : p.s === 1 ? `„${p.t}“ sind ${p.d} Zehner. Die stehen in der Mitte.` : `„${p.t}“ sind ${p.d} Hunderter. Die stehen vorne.`;
+    wMsg('Fast! ' + why, 'bad', 3600); W.res[W.i] = undefined; return;
+  }
+  W.lock = true; A.snd('ok');
+  await SC.fly(p.t, p.both ? 1 : p.s);
+  if (p.both) { await SC.add(1, 1, false); for (let i = 0; i < t.n % 10; i++) await SC.add(2, 1, false); }
+  else for (let i = 0; i < p.d; i++) await SC.add(p.s, 1, false);
+  W.pi++; wortQ(); W.lock = false;
+  if (W.pi >= t.parts.length) { wMsg(`${t.parts.map(x => x.t).join('')} = <b>${t.n}</b>`, 'ok', 0); good(null, 1800); }
+}
+function chooseW(i, btn) {
+  if (!W || W.lock) return; const t = task();
+  if (i === t.correct) { btn.classList.add('good'); return good(); }
+  btn.classList.add('bad');
+  bad(t.hint, () => { const b = $('wCtl').querySelectorAll('.opt')[t.correct]; if (b) b.classList.add('good'); }, () => {});
+}
+async function good(anim, ms) {
+  const t = task(); W.lock = true; W.solved++; const first = W.tries === 0; W.res[W.i] = first ? 2 : 1; if (first) W.first++;
+  note(t.cat, true); A.snd('ok'); SC.cheer(); wPips();
+  if (first) A.addCarrots(1, 'Extra-Training: ' + W.p.n);
+  if (t.mode !== 'wort') wMsg(pick(PRAISE) + (first ? ' 🥕' : ' Geschafft!'), 'ok', 2200);
+  if (anim) await anim();
+  setTimeout(nextW, ms || 900);
+}
+/* Fehler: erster Versuch → Tipp, zweiter → Lösung zeigen und Weiter */
+async function bad(msg, reveal, retry) {
+  const t = task(); W.tries++; note(t.cat, false); A.snd('bad'); SC.oops();
+  if (W.tries < 2) { wMsg('Fast! ' + msg, 'bad', 4200); if (retry) retry(); return; }
+  W.lock = true; W.res[W.i] = 0; wPips();
+  wMsg('So geht es: ' + t.sol, 'bad', 0);
+  if (reveal) await reveal();
+  $('wCtl').insertAdjacentHTML('beforeend', '<button class="btn green wnext" data-tact="next">Weiter ➜</button>');
+}
+function nextW() { if (!W) return; W.i++; if (W.i >= W.tasks.length) endW(); else showTask(); }
+function endW() {
+  const n = W.tasks.length, s = pst(W.pid); s.n++; s.last = Date.now();
+  const good = W.first >= n - 1; if (good) s.g = Math.min(3, s.g + 1);
+  let rd = { tix: 0, goal: false }; if (W.solved >= Math.ceil(n * 0.6)) rd = A.roundDone('Extra-Training: ' + W.p.n);
+  A.save(); wMsg('');
+  $('wQ').innerHTML = ''; $('wQ').classList.remove('new'); $('wCtl').innerHTML = '';
+  const e = $('wEnd'); e.className = 'wend card on';
+  e.innerHTML = `<h2>${good ? 'Super gemacht!' : 'Runde geschafft!'}</h2><div class="trst big">${stars(s.g)}</div><p><b>${W.first} von ${n}</b> gleich richtig · 🥕 ${W.first}${rd.tix ? ' · 🎟️ +1 Ticket' : ''}${rd.goal ? ' · 🎯 Tagesziel!' : ''}</p><p class="muted">${good ? (s.g >= 3 ? 'Drei Sterne! Hier bist du Profi.' : 'Ein Stern mehr für diesen Teil.') : 'Für einen Stern brauchst du ' + (n - 1) + ' von ' + n + ' gleich richtig.'}</p>
+    <div class="row"><button class="btn" data-tact="werk" data-p="${W.pid}">🔁 Nochmal</button><button class="btn alt" data-tact="list">💪 Zum Training</button></div>`;
+  if (good) { A.confetti(); A.snd('star'); }
+  SC.cheer();
+}
+
+/* ================= Zahlenstraße (Teil 4) ================= */
+const ROWS = 5;
+function startZs(lvl) {
+  W = null; SC = null; lvl = Math.max(1, Math.min(4, +lvl || 1));
+  const sh = FL.zsSheet(lvl, ROWS);
+  ZS = { lvl, sh, vals: sh.rows.map(r => r.c.map((v, i) => i === r.g ? String(v) : '')), cur: null, paid: {}, shown: false, done: false, scene: null };
+  A.show('zs');
+  const g3 = A.G3D() && window.MT3D;
+  $('zs').classList.toggle('no3d', !g3);
+  $('zLeft').innerHTML = `<div class="htop"><button class="btn alt back" data-tact="list">⬅ Training</button><h2>🏘️ Zahlenstraße · Stufe ${lvl}</h2><button class="btn alt sm" data-tact="znew">🎲 Neu</button><button class="btn alt sm" data-tact="zsol">💡 Lösung</button><button class="btn alt sm" data-tact="zprint">🖨</button></div>
+    <div class="hmsg" id="zMsg">${esc(TR.levels[lvl - 1])}. ${lvl === 4 ? 'Hier gibt es mehrere richtige Lösungen: Such dir eine Zahl aus, die passt!' : 'Tippe auf ein Kästchen und schreibe mit den Tasten.'}</div>
+    <table class="zst"><tr>${FL.ZS_HEAD.map((h, i) => `<th class="${i === 3 ? 'zz' : ''}">${h}</th>`).join('')}</tr>${sh.rows.map((r, ri) => `<tr data-r="${ri}">${r.c.map((v, ci) => `<td class="${ci === 3 ? 'zz' : ''}">${ci === r.g ? `<span class="zg">${v}</span>` : `<b class="hf zf" data-r="${ri}" data-c="${ci}"></b>`}</td>`).join('')}</tr>`).join('')}</table>
+    <div class="ztips" id="zTips"></div>
+    <div class="hend"><button class="btn green" data-tact="zcheck">✓ Prüfen</button></div>`;
+  zPad();
+  if (g3) { const m = A.me(), host = $('zHost'); host.innerHTML = ''; ZS.scene = window.MT3D.strasse(host, { char: m.char, wear: m.wear }); }
+  zSelect(0, firstFree(0));
+}
+const firstFree = ri => { const r = ZS.sh.rows[ri]; for (let c = 0; c < 7; c++) if (c !== r.g && !ZS.vals[ri][c]) return c; return r.g === 3 ? 4 : 3; };
+const zEl = (r, c) => $('zLeft').querySelector(`.zf[data-r="${r}"][data-c="${c}"]`);
+function zPad() { $('zPad').innerHTML = `<div class="hpk">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '➜'].map(k => `<button class="key${k === '⌫' ? ' x' : ''}${k === '➜' ? ' nx' : ''}" data-tact="zk" data-k="${k}">${k}</button>`).join('')}</div><button class="btn green" data-tact="zcheck">✓ Prüfen</button>`; }
+function zScene(ri, okArr) {
+  if (!ZS.scene) return; const r = ZS.sh.rows[ri], v = ZS.vals[ri];
+  ZS.scene.row(v, v.map((x, i) => i === r.g ? 'given' : okArr ? (x ? (okArr[i] ? 'good' : 'bad') : '') : (zEl(ri, i) && zEl(ri, i).classList.contains('good') ? 'good' : zEl(ri, i) && zEl(ri, i).classList.contains('bad') ? 'bad' : '')));
+}
+function zSelect(r, c) {
+  const old = $('zLeft').querySelector('.zf.cur'); if (old) old.classList.remove('cur');
+  ZS.cur = r == null ? null : { r, c };
+  $('zLeft').querySelectorAll('tr[data-r]').forEach(tr => tr.classList.toggle('on', ZS.cur && +tr.dataset.r === r));
+  if (!ZS.cur) return; const el = zEl(r, c); if (!el) return; el.classList.add('cur');
+  try { el.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+  zScene(r); if (ZS.scene) ZS.scene.focus(c);
+}
+function zOrder() { const o = []; ZS.sh.rows.forEach((r, ri) => { for (let c = 0; c < 7; c++) if (c !== r.g) o.push([ri, c]); }); return o; }
+function zNext(fromEmpty) {
+  const o = zOrder(); let k = ZS.cur ? o.findIndex(p => p[0] === ZS.cur.r && p[1] === ZS.cur.c) : -1;
+  for (let n = 1; n <= o.length; n++) { const p = o[(k + n) % o.length]; if (!fromEmpty || !ZS.vals[p[0]][p[1]]) return zSelect(p[0], p[1]); }
+  zSelect(null);
+}
+function zSet(r, c, v) { ZS.vals[r][c] = v; const el = zEl(r, c); if (el) { el.textContent = v; el.classList.remove('good', 'bad', 'shown'); } zScene(r); }
+function zKey(k) {
+  if (!ZS) return;
+  if (k === '➜') return zNext(false);
+  if (!ZS.cur) { zNext(true); if (!ZS.cur) return; }
+  const { r, c } = ZS.cur, v = ZS.vals[r][c];
+  if (k === '⌫') return zSet(r, c, v.slice(0, -1));
+  if (/^\d$/.test(k) && v.length < 4) { zSet(r, c, v + k); const want = String(ZS.sh.rows[r].c[c]); if (ZS.sh.rows[r].lvl < 4 && (v + k).length >= want.length && (v + k).length >= 3) zNext(true); }
+}
+function zTip(row, col, z, kind) {
+  const n = z != null ? z : row.n, L = FL.ZS_HEAD[col].replace('­', '');
+  if (col === 3) return row.g === 2 ? 'Die Zahl ist eins mehr als der Vorgänger.' : row.g === 4 ? 'Die Zahl ist eins weniger als der Nachfolger.' : `Die Zahl muss zum vorgegebenen ${FL.ZS_HEAD[row.g].replace('­', '')} ${row.gv} passen. Es gibt mehrere Möglichkeiten!`;
+  if (kind === 'dreher') return `${L}: Zahlendreher? Schau genau, welche Ziffer vorne und welche hinten steht.`;
+  if (col === 2) return `Vorgänger = eins weniger als ${n}.` + (n % 10 === 0 ? ' Achtung Übergang: Bei 0 Einern wird es eine 9!' : '');
+  if (col === 4) return `Nachfolger = eins mehr als ${n}.` + (n % 10 === 9 ? ' Achtung Übergang: Nach der 9 kommt ein neuer Zehner!' : '');
+  if (col === 1 || col === 5) return n % 10 === 0 ? `${n} ist selbst ein voller Zehner. Die Nachbarzehner sind 10 weniger und 10 mehr.` : `Nachbarzehner sind die vollen Zehner links und rechts von ${n}.` + (n % 10 === 9 ? ' Der rechte ist gleich der Nachfolger!' : '');
+  return n % 100 === 0 ? `${n} ist selbst ein voller Hunderter. Die Nachbarhunderter sind 100 weniger und 100 mehr.` : `Nachbarhunderter sind die vollen Hunderter links und rechts von ${n}.` + (n % 100 >= 90 ? ' Schau genau: Der nächste Hunderter ist ganz nah!' : '');
+}
+function zCheck() {
+  if (!ZS) return; let ok = 0, bad = 0, empty = 0, newly = 0, all = true; const tips = [];
+  ZS.sh.rows.forEach((r, ri) => {
+    const res = FL.zsCheck(r, ZS.vals[ri]); let rowBad = false, tip = '';
+    for (let c = 0; c < 7; c++) {
+      if (c === r.g) continue; const el = zEl(ri, c), v = ZS.vals[ri][c]; el.classList.remove('good', 'bad');
+      if (el.classList.contains('shown')) continue;
+      if (!v) { empty++; continue; }
+      if (res.ok[c]) { el.classList.add('good'); ok++; } else {
+        el.classList.add('bad'); bad++; rowBad = true;
+        const kind = FL.zsErr(r, c, parseInt(v, 10), res.cons ? res.z : null); note(kind, false);
+        if (!tip) tip = zTip(r, c, res.cons ? res.z : null, kind);
+      }
+    }
+    if (!res.ok.every(Boolean)) all = false;
+    if (rowBad) tips.push(`<p><b>Zeile ${ri + 1}:</b> 💡 ${esc(tip)}</p>`);
+    if (res.ok.every(Boolean) && !ZS.paid[ri] && !ZS.shown) { ZS.paid[ri] = 1; newly++; note('nachbar', true); if ([r.n % 10, r.n % 100].some(x => x === 0 || x === 9 || x === 99)) note('ueber', true); }
+  });
+  $('zTips').innerHTML = tips.join('');
+  if (ZS.cur) zScene(ZS.cur.r);
+  let msg = `<b>${ok} richtig</b>` + (bad ? ` · ${bad} noch nicht (rot). Lies den Tipp unter der Tabelle.` : '') + (empty ? ` · ${empty} Kästchen ${empty === 1 ? 'ist' : 'sind'} noch leer.` : '');
+  if (newly) { A.addCarrots(newly, 'Zahlenstraße Stufe ' + ZS.lvl); msg += ` &nbsp;🥕 +${newly}`; }
+  if (all && !ZS.done && !ZS.shown) {
+    ZS.done = true; const t = st(); t.zs[ZS.lvl] = (t.zs[ZS.lvl] || 0) + 1;
+    const p = pst('strasse'); p.n++; p.last = Date.now(); p.g = [2, 3, 4].filter(l => t.zs[l]).length;
+    const rd = A.roundDone('Zahlenstraße Stufe ' + ZS.lvl);
+    msg = `<b>Die ganze Straße stimmt! Super!</b> 🥕 +${newly}` + (rd.tix ? ' &nbsp;🎟️ +1 Ticket' : '') + (rd.goal ? ' &nbsp;🎯 Tagesziel!' : '') + (ZS.lvl < 4 ? ` &nbsp;<button class="btn sm" data-tact="zs" data-l="${ZS.lvl + 1}">Weiter zu Stufe ${ZS.lvl + 1} ➜</button>` : ' &nbsp;Mit 🎲 gibt es eine neue Straße.');
+    A.confetti(); A.snd('star'); if (ZS.scene) ZS.scene.cheer();
+  } else if (all) msg = '<b>Alles richtig!</b> Mit 🎲 Neu gibt es eine neue Straße.';
+  else A.snd(bad ? 'bad' : 'ok');
+  A.save(); const m = $('zMsg'); m.className = 'hmsg ' + (all ? 'ok' : bad ? 'warn' : ''); m.innerHTML = msg;
+}
+function zSol() {
+  if (!ZS) return;
+  if (!ZS.shown && !ZS.done && !window.confirm('Lösungen zeigen? Für diese Straße gibt es dann keine Karotten mehr.')) return;
+  ZS.shown = true;
+  ZS.sh.rows.forEach((r, ri) => {
+    const res = FL.zsCheck(r, ZS.vals[ri]), c = res.cons ? FL.nachbarn(res.z) : r.c;
+    for (let k = 0; k < 7; k++) { if (k === r.g || res.ok[k] && res.cons) continue; zSet(ri, k, String(c[k])); zEl(ri, k).classList.add('shown'); }
+  });
+  const m = $('zMsg'); m.className = 'hmsg'; m.innerHTML = 'Die Lösungen sind blau eingetragen.' + (ZS.lvl === 4 ? ' Bei Stufe 4 gehen auch andere Zahlen!' : '') + ' Mit 🎲 Neu kannst du es selbst versuchen.';
+  if (ZS.cur) zScene(ZS.cur.r);
+}
+
+/* ================= Drucken: Arbeitsblatt wie in der Schule ================= */
+function ruler(a) {
+  let s = '<svg class="zrul" viewBox="-20 0 1040 64" preserveAspectRatio="none"><line x1="0" y1="30" x2="1000" y2="30" class="ax"/>';
+  for (let i = 0; i <= 100; i++) { const x = i * 10, h = i % 10 === 0 ? 26 : i % 5 === 0 ? 18 : 10; s += `<line x1="${x}" y1="${30 - h / 2 - 4}" x2="${x}" y2="30"/>`; if (i % 10 === 0) s += `<text x="${x}" y="58">${a + i}</text>`; }
+  return s + '</svg>';
+}
+function ptable(rows, sol, empty) {
+  return `<table class="zpt"><tr>${FL.ZS_HEAD.map((h, i) => `<th class="${i === 3 ? 'zz' : ''}">${h}</th>`).join('')}</tr>` +
+    rows.map(r => `<tr>${r.c.map((v, i) => `<td class="${i === 3 ? 'zz' : ''}${i === r.g ? ' giv' : sol ? ' sol' : ''}">${i === r.g || sol ? v : ''}</td>`).join('')}</tr>`).join('') +
+    Array.from({ length: empty || 0 }, () => `<tr>${FL.ZS_HEAD.map((h, i) => `<td class="${i === 3 ? 'zz' : ''}"></td>`).join('')}</tr>`).join('') + '</table>';
+}
+function printSet() { const a = (1 + Math.floor(Math.random() * 8)) * 100; return { a, b1: FL.zsSheet(1, 7, a), b2: FL.zsSheet(2, 7, a), p2: FL.zsSheet(3, 10).rows.concat(FL.zsSheet(4, 6).rows) }; }
+function printHTML(P, sol) {
+  const head = t => `<div class="phead"><b>${t}${sol ? ' · Lösungen' : ''}</b><span>${sol ? '' : 'Name: ____________________ &nbsp; Datum: ____________'}</span></div>`, foot = '<div class="pfoot">Flauschis Mathe-Abenteuer · Extra-Training Zahlenstraße · immer neue Zahlen</div>';
+  return `<div class="pg">${head('Zahlenstraße ' + P.a + ' bis ' + (P.a + 100))}
+      <div class="zpb">${ruler(P.a)}${ptable(P.b1.rows, sol)}</div><div class="zpb">${ruler(P.a)}${ptable(P.b2.rows, sol)}</div>${foot}</div>
+    <div class="pg">${head('Die Zahlenstraße! Wer wohnt in der Nachbarschaft?')}<p class="zpi">Fülle die Tabelle aus. In den unteren Zeilen steht nur ein Nachbar: Such dir eine passende Zahl aus${sol ? ' (hier steht eine mögliche Lösung)' : ''}.</p>${ptable(P.p2, sol)}${foot}</div>`;
+}
+function doPrint(sol) {
+  const P = printSet(), host = $('hprint');
+  host.innerHTML = printHTML(P, false) + (sol ? printHTML(P, true) : '');
+  if (typeof window.print !== 'function') { A.toast('Drucken geht hier nicht. Öffne die Seite am Computer.', 3500); return; }
+  setTimeout(() => { try { window.print(); } catch (e) { A.toast('Drucken geht hier nicht. Öffne die Seite am Computer.', 3500); } }, 60);
+}
+
+/* ================= Eltern ================= */
+function parentHTML() {
+  const t = st();
+  return `<h2>💪 Extra-Training: ${TR.title}</h2><table><tr><th>Teil</th><th class="r">Runden</th><th>Sterne</th></tr>${TR.parts.map(p => { const s = pst(p.id); return `<tr><td>${p.ic} ${p.n}</td><td class="r">${s.n}</td><td>${'★'.repeat(s.g) || '–'}</td></tr>`; }).join('')}</table>
+    <p>Fehler nach Art (✓ richtig / ✗ falsch): ${Object.keys(TR.cats).map(c => { const k = skill(c); return `${TR.cats[c]}: <b>${k.ok} ✓ / ${k.bad} ✗</b>`; }).join(' · ')}</p>
+    <p>Zahlenstraße, ganz richtige Blätter: ${[1, 2, 3, 4].map(l => `Stufe ${l}: <b>${t.zs[l] || 0}×</b>`).join(' · ')}</p>
+    <p class="rule">Die Kachel „Extra-Training“ zeigt den Teil mit den meisten Fehlern in letzter Zeit („Jetzt: …“). Nachbarzehner einer vollen Zehnerzahl: 600 → 590 und 610.</p>`;
+}
+
+/* ================= Bedienung ================= */
+document.addEventListener('click', e => {
+  if (!A) return; const scr = A.screen();
+  if (scr === 'zs' && ZS) { const fe = e.target.closest ? e.target.closest('.zf') : null; if (fe) { zSelect(+fe.dataset.r, +fe.dataset.c); return; } }
+  const b = e.target.closest ? e.target.closest('[data-tact]') : null; if (!b) return;
+  const a = b.dataset.tact;
+  if (a === 'list') overview();
+  else if (a === 'werk') startWerk(b.dataset.p);
+  else if (a === 'run') A.startGame(b.dataset.id);
+  else if (a === 'zs') startZs(+b.dataset.l);
+  else if (a === 'print') doPrint(b.dataset.sol === '1');
+  else if (a === 'wquit') overview();
+  else if (a === 'k') key(b.dataset.k);
+  else if (a === 'ok') okNum();
+  else if (a === 'bauok') bauOk();
+  else if (a === 'pm') { if (W && !W.lock && !SC.busy()) SC.add(+b.dataset.k, +b.dataset.d, true); }
+  else if (a === 'swap') { if (W && !W.lock && !SC.busy()) SC.normalize(); }
+  else if (a === 'house') house(+b.dataset.k);
+  else if (a === 'opt') chooseW(+b.dataset.i, b);
+  else if (a === 'next') nextW();
+  else if (a === 'zk') zKey(b.dataset.k);
+  else if (a === 'zcheck') zCheck();
+  else if (a === 'znew') { if (!ZS.done && !ZS.shown && ZS.vals.some((v, i) => v.some((x, c) => x && c !== ZS.sh.rows[i].g)) && !window.confirm('Neue Straße? Deine Eingaben sind dann weg.')) return; startZs(ZS.lvl); }
+  else if (a === 'zsol') zSol();
+  else if (a === 'zprint') doPrint(true);
+});
+document.addEventListener('keydown', e => {
+  if (!A) return; const scr = A.screen(), k = e.key;
+  if (scr === 'werk' && W) { if (/^[0-9]$/.test(k)) key(k); else if (k === 'Backspace') key('⌫'); else if (k === 'Enter') { if ($('wCtl').querySelector('[data-tact="next"]')) nextW(); else if ($('wEnt')) okNum(); } }
+  if (scr === 'zs' && ZS) { if (/^[0-9]$/.test(k)) zKey(k); else if (k === 'Backspace') { e.preventDefault(); zKey('⌫'); } else if (k === 'Enter' || k === 'Tab') { e.preventDefault(); zKey('➜'); } }
+});
+
+window.MTRAIN = {
+  init: api => { A = api; }, open: (p, l) => { if (p === 'strasse') return startZs(l || 1); if (p && part(p) && part(p).werk) return startWerk(p); overview(); },
+  overview, tileText, focus, note, parentHTML,
+  // Testhilfen
+  get W() { return W; }, get ZS() { return ZS; }, get scene() { return SC; }, task, key, okNum, bauOk, house, chooseW, nextW, zSelect, zKey, zCheck, zSol, doPrint, printHTML, printSet
 };
 })();
 </script>
@@ -3384,13 +4032,265 @@ G.walker = (host, cfg) => {
 };
 })();
 </script>
+<script>/* Flauschis Mathe-Abenteuer · 3D-Szenen des Extra-Trainings (seit v0.7.0, nur Testseite, braucht k3d.js).
+   MT3D.werk(host, cfg)     Stellen-Werkstatt: drei Häuser H Z E mit Bausteinen (Hunderter-Platte, Zehner-Stange, Einer-Würfel).
+                            Sind es 10 Einer, springen sie zu einer Stange zusammen und wandern zu den Zehnern (10 Zehner → 1 Platte).
+                            Rückwärts zerfällt eine Stange in 10 Würfel. Über jedem Haus steht die Ziffer.
+                            Rückgabe: { set, add, step, normalize, digits, fly, focus, cheer, oops, busy, counts }
+   MT3D.strasse(host, cfg)  Zahlenstraße: sieben Häuser (Nachbarhunderter, Nachbarzehner, Vorgänger, Zahl, Nachfolger, …), Schilder mit
+                            den Zahlen, die Figur läuft zum Haus des gewählten Feldes. Rückgabe: { row, focus, cheer }
+   Farben wie im Klassenzimmer: Hunderter rot, Zehner blau, Einer grün. Bäume: Kenney (CC0), Figuren: k3d.js. */
+(function () {
+'use strict';
+const K = window.K3D; if (!K) return;
+const M = window.MT3D = {};
+let T = null;
+const COL = [0xe5533d, 0x3e8fe0, 0x2fb35a], CSS = ['#c8372a', '#2366b8', '#1d8a45'];
+const NAME = ['Hunderter', 'Zehner', 'Einer'], LET = ['H', 'Z', 'E'];
+const lam = {}; const LM = (c, e) => { const k = c + '|' + (e || ''); return lam[k] || (lam[k] = new T.MeshLambertMaterial({ color: new T.Color(c), flatShading: true, emissive: e ? new T.Color(e) : undefined })); };
+const box = (w, h, d, c) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), LM(c)); m.castShadow = true; m.receiveShadow = true; return m; };
+const ease = x => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+
+/* Gitter-Bild für Stange und Platte (zeigt die 10 bzw. 100 Würfel darin) */
+let TEX = null;
+function gridTex(nx, ny, col) {
+  const c = document.createElement('canvas'), px = 16; c.width = nx * px; c.height = ny * px; const g = c.getContext('2d');
+  g.fillStyle = col; g.fillRect(0, 0, c.width, c.height); g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 2;
+  for (let i = 0; i <= nx; i++) { g.beginPath(); g.moveTo(i * px, 0); g.lineTo(i * px, c.height); g.stroke(); }
+  for (let j = 0; j <= ny; j++) { g.beginPath(); g.moveTo(0, j * px); g.lineTo(c.width, j * px); g.stroke(); }
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
+}
+const U = 0.17;   // Kantenlänge eines Einer-Würfels
+function blockGeo() {
+  if (TEX) return TEX;
+  const mat = (tex) => new T.MeshLambertMaterial({ map: tex });
+  const barSide = gridTex(1, 10, CSS[1]), plateTop = gridTex(10, 10, CSS[0]), plateSide = gridTex(10, 1, CSS[0]), cube = gridTex(1, 1, CSS[2]);
+  TEX = {
+    g: [new T.BoxGeometry(10 * U, U * 0.7, 10 * U), new T.BoxGeometry(U * 0.94, 10 * U, U * 0.94), new T.BoxGeometry(U * 0.94, U * 0.94, U * 0.94)],
+    m: [[mat(plateSide), mat(plateSide), mat(plateTop), mat(plateTop), mat(plateSide), mat(plateSide)], mat(barSide), mat(cube)]
+  };
+  return TEX;
+}
+function block(k) { const B = blockGeo(), m = new T.Mesh(B.g[k], B.m[k]); m.castShadow = true; m.userData.k = k; return m; }
+
+/* ======================= Stellen-Werkstatt ======================= */
+M.werk = (host, cfg) => {
+  T = K.T;
+  const scene = new T.Scene(); scene.background = K.sky('#8fd6ff', '#f2fbff');
+  const L = K.lights(scene, { size: 6, sx: 2, sz: 6 });
+  const cam = new T.PerspectiveCamera(42, 1, 0.1, 80);
+  const HX = [-2.7, 0, 2.7];
+  // Wiese, Weg, Deko
+  const ground = new T.Mesh(new T.CylinderGeometry(9.5, 10, 0.5, 28), LM(0x86d36a)); ground.position.y = -0.25; ground.receiveShadow = true; scene.add(ground);
+  const path = box(9.4, 0.04, 1.1, 0xf3d9a0); path.position.set(0, 0.02, 1.55); path.castShadow = false; scene.add(path);
+  [['tree_oak', -5.2, -1.4, 1.5], ['tree_default', 5.3, -1.2, 1.5], ['tree_fat', -6.2, 0.8, 1.2], ['flower_yellowB', 4.6, 1.6, 2], ['flower_redA', -4.4, 1.9, 2], ['tree_palmBend', 6.3, 0.9, 1.3], ['plant_bushLarge', -3.9, -2.2, 1.6], ['mushroom_redGroup', 4.0, -2.3, 1.8]]
+    .forEach(([n, x, z, s]) => { if (!K.has(n)) return; const m = K.model(n, { s }); m.position.set(x, 0, z); m.rotation.y = x; scene.add(m); });
+  // drei Häuser mit Rückwand, Giebel, Namen und Ziffer
+  const houses = [], digitSp = [null, null, null], pickables = [];
+  HX.forEach((x, k) => {
+    const g = new T.Group(); g.position.x = x;
+    const floor = box(2.4, 0.12, 2.0, 0xfff7e6); floor.position.y = 0.0; g.add(floor);
+    const rim = box(2.5, 0.08, 2.1, COL[k]); rim.position.y = -0.05; g.add(rim);
+    const wall = box(2.4, 2.3, 0.14, COL[k]); wall.position.set(0, 1.15, -1.0); g.add(wall);
+    const inner = box(2.1, 2.0, 0.02, 0xfffaf0); inner.position.set(0, 1.12, -0.92); inner.castShadow = false; g.add(inner);
+    const sh = new T.Shape(); sh.moveTo(-1.32, 0); sh.lineTo(1.32, 0); sh.lineTo(0, 0.95); sh.lineTo(-1.32, 0);
+    const gable = new T.Mesh(new T.ExtrudeGeometry(sh, { depth: 0.22, bevelEnabled: false }), LM(COL[k])); gable.position.set(0, 2.28, -1.12); gable.castShadow = true; g.add(gable);
+    const nm = K.textSprite(NAME[k], { size: 56, h: 0.27, color: CSS[k] }); nm.position.set(0, 2.0, -0.82); g.add(nm);
+    scene.add(g); houses.push(g); g.traverse(o => { if (o.isMesh) { o.userData.house = k; pickables.push(o); } });
+  });
+  const fig = K.char(cfg.char, cfg.wear); fig.scale.setScalar(0.85); fig.rotation.y = -Math.PI / 2; scene.add(fig);
+  const S = { c: [0, 0, 0], blocks: [[], [], []], tw: [], busy: 0, figX: HX[2] + 1.35, figT: HX[2] + 1.35, cheer: 0, oops: 0, showDig: true, extra: [] };
+  fig.position.set(S.figX, 0.06, 1.55);
+
+  /* Platz eines Bausteins im Haus (lokal → Welt) */
+  function slot(k, i) {
+    const x = HX[k];
+    if (k === 2) { const c = i % 5, r = Math.floor(i / 5); return new T.Vector3(x + (c - 2) * 0.24, 0.06 + U * 0.47 + (r >= 4 ? U : 0), 0.62 - (r % 4) * 0.27); }
+    if (k === 1) { const c = i % 5, r = Math.floor(i / 5); return new T.Vector3(x + (c - 2) * 0.3, 0.06 + 5 * U, 0.35 - r * 0.36); }
+    return new T.Vector3(x + (i % 2 ? 0.04 : -0.04), 0.06 + U * 0.35 + i * (U * 0.72), 0.05);
+  }
+  const tween = (o, to, d, opt) => new Promise(res => { opt = opt || {}; S.tw.push({ o, p0: o.position.clone(), p1: to.clone(), s0: o.scale.x, s1: opt.s == null ? o.scale.x : opt.s, arc: opt.arc || 0, t: -(opt.delay || 0), d, res }); });
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  function digit(k) {
+    if (digitSp[k]) { houses[k].remove(digitSp[k]); digitSp[k].material.map.dispose(); digitSp[k].material.dispose(); }
+    const v = S.c[k], over = v > 9, s = K.textSprite(S.showDig ? String(v) : '?', { size: 96, h: over ? 0.6 : 0.72, color: over ? '#ff7a00' : CSS[k], stroke: '#ffffff' });
+    s.position.set(0, 2.62, -0.75); s.userData.pop = 0.35; houses[k].add(s); digitSp[k] = s;
+  }
+  const digits = () => [0, 1, 2].forEach(digit);
+  function layout(k, d) { return Promise.all(S.blocks[k].map((b, i) => tween(b, slot(k, i), d == null ? 0.25 : d))); }
+  function addBlock(k, from) {
+    const b = block(k); b.position.copy(from || slot(k, S.blocks[k].length).add(new T.Vector3(0, 1.6, 0.6))); scene.add(b); S.blocks[k].push(b); return b;
+  }
+  /* Sofort setzen (ohne Bewegung) */
+  function set(d) {
+    S.tw.length = 0; S.blocks.forEach(a => a.forEach(b => scene.remove(b))); S.blocks = [[], [], []];
+    S.c = d.slice();
+    for (let k = 0; k < 3; k++) for (let i = 0; i < d[k]; i++) { const b = addBlock(k); b.position.copy(slot(k, i)); }
+    digits();
+  }
+  /* 10 Bausteine von Haus k werden zu einem Baustein von Haus k−1 */
+  async function bundle(k) {
+    const ten = S.blocks[k].splice(S.blocks[k].length - 10, 10);
+    S.figT = HX[k] + 1.2;
+    // zusammenrücken zur Form des größeren Bausteins
+    const base = new T.Vector3(HX[k], 0.06, 1.05);
+    await Promise.all(ten.map((b, i) => tween(b, k === 2 ? base.clone().add(new T.Vector3(0, U * 0.47 + i * U, 0)) : base.clone().add(new T.Vector3((i - 4.5) * U, 5 * U, 0)), 0.45, { arc: 0.3 })));
+    await wait(200); S.c[k] -= 10; digit(k);
+    // gemeinsam ins Nachbarhaus springen
+    const dest = slot(k - 1, S.blocks[k - 1].length), shift = new T.Vector3(HX[k - 1] - HX[k], 0, 0);
+    await Promise.all(ten.map(b => tween(b, b.position.clone().add(shift), 0.6, { arc: 1.2 })));
+    ten.forEach(b => scene.remove(b));
+    const nb = addBlock(k - 1); nb.position.copy(k === 2 ? new T.Vector3(HX[1], 0.06 + 5 * U, 1.05) : new T.Vector3(HX[0], 0.06 + 5 * U, 1.05));
+    if (k === 1) nb.rotation.x = -Math.PI / 2;
+    S.c[k - 1]++; digit(k - 1); cfg.onCarry && cfg.onCarry(k);
+    await Promise.all([tween(nb, dest, 0.4), k === 1 ? new Promise(r => { S.extra.push({ o: nb, d: 0.4, t: 0, r }); }) : null]);
+    nb.rotation.x = 0;
+    await layout(k);
+  }
+  /* Ein Baustein von Haus k (0 oder 1) zerfällt in 10 Bausteine von Haus k+1 */
+  async function split(k) {
+    const b = S.blocks[k].pop(); S.c[k]--; digit(k); S.figT = HX[k] + 1.2;
+    await tween(b, new T.Vector3(HX[k], 0.06 + 5 * U, 1.05), 0.35, { arc: 0.4 });
+    scene.remove(b);
+    const pieces = [];
+    for (let i = 0; i < 10; i++) { const p = block(k + 1); p.position.copy(k === 1 ? new T.Vector3(HX[1], 0.06 + U * 0.47 + i * U, 1.05) : new T.Vector3(HX[0] + (i - 4.5) * U, 0.06 + 5 * U, 1.05)); scene.add(p); pieces.push(p); }
+    await wait(250);
+    const shift = new T.Vector3(HX[k + 1] - HX[k], 0, 0);
+    await Promise.all(pieces.map(p => tween(p, p.position.clone().add(shift), 0.6, { arc: 1.2 })));
+    pieces.forEach(p => S.blocks[k + 1].push(p)); S.c[k + 1] += 10; digit(k + 1); cfg.onCarry && cfg.onCarry(-k);
+    await layout(k + 1, 0.45);
+  }
+  async function removeOne(k) {
+    const b = S.blocks[k].pop(); S.c[k]--; digit(k);
+    await tween(b, b.position.clone().add(new T.Vector3(0.6, 1.8, 1.2)), 0.5, { s: 0.01 }); scene.remove(b);
+  }
+  async function addOne(k) {
+    const b = addBlock(k); S.c[k]++; digit(k); await tween(b, slot(k, S.blocks[k].length - 1), 0.35, { arc: 0.4 });
+  }
+  const run = async f => { S.busy++; try { await f(); } finally { S.busy--; } };
+  const api = {
+    set, counts: () => S.c.slice(), busy: () => S.busy > 0 || S.tw.length > 0,
+    digits(on) { S.showDig = on !== false; digits(); },
+    /* Haus k: +1 oder −1 Baustein. carry = volle Häuser tauschen (10 → 1), sonst bleibt es z. B. bei 12 Einern */
+    add: (k, dl, carry) => run(async () => {
+      S.figT = HX[k] + 1.2;
+      if (dl > 0) { if (k === 0 && S.c[0] >= 9) return; await addOne(k); if (carry !== false) { while (k > 0 && S.c[k] >= 10 && !(k === 1 && S.c[0] >= 9)) { await bundle(k); k--; } } }
+      else { if (S.c[k] <= 0) return; await removeOne(k); }
+    }),
+    /* Zählwerk: +1, −1, +10, −10 mit Übergang */
+    step: dl => run(async () => {
+      const k = Math.abs(dl) === 10 ? 1 : 2;
+      if (dl > 0) { await addOne(k); let j = k; while (j > 0 && S.c[j] >= 10) { await wait(250); await bundle(j); j--; } }
+      else {
+        let j = k; while (j >= 0 && S.c[j] === 0) j--;
+        if (j < 0) return;
+        for (let i = j; i < k; i++) { await split(i); await wait(200); }
+        await removeOne(k);
+      }
+    }),
+    /* „Aufgepasst“: alle vollen Häuser tauschen */
+    normalize: () => run(async () => { for (let k = 2; k > 0; k--) while (S.c[k] >= 10) { await bundle(k); await wait(150); } }),
+    /* Wortteil fliegt in sein Haus (Zahlendreher) */
+    fly: (txt, k) => run(async () => {
+      const s = K.textSprite(txt, { size: 72, h: 0.55, color: CSS[k] }); s.position.set(0, 3.0, 2.4); scene.add(s); S.figT = HX[k] + 1.2;
+      await tween(s, new T.Vector3(HX[k], 2.3, 0.2), 0.7, { arc: 0.6 }); await tween(s, new T.Vector3(HX[k], 2.6, -0.7), 0.25, { s: 0.01 }); scene.remove(s);
+    }),
+    focus(k) { S.figT = HX[k] + 1.2; },
+    cheer() { S.cheer = 1.2; },
+    oops() { S.oops = 0.8; },
+    pulse(k) { if (digitSp[k]) digitSp[k].userData.pop = 0.6; }
+  };
+  set([0, 0, 0]);
+  const down = e => { const h = K.pick(e, cam, pickables); if (h && cfg.onHouse) cfg.onHouse(h.object.userData.house); };
+  host.addEventListener('pointerdown', down);
+  const fit = (w, h) => { const a = w / h, need = 5.6, d = Math.max(7.2, need / (Math.tan(21 * Math.PI / 180) * a) * 1.05); cam.position.set(0, 2.5 + d * 0.26, d * 1.04); cam.lookAt(0, 1.6, 0); };
+  K.live(host, {
+    scene, camera: cam, resize: fit,
+    update(dt, t) {
+      for (let i = S.tw.length - 1; i >= 0; i--) {
+        const w = S.tw[i]; w.t += dt; if (w.t < 0) continue; const x = Math.min(1, w.t / w.d), e = ease(x);
+        w.o.position.lerpVectors(w.p0, w.p1, e); if (w.arc) w.o.position.y += Math.sin(Math.PI * x) * w.arc;
+        if (w.s1 !== w.s0) w.o.scale.setScalar(w.s0 + (w.s1 - w.s0) * e);
+        if (x >= 1) { S.tw.splice(i, 1); w.res(); }
+      }
+      for (let i = S.extra.length - 1; i >= 0; i--) { const x = S.extra[i]; x.t += dt; x.o.rotation.x = -Math.PI / 2 * (1 - Math.min(1, x.t / x.d)); if (x.t >= x.d) { S.extra.splice(i, 1); x.r(); } }
+      digitSp.forEach(s => { if (!s || !(s.userData.pop > 0)) return; s.userData.pop = Math.max(0, s.userData.pop - dt); s.position.y = 2.62 + Math.abs(Math.sin(s.userData.pop * 9)) * s.userData.pop * 0.6; });
+      S.figX += (S.figT - S.figX) * Math.min(1, dt * 3);
+      const moving = Math.abs(S.figT - S.figX) > 0.05;
+      fig.position.set(S.figX, 0.06 + (moving ? Math.abs(Math.sin(t * 11)) * 0.05 : 0), 1.55);
+      fig.rotation.y = moving ? (S.figT > S.figX ? 0 : Math.PI) : -Math.PI / 2;
+      if (S.cheer > 0) { S.cheer -= dt; fig.pose(t, 'cheer'); } else if (S.oops > 0) { S.oops -= dt; fig.pose(t, 'idle'); fig.rotation.y = -Math.PI / 2 + Math.sin(t * 14) * 0.25; } else fig.pose(t, moving ? 'run' : 'idle');
+    },
+    dispose() { host.removeEventListener('pointerdown', down); S.tw.forEach(w => w.res()); S.tw.length = 0; }
+  });
+  M.state = () => ({ kind: 'werk', c: S.c.slice(), busy: api.busy() });
+  return api;
+};
+
+/* ======================= Zahlenstraße ======================= */
+M.strasse = (host, cfg) => {
+  T = K.T;
+  const scene = new T.Scene(); scene.background = K.sky('#8fd6ff', '#f2fbff');
+  const L = K.lights(scene, { size: 9, sx: 1, sz: 6 });
+  const cam = new T.PerspectiveCamera(30, 1, 0.1, 80);
+  const X = [-7.4, -4.9, -2.4, 0, 2.4, 4.9, 7.4];
+  const ground = box(24, 0.4, 8, 0x86d36a); ground.position.set(0, -0.2, -1.5); ground.castShadow = false; scene.add(ground);
+  const road = box(18, 0.06, 1.3, 0x8d8a99); road.position.set(0, 0.03, 1.2); road.castShadow = false; scene.add(road);
+  for (let x = -8.5; x <= 8.5; x += 0.9) { const d = box(0.42, 0.02, 0.08, 0xffffff); d.position.set(x, 0.07, 1.2); d.castShadow = false; scene.add(d); }
+  // Häuser: Hunderter rot (hoch), Zehner blau, Vorgänger/Nachfolger grün (klein), Zahl gelb mit Stern
+  const spec = [[1.4, 2.1, COL[0]], [1.2, 1.5, COL[1]], [1.0, 1.05, COL[2]], [1.3, 1.35, 0xffc928], [1.0, 1.05, COL[2]], [1.2, 1.5, COL[1]], [1.4, 2.1, COL[0]]];
+  const H = spec.map(([w, h, c], i) => {
+    const g = new T.Group(); g.position.x = X[i];
+    const b = box(w, h, 1.0, c); b.position.y = h / 2; g.add(b);
+    const roof = new T.Mesh(new T.CylinderGeometry(0.01, w * 0.78, 0.6, 4, 1), LM(i === 3 ? 0xff7a00 : 0x8a4b3a)); roof.rotation.y = Math.PI / 4; roof.position.y = h + 0.3; roof.castShadow = true; g.add(roof);
+    const door = box(0.32, 0.5, 0.04, 0x7a4a2a); door.position.set(0, 0.25, 0.51); g.add(door);
+    const post = box(0.06, 0.62, 0.06, 0x8a6a4c); post.position.set(0, 0.31, 0.8); g.add(post);
+    const board = box(0.98, 0.42, 0.05, 0xfffaf0); board.position.set(0, 0.95, 0.78); g.add(board);
+    [-1, 1].forEach(s => { const wnd = box(0.22, 0.22, 0.04, 0xcff1ff); wnd.position.set(s * w * 0.28, h * 0.68, 0.51); g.add(wnd); });
+    if (i === 3 && K.has('pf-star')) { const st = K.model('pf-star', { s: 0.45 }); st.position.y = h + 0.75; g.add(st); g.star = st; }
+    scene.add(g); return g;
+  });
+  [-6.15, -3.65, 3.65, 6.15].forEach(x => { const s = K.textSprite('…', { size: 64, h: 0.5, color: '#5a4668' }); s.position.set(x, 0.55, 0.8); scene.add(s); });
+  [['tree_oak', -9.6, -1.2], ['tree_default', 9.6, -1.3], ['tree_pineRoundA', -1.2, -2.4], ['tree_fat', 1.3, -2.5], ['plant_bushLarge', -6.1, -1.8], ['plant_bushLarge', 6.1, -1.8], ['flower_yellowB', -3.7, -0.3], ['flower_redA', 3.7, -0.3]]
+    .forEach(([n, x, z]) => { if (!K.has(n)) return; const m = K.model(n, { s: 1.3 }); m.position.set(x, 0, z); m.rotation.y = x; scene.add(m); });
+  const fig = K.char(cfg.char, cfg.wear); fig.scale.setScalar(0.62); scene.add(fig);
+  const S = { x: X[3], tx: X[3], cheer: 0, signs: [] };
+  fig.position.set(S.x, 0.06, 1.25);
+  function sign(i, txt, col) {
+    if (S.signs[i]) { scene.remove(S.signs[i]); S.signs[i].material.map.dispose(); S.signs[i].material.dispose(); }
+    const s = K.textSprite(txt, { size: 80, h: 0.5, color: col }); s.position.set(X[i], 0.95, 0.85); scene.add(s); S.signs[i] = s;
+  }
+  const api = {
+    /* vals: 7 Texte, st: 7 Zustände ('given' | 'good' | 'bad' | '') */
+    row(vals, st) { for (let i = 0; i < 7; i++) { const v = vals[i] || ''; sign(i, v || '?', st[i] === 'given' ? '#3a2d4a' : st[i] === 'good' ? '#1d8a45' : st[i] === 'bad' ? '#d32f2f' : v ? '#2366b8' : '#9a8aa8'); } },
+    focus(i) { S.tx = X[i]; },
+    cheer() { S.cheer = 1.4; }
+  };
+  api.row(['', '', '', '', '', '', ''], []);
+  const fit = (w, h) => { const a = w / h, d = Math.max(7, 8.9 / (Math.tan(15 * Math.PI / 180) * a)); cam.position.set(0, 1.3 + d * 0.12, d); cam.lookAt(0, 1.05, 0); };
+  K.live(host, {
+    scene, camera: cam, resize: fit,
+    update(dt, t) {
+      S.x += (S.tx - S.x) * Math.min(1, dt * 3.2);
+      const moving = Math.abs(S.tx - S.x) > 0.05;
+      fig.position.set(S.x + 0.72, 0.06 + (moving ? Math.abs(Math.sin(t * 11)) * 0.04 : 0), 1.25);
+      fig.rotation.y = moving ? (S.tx > S.x ? 0 : Math.PI) : -Math.PI / 2;
+      if (S.cheer > 0) { S.cheer -= dt; fig.pose(t, 'cheer'); } else fig.pose(t, moving ? 'run' : 'idle');
+      if (H[3].star) H[3].star.rotation.y = t * 1.5;
+    }
+  });
+  return api;
+};
+})();
+</script>
 <script>/* Flauschis Mathe-Abenteuer · Oberfläche. Braucht FL (logic.js), MDRAW (draw.js), MGAMES (games.js), FlauschiKonto (konto.js), optional K3D/K3DAPP (nur Testseite).
-   Bildschirme: who (Erststart), home, map (Zahlenstrahl-Karte), isl (Insel), play (Aufgaben), done (Ergebnis), puz, par, heft (Blaues Heft, src/heft.js). Laden, Flauschi Land und Figurenwahl liegen im Gesamtmenü (../flauschi/).
+   Bildschirme: who (Erststart), home, map (Zahlenstrahl-Karte), isl (Insel), play (Aufgaben), done (Ergebnis), puz, par, heft (Blaues Heft, src/heft.js),
+   train, werk, zs (Extra-Training, src/train.js). Laden, Flauschi Land und Figurenwahl liegen im Gesamtmenü (../flauschi/).
    Sterne und Tickets laufen über das gemeinsame Flauschi-Konto (App-Name 'mathe'), der Lernstand bleibt in flauschi_mathe_v1.
    Für Tests: window.MAPP. */
 (function () {
 'use strict';
-const FL = window.FL, DR = window.MDRAW, GM = window.MGAMES, FK = window.FlauschiKonto || null, META = window.M_META || {}, HEFT = window.MHEFT;
+const FL = window.FL, DR = window.MDRAW, GM = window.MGAMES, FK = window.FlauschiKonto || null, META = window.M_META || {}, HEFT = window.MHEFT, TRAIN = window.MTRAIN;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const Q = new URLSearchParams(location.search);
@@ -3406,7 +4306,7 @@ let LS; try { LS = window.localStorage; LS.getItem('x'); } catch (e) { const m =
 /* ================= Spielstand ================= */
 const today = (d) => { d = d || new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
 function fresh() { return { v: SAVE_V, car: 0, tot: 0, pz: { i: 0, open: [], done: 0 }, st: {}, cur: 'plus', isl: 0, best: null, mute: false, wi: {}, name: '', char: '', konto: 1,
-  day: { d: '', rounds: 0, stars: 0, tix: 0, goal: false }, streak: { n: 0, last: '' }, comboBest: 0, set: { full: 'auto', goal: 3 }, heft: {} }; }
+  day: { d: '', rounds: 0, stars: 0, tix: 0, goal: false }, streak: { n: 0, last: '' }, comboBest: 0, set: { full: 'auto', goal: 3 }, heft: {}, tr: {} }; }
 function load() {
   let s = null; try { s = JSON.parse(LS.getItem(KEY) || 'null'); } catch (e) {}
   if (!s || typeof s !== 'object') return fresh();
@@ -3518,7 +4418,7 @@ function who(edit) {
 function nextStation() {
   // Station mit dem größten Übungsbedarf: wenig Medaillen, wenig gespielt, viele Fehler; neue Spiele zuerst ausprobieren
   let best = null, bv = 1e9;
-  FL.STATIONS.forEach(st => { if (st.id === 'schatz') return; const s = stat(st.id), v = s.g * 1000 + s.n * 3 + (s.n ? (1 - s.ok / s.n) * -300 : (st.game ? -400 : 0)); if (s.g < 3 && v < bv) { bv = v; best = st; } });
+  FL.STATIONS.forEach(st => { if (st.id === 'schatz' || st.isl === 10) return; const s = stat(st.id), v = s.g * 1000 + s.n * 3 + (s.n ? (1 - s.ok / s.n) * -300 : (st.game ? -400 : 0)); if (s.g < 3 && v < bv) { bv = v; best = st; } });
   return best || FL.STATIONS[0];
 }
 function home() {
@@ -3531,6 +4431,7 @@ function home() {
   const hi = h < 11 ? `Guten Morgen${nm}!` : h < 17 ? `Hallo${nm}!` : `Guten Abend${nm}!`;
   $('hSay').innerHTML = hi + ' ' + (d.rounds >= goal ? 'Tagesziel geschafft! 🎉 Jede Runde bringt trotzdem Karotten.' : `Noch <b>${goal - d.rounds} ${goal - d.rounds === 1 ? 'Runde' : 'Runden'}</b> bis zum Tagesziel.`) + `<br><span class="muted">Als Nächstes: ${nx.ic} ${nx.n}</span>`;
   $('hPuz').textContent = S.pz.open.length + ' von 20 Teilen';
+  $('hTrain').textContent = TRAIN.tileText();
   $('hVer').textContent = 'v' + META.version + (META.built ? ' · ' + META.built : '');
 }
 
@@ -3567,7 +4468,7 @@ function nextIn(sts) { let best = null, bv = 1e9; sts.forEach(st => { if (st.id 
 function gamesView() {
   ISL_VIEW = 'games'; show('isl');
   $('islH').textContent = '🎮 Spiele mit ' + CN(); $('islP').textContent = 'Blaues Buch Seite 20 bis 25: Zahlenstrahl, Vergleichen, Nachbarzahlen, Rechnen über den Zehner.'; $('islBack').dataset.act = 'home';
-  const g3 = FL.STATIONS.filter(s => s.g3d), sts = FL.STATIONS.filter(s => s.game);
+  const g3 = FL.STATIONS.filter(s => s.g3d && s.isl !== 10), sts = FL.STATIONS.filter(s => s.game);
   $('islG').innerHTML = `<div class="glab">🎮 3D-Spiele: Du steuerst ${esc(CN())}!</div>` + g3.map(st => stCard(st, false)).join('') + '<div class="glab">🧩 Rätsel-Spiele</div>' + sts.map(st => stCard(st, false)).join('');
 }
 function wichtelSVG(happy, size) {
@@ -3770,7 +4671,7 @@ function finish() {
   if (!tix && day().tix >= CAP_TIX) h += '<span class="muted">Die Tickets für heute sind voll. Morgen gibt es neue!</span><br>';
   h += lines.join('<br>') + '</div><div class="row">';
   h += `<button class="btn" data-act="again">🔁 Nochmal</button>`;
-  h += `<button class="btn alt" data-act="${R.back === 'home' ? 'home' : 'back'}">${R.back === 'home' ? '🏠 Start' : '🏝️ Zur Insel'}</button>`;
+  h += `<button class="btn alt" data-act="${R.back === 'home' ? 'home' : 'back'}">${R.back === 'home' ? '🏠 Start' : R.back === 'train' ? '💪 Zum Training' : R.back === 'games' ? '🎮 Zu den Spielen' : '🏝️ Zur Insel'}</button>`;
   h += '</div>';
   $('dPane').innerHTML = h;
   show('done'); $('dAlp').innerHTML = figHTML({ pose: 'cheer', t: 0.15 }); anim('dAlp', 'hop', 1500);
@@ -3792,9 +4693,9 @@ function walkMsg(t, v, miss, step) {
   return m + (miss >= 2 ? ' Der Lichtpunkt zeigt dir die Stelle.' : '');
 }
 function startGame(st) {
-  if (!G3D() || !window.MG3D) { toast('Dieses Spiel braucht 3D. Wir üben es ohne 3D.', 2600); return startRound(st.fb); }
+  if (!G3D() || !window.MG3D) { if (!st.fb) { toast('Dieses Spiel braucht 3D. Öffne die Testseite im Browser.', 3000); return; } toast('Dieses Spiel braucht 3D. Wir üben es ohne 3D.', 2600); return startRound(st.fb); }
   const run = st.g3d === 'run', tasks = FL.makeRound(st.id, run ? 8 : 4);
-  R = { kind: st.id, tasks, title: st.ic + ' ' + st.n, back: ISL_VIEW === 'games' ? 'games' : 'isl', i: 0, first: 0, solved: 0, res: [], t0: Date.now(), star: 0, pz: false, game: st.g3d, comboMax: 0, bonusCar: 0, got: 0, word: '' };
+  R = { kind: st.id, tasks, title: st.ic + ' ' + st.n, back: st.isl === 10 ? 'train' : ISL_VIEW === 'games' ? 'games' : 'isl', i: 0, first: 0, solved: 0, res: [], t0: Date.now(), star: 0, pz: false, game: st.g3d, comboMax: 0, bonusCar: 0, got: 0, word: '' };
   combo = 0; S.cur = st.id; save(); clearInterval(tmr);
   show('game'); $('gT').textContent = R.title; $('gCar').textContent = '🥕 0'; gMsg(''); gPips();
   $('gCtl').innerHTML = '<button class="gb" data-gc="left">◀</button>' + (run ? '<button class="gb fast" data-gc="fast">⏩</button>' : '<button class="gb go" data-gc="go">🚩 Hier!</button>') + '<button class="gb" data-gc="right">▶</button>';
@@ -3803,7 +4704,7 @@ function startGame(st) {
   if (run) window.MG3D.runner(host, Object.assign(base, { rows: tasks, speed: st.id === 'lauf4' ? 1.9 : 2.3,
     onQuestion: i => { if (!live()) return; R.i = i; tasks[i].start = Date.now(); gQ(tasks[i].q + '<small>Lauf über den richtigen Stein!</small>'); gPips(); },
     onMove: () => sHop(),
-    onRow: (i, ok) => { if (!live()) return; R.i = i; const t = tasks[i], c = credit(t, 0, ok);
+    onRow: (i, ok) => { if (!live()) return; R.i = i; const t = tasks[i], c = credit(t, 0, ok); if (st.isl === 10) TRAIN.note(t.meta.cat, ok);
       if (ok) { sOk(); gMsg(FL.pick(PRAISE) + ' 🥕' + c.extra, 'ok'); } else { sBad(); gMsg('Platsch! Richtig war <b>' + t.opts[t.correct] + '</b>. ' + t.sol, 'bad', 3600); }
       starFx(c.star); gPips(); },
     onCarrot: g => { if (!live()) return; R.got = g; $('gCar').textContent = '🥕 ' + g; tone(990, 0, .07); },
@@ -3893,7 +4794,7 @@ function parents(msg) {
     sts.forEach(st => { const s = stat(st.id); h += `<tr><td>${st.ic} ${st.n}</td><td class="r">${s.n}</td><td class="r">${s.n ? Math.round(100 * s.ok / s.n) + ' %' : '–'}</td><td class="r">${s.n ? Math.round(s.ms / s.n / 1000) + ' s' : '–'}</td><td>${medal(s.g)}</td></tr>`; }); });
   h += `</table><p class="rule">Gelöst: ${S.tot} · Beste Serie: ${S.comboBest || 0} · Beste Mathetest-Übung: ${S.best ? S.best.ok + ' von 10 in ' + Math.floor(S.best.s / 60) + ':' + ('0' + S.best.s % 60).slice(-2) + ' min' : 'noch keine'}</p>
     <p class="rule">Medaille: 4 von 5 beim ersten Versuch richtig (drei gute Runden = Gold). Wichtel-Fahne: alle 3 Aufgaben der Wichtel-Prüfung gelöst.</p>
-    <h2>📘 Blaues Heft</h2><p>${FL.HEFT.map(p => p.id).concat(['test']).map(id => `${id === 'test' ? 'Probetest' : 'S. ' + id.slice(1)}: <b>${(S.heft[id] && S.heft[id].n) || 0}×</b>`).join(' · ')}</p><p class="rule">Gezählt werden Blätter, die ganz richtig gelöst wurden, ohne „Lösung“ anzuschauen.</p></div>`;
+    <h2>📘 Blaues Heft</h2><p>${FL.HEFT.map(p => p.id).concat(['test']).map(id => `${id === 'test' ? 'Probetest' : 'S. ' + id.slice(1)}: <b>${(S.heft[id] && S.heft[id].n) || 0}×</b>`).join(' · ')}</p><p class="rule">Gezählt werden Blätter, die ganz richtig gelöst wurden, ohne „Lösung“ anzuschauen.</p>${TRAIN.parentHTML()}</div>`;
   h += `<div><div class="card"><h2>Flauschi-Konto</h2><p>Jetzt: <b>${k.stars} ⭐</b>, ${k.tix} 🎟️, ${k.own.length} Sachen. Gilt für alle Flauschi-Apps.</p><p class="muted">Letzte 7 Tage: ${Object.keys(wk).length ? Object.entries(wk).map(([a, v]) => `${a} ${v.stars} ⭐ ${v.tix} 🎟️`).join(' · ') : 'noch keine Buchungen'}.<br>Mathe bucht höchstens ${CAP_STARS} ⭐ und ${CAP_TIX} 🎟️ am Tag: 5 Karotten = 1 Stern, ein Ticket je Runde mit mindestens 60 % gelöst.</p></div>
     <div class="card" style="margin-top:12px"><h2>Einstellungen</h2><p>Tagesziel: ${[2, 3, 4, 5].map(g => `<button class="btn ${S.set.goal === g ? '' : 'alt'}" data-act="goal" data-g="${g}" style="font-size:18px;padding:6px 14px">${g} Runden</button>`).join('')}</p>
     <p>Vollbild: ${[['auto', 'Tablet'], ['on', 'an'], ['off', 'aus']].map(f => `<button class="btn ${S.set.full === f[0] ? '' : 'alt'}" data-act="full" data-f="${f[0]}" style="font-size:18px;padding:6px 14px">${f[1]}</button>`).join('')}</p>
@@ -3911,7 +4812,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest ? e.target.closest('[data-act]') : null; if (!b) return;
   const a = b.dataset.act;
   if (a === 'home') { R = null; clearInterval(tmr); home(); }
-  else if (a === 'quit' || a === 'back') { const r = R; if (a === 'quit') { R = null; clearInterval(tmr); } if (!r || r.back === 'home') home(); else if (r.back === 'games') gamesView(); else island(ISL_VIEW); }
+  else if (a === 'quit' || a === 'back') { const r = R; if (a === 'quit') { R = null; clearInterval(tmr); } if (!r || r.back === 'home') home(); else if (r.back === 'train') TRAIN.overview(); else if (r.back === 'games') gamesView(); else island(ISL_VIEW); }
   else if (a === 'snd') { S.mute = !S.mute; save(); hud(); if (!S.mute) sOk(); }
   else if (a === 'info') { const k = b.dataset.k; toast(k === 'star' ? '⭐ Sterne: 5 Karotten = 1 Stern. Damit kaufst du im Laden im Menü ein.' : k === 'tix' ? '🎟️ Tickets: eins je geschaffte Runde. Damit spielst du in Flauschi Land (im Menü).' : k === 'fire' ? '🔥 So viele Tage hintereinander hast du gerechnet.' : k === 'car' ? '🥕 Jede richtige Aufgabe bringt eine Karotte. 5 Karotten = 1 Stern.' : '🎯 Tagesziel: so viele Runden heute.', 3200); }
   else if (a === 'pickchar') { WHO_SEL = b.dataset.id; document.querySelectorAll('.chr').forEach(x => x.classList.toggle('sel', x === b)); }
@@ -3935,6 +4836,7 @@ document.addEventListener('click', e => {
   else if (a === 'wg') { if (!busy && W && W.tap2) W.tap2(+b.dataset.i, +b.dataset.d); }
   else if (a === 'wl') { if (!busy && W) { if (b.dataset.add) W.add(+b.dataset.add); else W.rm(+b.dataset.rm); } }
   else if (a === 'heft') HEFT.open();
+  else if (a === 'train') TRAIN.overview();
   else if (a === 'puz') puzzle();
   else if (a === 'par') parents();
   else if (a === 'about') parents();
@@ -3952,11 +4854,13 @@ window.addEventListener('pageshow', e => { if (e.persisted) { hud(); if (SCREEN 
 
 /* ================= Start, 3D, Testhilfen ================= */
 // ?demo=<Station>&i=<Variante> zeigt eine Aufgabe direkt (Sichtprüfung, nichts wird gespeichert). Außerdem ?demo=puz|map|isl&n=3|games|wichtel&n=3|schatz|done|heft[&p=s20…s25|test]
+// Extra-Training: ?demo=train[&p=haus|zaehl|dreher|strasse[&l=1…4]], Zahlen-Läufe ?demo=trUeber|trDreher
 function demo() {
   const d = Q.get('demo'), n = +(Q.get('n') || 3), i = Q.get('i');
   if (!S.name) S.name = 'Mia';
   if (d === 'puz') { S.pz.open = [0, 1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 13, 14, 16, 17, 18]; S.pz.i = n % 3; return puzzle(); }
   if (d === 'heft') return HEFT.open(Q.get('p'));
+  if (d === 'train') { const go = () => TRAIN.open(Q.get('p'), +Q.get('l') || 1); if (window.K3D && Q.get('p')) { home(); window.K3D.ready.then(go); } else go(); return; }
   if (d === 'map') return map(); if (d === 'isl') return island(n); if (d === 'games') return gamesView(); if (d === 'home') return home();
   if (d === 'wichtel') return startRound('wichtel', { isl: n }); if (d === 'schatz') return startRound('schatz'); if (d === 'par') return parents();
   if (d === 'done') { startRound('plus'); R.first = 4; R.solved = 5; R.comboMax = 4; R.i = 4; return finish(); }
@@ -3972,6 +4876,7 @@ function start() {
   who();
 }
 HEFT.init({ show, toast, save, confetti, snd, addCarrots, roundDone: heftDone, state: () => S, screen: () => SCREEN });
+TRAIN.init({ show, toast, save, confetti, snd, addCarrots, roundDone: heftDone, state: () => S, screen: () => SCREEN, me, G3D, fig: () => miniHTML(), startGame: id => startGame(FL.station(id)) });
 start();
 if (window.K3D) window.K3D.ready.then(() => {
   if (SCREEN === 'home') home(); else if (SCREEN === 'map') map(); else if (SCREEN === 'who') who(true);
