@@ -1,4 +1,4 @@
-Flauschis Mathe-Abenteuer v0.5.0
+Flauschis Mathe-Abenteuer v0.6.0
 
 3D: three.js 0.187.0 (MIT, vendor/three-0.187.0/LICENSE).
 Bäume, Blumen, Steine, Kisten, Fahnen, Boote: Kenney Nature Kit 2.1, Platformer Kit 4.1, Pirate Kit 2.1 (CC0, kenney.nl).

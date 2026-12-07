@@ -688,7 +688,7 @@ table.htab th{font-size:17px;color:#5a4668}
 <div id="fx"></div>
 <div id="toast"></div>
 <div id="hprint"></div>
-<script>window.M_META = {"version":"0.5.0","built":"03.12.2026 21:38","land":"","credits":[["Idee, Konzept, Architektur, Projektleitung und Tests","M.G."],["Programmiert von","KI Claude Opus 5.5 (Anthropic)"]],"note":"Unabhängige Lern-App für zuhause. Die Schulhefte (Flex und Flo) dienen nur als Wegweiser für Themen und Aufgabenarten; alle Aufgaben, Bilder und Texte sind neu erzeugt. 3D: three.js (MIT) und Kenney-Modelle (CC0). Keine Daten verlassen das Gerät."};</script>
+<script>window.M_META = {"version":"0.6.0","built":"07.12.2026 14:46","land":"","credits":[["Idee, Konzept, Architektur, Projektleitung und Tests","M.G."],["Programmiert von","KI Claude Opus 5.5 (Anthropic)"]],"note":"Unabhängige Lern-App für zuhause. Die Schulhefte (Flex und Flo) dienen nur als Wegweiser für Themen und Aufgabenarten; alle Aufgaben, Bilder und Texte sind neu erzeugt. 3D: three.js (MIT) und Kenney-Modelle (CC0). Keine Daten verlassen das Gerät."};</script>
 <script>/* Flauschi-Konto v1 – gemeinsames Punktekonto aller Flauschi-Lernapps (Klarinette, Englisch, Mathe, …).
    Vertrag: docs/FLAUSCHI_KONTO.md. Diese Datei wird in jede Lern-App unverändert kopiert (Prüfsumme vergleichen).
    Funktioniert nur, wenn alle Apps unter derselben Herkunft laufen: https://jaibai5.github.io/<app>/
@@ -755,7 +755,7 @@ table.htab th{font-size:17px;color:#5a4668}
   root.FlauschiKonto = { KEY: KEY, V: V, read: read, earn: earn, spend: spend, setProfile: setProfile, week: week, onChange: onChange, persist: persist, today: today };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
-<script>/* Flauschi-Menü v3 – Verbindung zwischen dem Gesamtmenü (Start, jaibai5.github.io/flauschi/) und allen Flauschi-Apps.
+<script>/* Flauschi-Menü v4 – Verbindung zwischen dem Gesamtmenü (Start, jaibai5.github.io/flauschi/) und allen Flauschi-Apps.
    Vertrag: docs/FLAUSCHI_MENUE.md. Quelle: Start/shared/menue.js. Jede App kopiert die Datei unverändert (Prüfsumme vergleichen).
    Keine Daten, kein Netz: nur Adressen, Fachfarben und kleine Helfer. Figur und Name liegen im Flauschi-Konto (konto.js).
    - FlauschiMenue.APPS        Fächer und Spiele mit Adresse, Fachfarbe und Himmel (Reihenfolge = Reihenfolge im Menü)
@@ -763,10 +763,12 @@ table.htab th{font-size:17px;color:#5a4668}
    - FlauschiMenue.home(id)    zurück ins Menü (z. B. Knopf „Menü“), id = eigener App-Name
    - FlauschiMenue.pickURL(id) Adresse „Figur und Name ändern“ im Menü, danach zurück in die App
    - v3: Dreh-Hinweis „Bitte quer halten“ auf Touch-Geräten im Hochformat (kommt von selbst; Farbe der App über guard(id) oder dreh(id)).
-     FlauschiMenue.hoch() = gerade Hochformat mit Hinweis; Ereignis 'flauschi-dreh' auf window (detail.hoch), z. B. um ein Spiel anzuhalten. */
+     FlauschiMenue.hoch() = gerade Hochformat mit Hinweis; Ereignis 'flauschi-dreh' auf window (detail.hoch), z. B. um ein Spiel anzuhalten.
+   - v4: zwei Eingänge: Gesamtmenü (menue) und Fluffis Eisinsel (fluffi, Vorschule). Jeder Eingang meldet sich beim Start mit setEingang(id);
+     home(), homeURL(), pickURL() und guard() führen dann auf diesem Gerät zum zuletzt benutzten Eingang. eingang() = dessen Eintrag (name, color, …). */
 (function (root) {
   'use strict';
-  var V = 3, MENU = '../flauschi/';
+  var V = 4, MENU = '../flauschi/', EKEY = 'flauschi_eingang';
   // id = App-Name im Konto (earn), url relativ (alle Seiten liegen unter jaibai5.github.io/)
   // color = Fachfarbe (Knöpfe, Kopfzeile), dark = Schrift auf hellem Grund, sky = Himmel oben/unten in dieser Farbe
   var APPS = [
@@ -775,7 +777,9 @@ table.htab th{font-size:17px;color:#5a4668}
     { id: 'mathe', name: 'Mathe', url: '../flauschi-mathe/', kind: 'lernen', color: '#12b3a3', dark: '#0a7a6f', sky: ['#62d9cb', '#dcf8f3'] },
     { id: 'flauschi-land', name: 'Flauschi Land', url: '../flauschi-land/', kind: 'spielen', color: '#ffa424', dark: '#b8650a', sky: ['#ffcd6a', '#fff4d9'] },
     // v2: Musik-Garten (Lieder hören, tanzen; verdient nichts)
-    { id: 'musik', name: 'Musik', url: '../flauschi-musik/', kind: 'musik', color: '#9bd43a', dark: '#4f8a12', sky: ['#c3ec84', '#f4fde6'] }
+    { id: 'musik', name: 'Musik', url: '../flauschi-musik/', kind: 'musik', color: '#9bd43a', dark: '#4f8a12', sky: ['#c3ec84', '#f4fde6'] },
+    // v4: Fluffis Eisinsel (Vorschule ab 5, eigener Eingang mit Laden, Musik-Garten und Weg nach Flauschi Land; verdient Sterne und Tickets)
+    { id: 'fluffi', name: 'Fluffi', url: '../fluffi-spiel-app/', kind: 'vorschule', color: '#9a86d6', dark: '#5b479e', sky: ['#bfe6ff', '#f3fbff'] }
   ];
   var HOME = { id: 'menue', name: 'Menü', color: '#3fa9f5', dark: '#1d6fae', sky: ['#7fd0ff', '#e3f6ff'] };
 
@@ -783,9 +787,15 @@ table.htab th{font-size:17px;color:#5a4668}
   function web() { return /^https?:$/.test(loc().protocol); }
   function app(id) { for (var i = 0; i < APPS.length; i++) if (APPS[i].id === id) return APPS[i]; return id === HOME.id ? HOME : null; }
   function q(id) { return app(id) ? '?from=' + encodeURIComponent(id) : ''; }
-  function homeURL(from) { return MENU + q(from); }
-  function pickURL(from) { return MENU + '?wer=1' + (app(from) ? '&from=' + encodeURIComponent(from) : ''); }
-  function appURL(id) { var a = app(id); return a && a.url ? a.url + '?from=menue' : MENU; }
+  // v4: Eingang (menue oder fluffi) dieses Geräts; ?from=fluffi bzw. ?from=menue in der Adresse gilt vor dem gespeicherten Wert
+  function store() { try { return root.localStorage || null; } catch (e) { return null; } }
+  function eingangId() { var f = from(); if (f === 'fluffi' || f === 'menue') return f; var ls = store(), v = null; try { v = ls && ls.getItem(EKEY); } catch (e) {} return v === 'fluffi' ? 'fluffi' : 'menue'; }
+  function eingang() { return app(eingangId()); }
+  function setEingang(id) { if (id !== 'fluffi' && id !== 'menue') return false; var ls = store(); if (!ls) return false; try { ls.setItem(EKEY, id); return true; } catch (e) { return false; } }
+  function base() { return eingangId() === 'fluffi' ? app('fluffi').url : MENU; }
+  function homeURL(from) { return base() + q(from); }
+  function pickURL(from) { return base() + '?wer=1' + (app(from) ? '&from=' + encodeURIComponent(from) : ''); }
+  function appURL(id, src) { var a = app(id); return a && a.url ? a.url + '?from=' + (src === 'fluffi' ? 'fluffi' : 'menue') : MENU; }
   // Herkunft aus der Adresse (?from=mathe), sonst null
   function from() { var m = /[?&]from=([a-z0-9-]+)/.exec(loc().search || ''); return m && app(m[1]) ? m[1] : null; }
   function konto() { try { return root.FlauschiKonto ? root.FlauschiKonto.read() : null; } catch (e) { return null; } }
@@ -831,7 +841,7 @@ table.htab th{font-size:17px;color:#5a4668}
   }
   drehInit();
 
-  root.FlauschiMenue = { V: V, MENU: MENU, APPS: APPS, HOME: HOME, app: app, web: web, from: from, homeURL: homeURL, pickURL: pickURL, appURL: appURL, needsProfile: needsProfile, home: home, guard: guard, hoch: hoch, dreh: dreh };
+  root.FlauschiMenue = { V: V, MENU: MENU, APPS: APPS, HOME: HOME, app: app, web: web, from: from, homeURL: homeURL, pickURL: pickURL, appURL: appURL, needsProfile: needsProfile, home: home, guard: guard, hoch: hoch, dreh: dreh, eingang: eingang, setEingang: setEingang };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>/* Flauschis Mathe-Abenteuer · Aufgaben-Generatoren (ohne DOM, getestet mit tests/test_logic.mjs).
@@ -2712,7 +2722,54 @@ const BUILD = {
     F.TL.position.set(-0.32, 0.56, 0); const sp = at(cyl(0.015, 0.015, 0.2, 0x4d6382, { line: false }), -0.05, 0.08, 0); sp.rotation.z = 0.5; F.TL.add(sp); F.TL.add(at(box(0.1, 0.08, 0.08, 0xffcf2e), -0.1, 0.18, 0));
     F.NK.position.set(0.28, 0.78, 0); F.BK.position.set(0, 0.68, 0); F.headTop = 0.15;
   }
+  ,
+  // Fluffi, das Pinguinmädchen (aus Flauschi Land src/fluffi3d.js übernommen, gleiches Aussehen): lavendelgrau, Kopf und Rumpf aus einem Stück,
+  // weiße Herz-Maske und Bauch, Knopfaugen, gelber Schnabel und Füße, rosa Schleife. Eigene Haltung (FL_POSE), Füße in F.feet (für Schuhe).
+  fluffi(F) {
+    const FC = FLC; F.legs = [];
+    F.feet = [];
+    [-1, 1].forEach(s => { const piv = new T.Group(); piv.position.set(-0.02, 0.06, s * 0.13); const f = at(ell(0.15, 0.06, 0.09, FC.yellow), 0.09, -0.01, 0); f.rotation.z = 0.08; piv.add(f); piv.foot = -0.06; F.add(piv); F.feet.push(piv); });
+    F.B.add(mesh(flBody(), FC.grey)); F.B.add(mesh(flBelly(), FC.white, { line: false }));
+    F.wings = [];
+    [-1, 1].forEach(s => { const piv = new T.Group(); piv.position.set(0.02, 0.55, s * 0.33); piv.add(at(ell(0.1, 0.19, 0.05, FC.grey), 0, -0.14, s * 0.02)); piv.side = s; F.B.add(piv); F.wings.push(piv); });
+    const H = F.H; H.position.set(0, 0.78, 0);
+    [-1, 1].forEach(s => { const lobe = at(ell(0.125, 0.165, 0.135, FC.white, { line: false }), 0.19, 0.0, s * 0.115); lobe.rotation.set(s * -0.12, s * 0.5, 0); H.add(lobe); });
+    H.add(at(ell(0.15, 0.15, 0.235, FC.white, { line: false }), 0.165, -0.14, 0));
+    F.eyes = [];
+    [-1, 1].forEach(s => { const e = at(ell(0.029, 0.036, 0.029, FC.eye, { line: false, seg: 14 }), 0.305, 0.0, s * 0.125); F.eyes.push(e); H.add(e);
+      H.add(at(ell(0.01, 0.01, 0.01, 0xffffff, { line: false, seg: 8 }), 0.33, 0.014, s * 0.125 + 0.01)); H.add(at(ell(0.006, 0.006, 0.006, 0xffffff, { line: false, seg: 6 }), 0.336, -0.014, s * 0.125 - 0.012)); });
+    [-1, 1].forEach(s => { const c = at(ell(0.014, 0.022, 0.034, FC.cheek, { line: false, seg: 10, t: 0.7 }), 0.27, -0.085, s * 0.185); c.rotation.y = s * 0.75; H.add(c); });
+    const bk = new T.Group(); bk.position.set(0.315, -0.06, 0); H.add(bk); const up = at(mesh(new T.ConeGeometry(0.07, 0.13, 12), FC.yellow), 0.045, 0, 0); up.rotation.z = -Math.PI / 2; up.scale.set(1, 1, 1.25); bk.add(up); bk.scale.set(1, 0.62, 1);
+    const bw = new T.Group(); [-1, 1].forEach(s => { const l = at(ell(0.05, 0.075, 0.11, FC.bow), 0, 0, s * 0.09); l.rotation.x = s * 0.5; bw.add(l); }); bw.add(ell(0.045, 0.05, 0.045, FC.bowD));
+    bw.position.set(0.02, 0.19, -0.17); bw.rotation.set(-0.65, 0.3, 0.2); H.add(bw); F.bow = bw;
+    F.TL.position.set(-0.33, 0.13, 0); const tl = at(ell(0.07, 0.04, 0.09, FC.greyD), 0, 0, 0); tl.rotation.z = -0.5; F.TL.add(tl);
+    F.NK.position.set(0.1, 0.6, 0); F.NK.scale.setScalar(2.5); F.BK.position.set(-0.28, 0.5, 0); F.BK.scale.setScalar(1.3);
+    F.headTop = 0.22; F.eyeX = 0.33; F.eyeY = 0.0; F.chickY = 1.04; F.ownPose = flPose;
+  }
 };
+// Fluffi: Farben und Drehkörper (Körper unten breit, leichte Taille, runder Kopf; Bauch als vorderes Stück eines größeren Drehkörpers)
+const FLC = { grey: 0xbcb8cc, greyD: 0xa29db6, white: 0xfdfcf8, yellow: 0xffd23f, cheek: 0xff9db5, eye: 0x22202b, bow: 0xff8fb1, bowD: 0xf06d97 };
+let FLB = null, FLBE = null;
+function lathe(P, n, s0, len) { const c = new T.SplineCurve(P.map(p => new T.Vector2(p[0], p[1]))), pts = c.getPoints(n); pts[0].x = 0; pts[pts.length - 1].x = 0; const g = s0 == null ? new T.LatheGeometry(pts, 28) : new T.LatheGeometry(pts, 22, s0, len); g.computeVertexNormals(); return g; }
+function flBody() { return FLB || (FLB = lathe([[0, 0.07], [0.2, 0.08], [0.31, 0.15], [0.355, 0.27], [0.36, 0.38], [0.335, 0.52], [0.305, 0.62], [0.3, 0.7], [0.29, 0.8], [0.25, 0.9], [0.17, 0.97], [0.08, 1.0], [0, 1.005]], 36)); }
+function flBelly() { return FLBE || (FLBE = lathe([[0, 0.11], [0.24, 0.112], [0.322, 0.16], [0.37, 0.28], [0.375, 0.38], [0.352, 0.5], [0.322, 0.6], [0.24, 0.665], [0, 0.68]], 24, -Math.PI * 0.36 + Math.PI / 2, Math.PI * 0.72)); }
+// Haltungen wie in Flauschi Land: Watscheln, Flattern, Winken; dazu 'sad', 'knock', 'hug'
+function flPose(F, t, mode) {
+  const B = F.B, H = F.H, W = F.wings, P = F.feet, wa = [0.5, 0.5], wz = [0, 0];
+  B.position.set(0, 0, 0); B.rotation.set(0, 0, 0); H.rotation.set(0, F.look || 0, 0);
+  P.forEach(p => { p.rotation.set(0, 0, 0); p.position.y = 0.06; });
+  if (mode === 'run') { const a = Math.sin(t * 11); B.rotation.x = a * 0.16; B.position.y = Math.abs(a) * 0.035; P[0].position.y = 0.06 + Math.max(0, a) * 0.07; P[1].position.y = 0.06 + Math.max(0, -a) * 0.07; P[0].rotation.z = Math.max(0, a) * 0.5; P[1].rotation.z = Math.max(0, -a) * 0.5; wa[0] = 0.95 + a * 0.15; wa[1] = 0.95 - a * 0.15; H.rotation.x = -a * 0.06; }
+  else if (mode === 'float') { B.rotation.z = 0.1; B.position.y = Math.sin(t * 4) * 0.02; wa[0] = wa[1] = 1.2 + Math.sin(t * 14) * 0.45; P.forEach(p => { p.rotation.z = -0.35; }); }
+  else if (mode === 'cheer') { const a = Math.abs(Math.sin(t * 6)); B.position.y = a * 0.25; B.rotation.x = Math.sin(t * 6) * 0.06; wa[0] = wa[1] = 1.5 + Math.sin(t * 22) * 0.45; P.forEach(p => { p.position.y += B.position.y; p.rotation.z = -a * 0.3; }); H.rotation.z = Math.sin(t * 6) * 0.1; }
+  else if (mode === 'wave') { wa[1] = 2.4 + Math.sin(t * 9) * 0.35; wa[0] = 0.6; B.rotation.x = 0.08; H.rotation.z = Math.sin(t * 3) * 0.08; }
+  else if (mode === 'sad') { wa[0] = wa[1] = 0.25; H.rotation.z = -0.12 + Math.sin(t * 1.5) * 0.03; H.rotation.x = Math.sin(t * 13) * 0.012; B.position.y = Math.sin(t * 2) * 0.004; }
+  else if (mode === 'knock') { const a = Math.max(0, Math.sin(t * 8)); wa[1] = 1.3; wz[1] = 0.9 + a * 0.5; B.rotation.z = -0.05 - a * 0.04; }
+  else if (mode === 'hug') { wa[0] = wa[1] = 1.2; wz[0] = wz[1] = 1.1; B.rotation.z = -0.12; H.rotation.z = Math.sin(t * 3) * 0.06; B.position.y = Math.abs(Math.sin(t * 3)) * 0.02; }
+  else { B.rotation.x = Math.sin(t * 1.8) * 0.045; B.position.y = Math.sin(t * 3.6) * 0.004; wa[0] = wa[1] = 0.5 + Math.sin(t * 1.8) * 0.05; H.rotation.y = (F.look || 0) + Math.sin(t * 0.7) * 0.15; H.rotation.z = Math.sin(t * 1.3) * 0.05; }
+  W.forEach((w, i) => { w.rotation.set(-w.side * wa[i], 0, wz[i], 'XZY'); });
+  const bl = (t % 3.9) > 3.76; F.eyes.forEach(e => { e.scale.y = bl ? 0.005 : 0.036; });
+  F.bow.rotation.z = 0.2 + Math.sin(t * (mode === 'run' ? 11 : 2)) * 0.05;
+}
 // Kleidung: alles an den Ankern; Werte relativ zum Kopf-Mittelpunkt
 const WEAR = {
   hat: {
@@ -2769,12 +2826,12 @@ K3D.char = (cid, wear) => {
   F.B.add(F.H, F.NK, F.TL, F.BK); F.add(F.FR);
   const W = wear;
   if (W.hat && WEAR.hat[W.hat]) { const h = WEAR.hat[W.hat](F.H); h.position.y += F.headTop; F.H.add(h); }
-  if (W.eyes && WEAR.eyes[W.eyes]) { const e = WEAR.eyes[W.eyes](); e.position.set(F.cid === 'robo' ? 0.18 : 0.135, 0.035, 0); F.H.add(e); }
+  if (W.eyes && WEAR.eyes[W.eyes]) { const e = WEAR.eyes[W.eyes](); e.position.set(F.eyeX || (F.cid === 'robo' ? 0.18 : 0.135), F.eyeY == null ? 0.035 : F.eyeY, 0); if (F.cid === 'fluffi') e.scale.set(1, 1, 1.75); F.H.add(e); }
   if (W.neck && WEAR.neck[W.neck]) F.NK.add(WEAR.neck[W.neck]());
   if (W.tail && WEAR.tail[W.tail]) F.TL.add(WEAR.tail[W.tail]());
   if (W.back && WEAR.back[W.back]) F.BK.add(WEAR.back[W.back](F));
-  if (W.feet && WEAR.feet[W.feet]) F.legs.forEach(L => L.add(WEAR.feet[W.feet](L)));
-  if (W.friend && WEAR.friend[W.friend]) { const f = WEAR.friend[W.friend](F); F.FR.add(f); if (W.friend === 'chick') { F.FR.position.set(-0.1, 0.78, 0); F.chick = true; } else F.FR.position.set(0.5, 1.2, 0.15); }
+  if (W.feet && WEAR.feet[W.feet]) (F.feet || F.legs).forEach(L => L.add(WEAR.feet[W.feet](L)));
+  if (W.friend && WEAR.friend[W.friend]) { const f = WEAR.friend[W.friend](F); F.FR.add(f); if (W.friend === 'chick') { F.chickY = F.chickY || 0.78; F.FR.position.set(F.cid === 'fluffi' ? -0.06 : -0.1, F.chickY, 0); F.chick = true; } else F.FR.position.set(0.5, 1.2, 0.15); }
   if (W.fx === 'notes' || W.fx === 'sparkle') {
     if (!NOTE_TEX) { NOTE_TEX = K3D.textSprite('♪', { color: '#7b5cff', size: 64, h: 0.2 }).material.map; SPARK_TEX = K3D.starTex('#ffcf2e'); }
     F.fx = [];
@@ -2787,6 +2844,12 @@ K3D.char = (cid, wear) => {
   return F;
 };
 function pose(F, t, mode) {
+  const L = F.legs, B = F.B, H = F.H;
+  if (F.ownPose) F.ownPose(F, t, mode); else legPose(F, t, mode);
+  F.TL.rotation.x = Math.sin(t * (mode === 'run' ? 10 : 3)) * (F.ownPose ? 0.1 : 0.25); F.TL.rotation.z = Math.sin(t * 2) * 0.1;
+  accPose(F, t, mode);
+}
+function legPose(F, t, mode) {
   const L = F.legs, B = F.B, H = F.H;
   B.position.y = 0; B.rotation.z = 0; H.rotation.set(0, F.look || 0, 0);
   if (mode === 'run') {
@@ -2804,12 +2867,15 @@ function pose(F, t, mode) {
   // Blinzeln: Augen kurz flach (alle kleinen schwarzen Kugeln am Kopf)
   if (!F.eyeM) { F.eyeM = []; H.children.forEach(c => { if (c.isMesh && c.material.color && c.material.color.getHex() === 0x2d2238 && c.scale.x < 0.05) F.eyeM.push(c); }); }
   const bl = (t % 4.2) > 4.05; F.eyeM.forEach(e => { e.scale.y = bl ? e.scale.x * 0.15 : e.scale.x; });
-  F.TL.rotation.x = Math.sin(t * (mode === 'run' ? 10 : 3)) * 0.25; F.TL.rotation.z = Math.sin(t * 2) * 0.1;
+}
+// Kleidung und Freunde bewegen (alle Figuren)
+function accPose(F, t, mode) {
+  const B = F.B;
   if (F.wing) F.wing.forEach(w => { w.rotation.x = w.side * (0.42 + Math.sin(t * (mode === 'float' ? 16 : 3)) * (mode === 'float' ? 0.5 : 0.12)); });
   if (F.cape) F.cape.rotation.z = 0.55 + Math.sin(t * (mode === 'run' ? 10 : 2)) * (mode === 'run' ? 0.15 : 0.05) - (mode === 'run' || mode === 'float' ? 0.35 : 0);
   if (F.flyW) { F.FR.position.y = 1.2 + Math.sin(t * 2) * 0.08; F.FR.position.x = 0.5 + Math.sin(t * 1.3) * 0.08; F.flyW.forEach(w => { w.rotation.x = w.side * Math.sin(t * 20) * 0.8; }); }
   else if (F.FR.children.length && !F.chick) F.FR.position.y = 1.15 + Math.sin(t * 3) * 0.05;
-  if (F.chick) F.FR.position.y = 0.78 + B.position.y + Math.abs(Math.sin(t * 3)) * 0.02;
+  if (F.chick) F.FR.position.y = F.chickY + B.position.y + Math.abs(Math.sin(t * 3)) * 0.02;
   if (F.fx) F.fx.forEach((s, i) => { const p = (t * 0.3 + s.ph) % 1, a = s.ph * 6.28 + t * 0.6; s.position.set(Math.cos(a) * 0.5, 0.4 + p * 0.9, Math.sin(a) * 0.35); s.material.opacity = Math.sin(p * Math.PI); });
 }
 
@@ -2835,7 +2901,7 @@ K3D.snap = (cid, wear, w, h, o) => {
   return (SNAPS[key] = url);
 };
 
-K3D.CHAR_IDS = ['alpaka', 'dino', 'fuchs', 'robo'];
+K3D.CHAR_IDS = ['alpaka', 'dino', 'fuchs', 'robo', 'fluffi'];
 })();
 </script>
 <script>/* Flauschis Mathe-Abenteuer · 3D in der App (nur Testseite). Braucht src/k3d.js (gemeinsame Kopie aus Flauschi Land/Klarinette).
